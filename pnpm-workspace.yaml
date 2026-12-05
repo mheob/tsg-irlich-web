@@ -76,22 +76,22 @@ catalog:
   "@vitest/coverage-v8": 5.1.0
 
   # Repository tooling: TypeScript, lint and format presets, commits, hooks, tasks and audits
-  "@commitlint/cli": ^21.2.4
+  "@commitlint/cli": ^21.3.0
   "@mheob/commitlint-config": ^3.0.0
   "@mheob/oxfmt-config": ^1.3.3
-  "@mheob/oxlint-config": ^4.1.2
+  "@mheob/oxlint-config": ^4.1.3
   "@mheob/tsconfig": ^3.0.2
-  "@types/node": ^26.6.6
-  cve-lite-cli: ^1.41.4
-  czg: ^1.14.0
+  "@types/node": ^26.6.11
+  cve-lite-cli: ^1.44.0
+  czg: ^1.14.1
   eslint-plugin-better-tailwindcss: ^4.11.0
-  knip: ^6.45.1
-  lefthook: ^2.2.2
-  turbo: ^2.11.11
+  knip: ^6.50.0
+  lefthook: ^2.2.4
+  turbo: ^2.11.13
   typescript: ^7.0.2
 
   # React
-  "@types/react": ^19.3.0
+  "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -99,17 +99,17 @@ catalog:
   # Next.js app
   "@base-ui/react": ^1.9.0
   "@gullabs/react-flipbook": ^3.2.2
-  "@hookform/resolvers": ^7.0.6
-  "@icons-pack/react-simple-icons": ^13.15.1
+  "@hookform/resolvers": ^7.0.10
+  "@icons-pack/react-simple-icons": ^13.16.0
   "@vercel/analytics": ^2.0.1
-  "@vercel/speed-insights": ^2.1.0
+  "@vercel/speed-insights": ^2.1.1
   class-variance-authority: ^0.7.1
-  lucide-react: ^1.72.0
+  lucide-react: ^1.86.0
   motion: ^14.14.0
   next: ^16.4.6
-  next-safe-action: ^8.7.3
+  next-safe-action: ^8.7.4
   react-hook-form: ^7.92.0
-  resend: ^6.38.1
+  resend: ^6.41.0
   schema-dts: ^2.1.0
   server-only: ^0.0.1
   zod: ^4.6.7
@@ -118,49 +118,49 @@ catalog:
   "@tailwindcss/postcss": ^4.3.5
   "@tailwindcss/typography": ^0.5.20
   clsx: ^2.1.1
-  postcss: ^8.5.33
+  postcss: ^8.5.34
   postcss-load-config: ^6.0.1
-  tailwind-merge: ^3.7.0
+  tailwind-merge: ^3.7.3
   tailwindcss: ^4.3.5
 
   # Sanity: the Studio, its plugins and the clients of the web app
-  "@sanity/assist": ^6.3.0
-  "@sanity/client": ^8.16.0
-  "@sanity/icons": ^5.3.0
-  "@sanity/image-url": ^2.1.1
+  "@sanity/assist": ^6.3.1
+  "@sanity/client": ^8.17.0
+  "@sanity/icons": ^5.4.0
+  "@sanity/image-url": ^2.2.0
   "@sanity/locale-de-de": ^1.1.37
-  "@sanity/ui": ^4.4.12
-  "@sanity/vision": ^6.23.0
-  next-sanity: ^13.4.0
+  "@sanity/ui": ^4.4.14
+  "@sanity/vision": ^6.26.0
+  next-sanity: ^13.5.1
   react-icons: ^5.7.0
-  sanity: ^6.23.0
-  sanity-plugin-media: ^6.6.3
+  sanity: ^6.26.0
+  sanity-plugin-media: ^6.6.6
   slugify: ^1.6.9
-  styled-components: ^6.6.0
+  styled-components: ^6.7.0
 
   # Spam protection: the server action checks every submission with Vercel BotID
-  botid: ^1.5.13
+  botid: ^1.5.14
 
   # E-mail templates
-  "@react-email/ui": ^6.11.13
-  react-email: ^6.11.13
+  "@react-email/ui": ^6.11.18
+  react-email: ^6.11.18
 
   # Tests: Vitest environment and plugins, end-to-end, accessibility and Lighthouse
-  "@axe-core/playwright": ^4.14.0
+  "@axe-core/playwright": ^4.14.1
   "@lhci/cli": ^0.16.1
   "@playwright/test": ^1.65.0
   "@testing-library/react": ^16.3.3
-  "@testing-library/user-event": ^14.6.10
-  "@vitejs/plugin-react": ^6.3.0
+  "@testing-library/user-event": ^14.6.14
+  "@vitejs/plugin-react": ^6.3.1
   jsdom: ^31.0.1
-  msw: ^3.0.5
+  msw: ^3.0.8
 
   # PDF pages: rendering and text extraction for the TSG-Echo, plus pdf-lib for the test fixtures
-  "@napi-rs/canvas": ^1.1.1
+  "@napi-rs/canvas": ^1.2.1
   pdf-lib: ^1.17.1
   pdfjs-dist: ^6.5.438
   write-excel-file: ^4.1.1
-  groq-js: ^2.0.1
+  groq-js: ^2.0.4
 
 peerDependencyRules:
   allowAny:
