@@ -61,4 +61,23 @@ ignore:
           calls on outside input, and nothing in the deployed website runs it. Revisit once 
           node-html-parser or css-select takes css-what 8.
         expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019606:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of
+          css-select or node-html-parser moves to 8. The flaw is uncontrolled recursion in
+          stringify(), which the tooling never calls on outside input, and nothing in the deployed
+          website runs it. Revisit once node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: >-
+          picomatch has no published fix: the advisory covers every version, and the maintainers
+          have pushed the fix to master without releasing it. The flaw is a slow regular expression
+          for globstar patterns. It reaches this project only through the Sanity CLI and its build
+          tooling (chokidar, micromatch, the rolldown plugins), which match file paths from this
+          repository's own configuration, never outside input; nothing in the deployed website runs
+          it. Revisit once picomatch publishes the fix.
+        expires: 2027-01-10T00:00:00.000Z
 patch: {}
