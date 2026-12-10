@@ -130,8 +130,8 @@ The visual baselines only compare inside the Playwright container, so the `E2E` 
 
 ### 9. Commit and PR
 
-- `pnpm run format:check` before every `but commit`, since GitButler skips the pre-commit hook. Then the `create-commit` skill; the subject is `build(deps): update dependencies`. Name your paths explicitly (`but commit -b <branch> -F - <path> <path> …`), so nothing another session left uncommitted lands in the commit.
-- The `create-pr` skill, with base **`next`**, not `main`. The body is English and closes the ticket (`Closes WEB-<id>`). It lists the security fixes with their advisory IDs, the removed overrides and ignores with the reason, a **Held back** list of what the gate refused (version and age), which Renovate PRs it supersedes, and what was not run locally.
+- `pnpm run format:check` before every `but commit`. Then stage 1 of the `commit-and-pr` skill; the subject is `build(deps): update dependencies`. Name your paths explicitly (`but commit -b <branch> -F - <path> <path> …`), so nothing another session left uncommitted lands in the commit.
+- Stage 2 of the `commit-and-pr` skill, with base **`next`**. The body is English and closes the ticket (`Closes WEB-<id>`). It lists the security fixes with their advisory IDs, the removed overrides and ignores with the reason, a **Held back** list of what the gate refused (version and age), which Renovate PRs it supersedes, and what was not run locally.
 - Bind the PR and turn Auto-fix on. In Linear, attach the PR first and set "In Review" in a second, later call.
 
 ### 10. After the PR
