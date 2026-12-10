@@ -11,4 +11,42 @@ ignore:
           remotes while building; nothing in the static studio bundle runs it. Revisit once
           adm-zip publishes a patched release.
         expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-ADMZIP-23787353:
+    - '*':
+        reason: >-
+          adm-zip has no fixed version: 0.6.1 is the latest published release and every version is
+          affected (uncaught exception in decompress() on a corrupt archive). It reaches this project
+          only through Sanity's CLI tooling (@module-federation/dts-plugin), the same path as the
+          ignore above, which unpacks the type archives of Sanity's own module-federation remotes
+          while building; nothing in the deployed website or the static studio bundle runs it. Revisit
+          once adm-zip publishes a patched release.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-DIFF-24169313:
+    - '*':
+        reason: >-
+          diff has no published fix: 9.0.0 is the latest release and the maintainers have pushed the
+          fix to master without releasing it. The flaw is uncontrolled recursion in applyPatches() on
+          a crafted multi-file patch. It reaches this project only through @sanity/workflows-cli below
+          the Sanity CLI, which applies patches this repository's own tooling produces; nothing in the
+          deployed website runs it. Revisit once diff publishes the fix.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019615:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
+          css-select or node-html-parser moves to 8. The flaw is a RangeError from a selector with
+          thousands of nested selectors; the tooling only parses selectors written in this
+          repository's own configuration, never outside input, and nothing in the deployed website
+          runs it. Revisit once node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019618:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
+          css-select or node-html-parser moves to 8. The flaw is in stringify(), which the tooling never
+          calls on outside input, and nothing in the deployed website runs it. Revisit once 
+          node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
 patch: {}
