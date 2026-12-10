@@ -10,6 +10,7 @@ describe('rendering the tsg logo', () => {
 
 	it('renders an svg', () => {
 		const { container } = render(<TSGLogo />);
+
 		expect(container.querySelector('svg')).not.toBeNull();
 	});
 
@@ -20,6 +21,7 @@ describe('rendering the tsg logo', () => {
 	it('has no accessible name of its own, relying on a surrounding link for one', () => {
 		const { container } = render(<TSGLogo />);
 		const svg = container.querySelector('svg');
+
 		expect(svg?.getAttribute('aria-label')).toBeNull();
 		expect(svg?.getAttribute('aria-labelledby')).toBeNull();
 		expect(svg?.querySelector('title')).toBeNull();
@@ -27,6 +29,7 @@ describe('rendering the tsg logo', () => {
 
 	it('forwards an aria-label prop so a consumer can label it directly', () => {
 		render(<TSGLogo aria-label="Logo der TSG Irlich" />);
+
 		expect(screen.getByLabelText('Logo der TSG Irlich')).not.toBeNull();
 	});
 });

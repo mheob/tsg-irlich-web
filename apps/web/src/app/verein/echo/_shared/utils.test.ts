@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { client } from '@/lib/sanity/client';
 
+import type { EchoPageImage } from './utils';
 import {
 	getCoverPage,
 	getCoverUrl,
@@ -11,7 +12,6 @@ import {
 	getPdfDownload,
 	toSanityImage,
 } from './utils';
-import type { EchoPageImage } from './utils';
 
 // `@sanity/image-url` reads the project and the dataset from the client's config to build a URL.
 vi.mock(import('@/lib/sanity/client'), () => ({

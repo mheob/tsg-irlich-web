@@ -220,8 +220,8 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { describe, expect, it } from 'vite-plus/test';
 
 import { createFixturePdf } from '../test-utils/create-fixture-pdf';
-import { renderPdfPages } from './render-pdf-pages';
 import type { RenderedPage } from './render-pdf-pages';
+import { renderPdfPages } from './render-pdf-pages';
 
 async function collect(pages: AsyncIterable<RenderedPage>): Promise<RenderedPage[]> {
 	const result: RenderedPage[] = [];
@@ -323,8 +323,8 @@ Run: `pnpm --filter @tsgi-web/pdf-pages run test` Expected: FAIL, because `./ren
 
 ```ts
 import { createCanvas } from '@napi-rs/canvas';
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 // @ts-expect-error -- pdf.js ships no declarations for its worker module
 import * as pdfjsWorker from 'pdfjs-dist/legacy/build/pdf.worker.mjs';
 
@@ -1380,8 +1380,8 @@ In the root `turbo.json`, add `"SANITY_API_WRITE_TOKEN"` and `"SANITY_ECHO_RENDE
 
 ```ts
 import 'server-only';
-import { createClient } from 'next-sanity';
 import type { SanityClient } from 'next-sanity';
+import { createClient } from 'next-sanity';
 
 import { env } from '@/lib/env';
 import { apiVersion, dataset, projectId } from '@/lib/sanity/api';
@@ -1417,8 +1417,8 @@ The file stays without a test. Like `client.ts`, it only binds configuration (se
 import type { SanityClient } from 'next-sanity';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { createRenderStore } from './render-store';
 import type { EchoRenderState } from './render-store';
+import { createRenderStore } from './render-store';
 
 const STATE: EchoRenderState = {
 	id: 'drafts.echo-2025',
@@ -1771,8 +1771,8 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { RenderedPage } from '@tsgi-web/pdf-pages';
 
-import { claimRender, runRender } from './render-issue';
 import type { RenderDependencies, RenderJob } from './render-issue';
+import { claimRender, runRender } from './render-issue';
 import type {
 	EchoRenderFailure,
 	EchoRenderResult,
@@ -2083,8 +2083,8 @@ Run: `pnpm --filter web exec vp test run src/lib/echo/render-issue.test.ts` Expe
 import type { RenderedPage } from '@tsgi-web/pdf-pages';
 import { settle } from '@tsgi-web/shared';
 
-import { FILE_ASSET_REF, getPdfUrl } from './asset-url';
 import type { DatasetLocation } from './asset-url';
+import { FILE_ASSET_REF, getPdfUrl } from './asset-url';
 import type { EchoPage, EchoRenderState, EchoRenderStore, WriteOutcome } from './render-store';
 
 /** Ends a run before Vercel's `maxDuration` (800 s) cuts it off without a trace. */
@@ -2317,8 +2317,8 @@ Add it after `images`. `sort-keys` applies here too, and `serverExternalPackages
 
 ```ts
 import { parseBody } from 'next-sanity/webhook';
-import { after } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { after } from 'next/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 
 import { renderPdfPages } from '@tsgi-web/pdf-pages';
@@ -2468,16 +2468,16 @@ Run: `pnpm --filter web exec vp test run src/app/api/echo/render/route.test.ts` 
 
 ```ts
 import { parseBody } from 'next-sanity/webhook';
-import { after } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { after } from 'next/server';
 import { z } from 'zod';
 
 import { renderPdfPages } from '@tsgi-web/pdf-pages';
 
 import { FILE_ASSET_REF } from '@/lib/echo/asset-url';
 import { downloadPdf } from '@/lib/echo/download-pdf';
-import { claimRender, runRender } from '@/lib/echo/render-issue';
 import type { ClaimOutcome } from '@/lib/echo/render-issue';
+import { claimRender, runRender } from '@/lib/echo/render-issue';
 import { createRenderStore } from '@/lib/echo/render-store';
 import { env } from '@/lib/env';
 import { dataset, projectId } from '@/lib/sanity/api';

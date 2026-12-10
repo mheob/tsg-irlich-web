@@ -252,7 +252,9 @@ describe('the tsg-echo archive', () => {
 
 		expect(findElement(page, LatestIssue)).toBeUndefined();
 		expect(findElement(page, IssueGrid)).toBeUndefined();
+
 		const paragraphs = findElements<ComponentProps<'p'>>(page, 'p');
+
 		expect(
 			paragraphs.some((element) => element.props.children === 'Noch keine Ausgaben online.'),
 		).toBe(true);

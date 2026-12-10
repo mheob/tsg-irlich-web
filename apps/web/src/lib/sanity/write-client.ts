@@ -1,7 +1,7 @@
 // oxlint-disable-next-line import/no-unassigned-import -- fails the build if a client component imports this file
 import 'server-only';
-import { createClient } from 'next-sanity';
 import type { SanityClient } from 'next-sanity';
+import { createClient } from 'next-sanity';
 
 import { env } from '@/lib/env';
 import { apiVersion, dataset, projectId } from '@/lib/sanity/api';

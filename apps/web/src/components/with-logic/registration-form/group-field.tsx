@@ -151,6 +151,7 @@ function GroupField({ field }: Readonly<GroupFieldProps>) {
 	const { control, setFocus } = useFormContext();
 	const { append, fields: entries, remove } = useFieldArray({ control, name: field._key });
 	const values: unknown = useWatch({ control, name: field._key });
+	const entryValues: unknown[] = Array.isArray(values) ? values : [];
 	const { errors, submitCount } = useFormState({ control, name: field._key });
 	const [activeIndex, setActiveIndex] = useState<number | null>(0);
 	const [handledSubmitCount, setHandledSubmitCount] = useState(submitCount);
@@ -225,7 +226,7 @@ function GroupField({ field }: Readonly<GroupFieldProps>) {
 				<ul className="grid gap-2">
 					{entries.map((entry, index) => (
 						<GroupEntry
-							entry={Array.isArray(values) ? values[index] : undefined}
+							entry={entryValues[index]}
 							field={field}
 							hasError={hasEntryError(index)}
 							index={index}

@@ -30,6 +30,7 @@ describe('the row of a hit', () => {
 
 		// The mark inside the title does not change the name.
 		const link = getByRole('link', { name: 'Diamonds glänzen nochmal' });
+
 		expect(link.getAttribute('href')).toBe('/news/breitensport/session-abschluss');
 	});
 
@@ -39,6 +40,7 @@ describe('the row of a hit', () => {
 		);
 
 		const marks = getByRole('link').querySelectorAll('mark');
+
 		expect([...marks].map((mark) => mark.textContent)).toStrictEqual(['Diamond']);
 	});
 
@@ -48,8 +50,10 @@ describe('the row of a hit', () => {
 		);
 
 		expect(getByText('01.03.2026 · Breitensport')).not.toBeNull();
+
 		// The title's match is "Diamond", the snippet's is "tanz".
 		const match = getByText('tanz', { selector: 'mark' });
+
 		expect(match.parentElement?.textContent).toBe(SNIPPET);
 	});
 
@@ -77,6 +81,7 @@ describe('the row of a hit', () => {
 		);
 
 		const image = container.querySelector('img');
+
 		expect(image?.getAttribute('src')).toBe(
 			'https://cdn.sanity.io/images/x/y/news.jpg?w=480&h=270',
 		);
@@ -113,6 +118,7 @@ describe('the row of a hit', () => {
 			);
 
 			const option = getByRole('option', { name: 'Diamonds glänzen nochmal' });
+
 			expect(option.id).toBe('search-option-1');
 			expect(option.getAttribute('aria-selected')).toBe('true');
 			expect(option.getAttribute('tabindex')).toBe('-1');
@@ -165,6 +171,7 @@ describe('the row of a hit', () => {
 			const descriptionIds = String(getByRole('option').getAttribute('aria-describedby')).split(
 				' ',
 			);
+
 			expect(
 				descriptionIds.map((id) => document.querySelector(`[id="${id}"]`)?.textContent),
 			).toStrictEqual(['01.03.2026 · Breitensport', SNIPPET]);
@@ -181,6 +188,7 @@ describe('the row of a hit', () => {
 			);
 
 			const descriptionId = String(getByRole('option').getAttribute('aria-describedby'));
+
 			expect(document.querySelector(`[id="${descriptionId}"]`)?.textContent).toBe(
 				'01.03.2026 · Breitensport',
 			);
@@ -254,6 +262,7 @@ describe('the row of a hit', () => {
 			);
 
 			const link = getByRole('link', { name: 'Diamonds glänzen nochmal' });
+
 			expect(link.getAttribute('href')).toBe('/news/breitensport/session-abschluss');
 			expect([...link.querySelectorAll('mark')].map((mark) => mark.textContent)).toStrictEqual([
 				'Diamond',

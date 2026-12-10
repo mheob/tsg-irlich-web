@@ -60,7 +60,9 @@ describe('the open positions of the volunteer page', () => {
 		);
 
 		expect(getByRole('heading', { level: 2, name: 'Wir suchen Verstärkung' })).not.toBeNull();
+
 		const steps = getByRole('list', { name: 'So geht es' }).querySelectorAll('li');
+
 		expect([...steps].map((step) => step.textContent)).toStrictEqual([
 			'1Melde dichPer E-Mail.',
 			'2Lerne uns kennenUnverbindlich.',

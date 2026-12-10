@@ -15,6 +15,7 @@ describe('the social media icon', () => {
 		);
 
 		const link = getByRole('link', { name: 'facebook' });
+
 		expect(link.getAttribute('href')).toBe('https://www.facebook.com/tsg.irlich');
 		expect(link.getAttribute('target')).toBe('_blank');
 		expect(link.getAttribute('rel')).toBe('noopener noreferrer');
@@ -26,6 +27,7 @@ describe('the social media icon', () => {
 		);
 
 		const guarded = getByRole('button', { name: 'whatsapp' });
+
 		expect(guarded.getAttribute('href')).toBe('#');
 
 		await user.hover(guarded);

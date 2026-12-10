@@ -19,6 +19,7 @@ describe('separator', () => {
 		const { getByRole } = renderWithUser(<Separator orientation="vertical" decorative={false} />);
 
 		const separator = getByRole('separator');
+
 		expect(separator.getAttribute('aria-orientation')).toBe('vertical');
 		expect(separator.dataset.orientation).toBe('vertical');
 	});

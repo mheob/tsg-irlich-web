@@ -150,9 +150,11 @@ describe('the contact persons list', () => {
 		);
 
 		const controls = getAllByRole('button');
+
 		expect(controls).toHaveLength(1);
 
 		await user.click(controls[0]);
+
 		expect(controls[0].getAttribute('href')).toBe('mailto:anna.schmidt@tsg-irlich.de');
 		expect(controls[0].getAttribute('aria-label')).toBe('E-Mail');
 	});
@@ -163,9 +165,11 @@ describe('the contact persons list', () => {
 		);
 
 		const controls = getAllByRole('button');
+
 		expect(controls).toHaveLength(1);
 
 		await user.click(controls[0]);
+
 		expect(controls[0].getAttribute('href')).toBe('mailto:anna.schmidt@tsg-irlich.de');
 		expect(controls[0].getAttribute('aria-label')).toBe('E-Mail');
 	});

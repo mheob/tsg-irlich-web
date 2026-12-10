@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fragment } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
+import { Fragment } from 'react';
 
-import { getBreadcrumbItems, getBreadcrumbListSchema } from '@/utils/breadcrumb';
 import type { BreadcrumbNames } from '@/utils/breadcrumb';
+import { getBreadcrumbItems, getBreadcrumbListSchema } from '@/utils/breadcrumb';
 import { getOverviewPath } from '@/utils/pagination';
 
 import {

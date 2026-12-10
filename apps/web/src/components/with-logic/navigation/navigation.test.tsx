@@ -1,6 +1,6 @@
 import { waitFor, within } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { MockInstance } from 'vite-plus/test';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import type { MainNavigationQueryResult } from '@/types/sanity.types';
 
@@ -203,6 +203,7 @@ describe('navigation', () => {
 		// container becomes `inert`, so the browser drops the focus to `<body>`.
 		const mobileLink = within(mobileMenu(container)).getByRole('link', { name: 'Angebot' });
 		mobileLink.focus();
+
 		expect(document.activeElement).toBe(mobileLink);
 
 		await user.keyboard('{Escape}');
@@ -233,11 +234,13 @@ describe('navigation', () => {
 
 		await user.click(toggle);
 		await user.click(menu.getByRole('link', { name: 'Angebot' }));
+
 		expect(toggle.getAttribute('aria-expanded')).toBe('false');
 
 		await user.click(toggle);
 		await user.click(menu.getByRole('button', { name: 'Verein' }));
 		await user.click(menu.getByRole('link', { name: 'Über uns' }));
+
 		expect(toggle.getAttribute('aria-expanded')).toBe('false');
 		expect(mobileMenu(container).hasAttribute('inert')).toBe(true);
 	});
@@ -266,6 +269,7 @@ describe('navigation', () => {
 			const { getAllByRole, getByRole } = renderNavigation();
 
 			const lupes = getAllByRole('button', { name: 'Suche öffnen' });
+
 			expect(lupes).toHaveLength(2);
 			expect(getByRole('button', { name: 'Menü' }).previousElementSibling).toBe(lupes[1]);
 		});
@@ -298,6 +302,7 @@ describe('navigation', () => {
 			await user.click(getAllByRole('button', { name: 'Suche öffnen' })[0]);
 
 			const input = await findByRole('combobox', { name: 'Suchbegriff' });
+
 			expect(input.getAttribute('placeholder')).toBe('Sportart, Gruppe oder Name');
 		});
 
@@ -330,7 +335,9 @@ describe('navigation', () => {
 			await waitFor(() => {
 				expect(queryByRole('dialog')).toBeNull();
 			});
+
 			expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
 			await waitFor(() => {
 				expect(document.activeElement).toBe(toggle);
 			});
@@ -390,6 +397,7 @@ describe('navigation', () => {
 			await waitFor(() => {
 				expect(queryByRole('dialog')).toBeNull();
 			});
+
 			expect(toggle.getAttribute('aria-expanded')).toBe('true');
 			expect(barControls.map((control) => control.closest('[inert]'))).toStrictEqual(
 				barControls.map(() => null),
@@ -413,6 +421,7 @@ describe('navigation', () => {
 			observer.disconnect();
 
 			expect(hasEnterTransition).toBe(true);
+
 			await waitFor(() => {
 				expect(document.activeElement).toBe(
 					within(dialog).getByRole('combobox', { name: 'Suchbegriff' }),

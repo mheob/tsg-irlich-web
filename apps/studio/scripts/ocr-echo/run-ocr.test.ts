@@ -1,13 +1,13 @@
 // @vitest-environment node
 import path from 'node:path';
 
-import { describe, expect, it, vi } from 'vite-plus/test';
 import type { Mock } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { OcrEntry } from './manifest';
 import type { OcrTools } from './ocrmypdf';
-import { isSuccessful, runOcrSwap, summarize } from './run-ocr';
 import type { OcrDependencies, OcrReport } from './run-ocr';
+import { isSuccessful, runOcrSwap, summarize } from './run-ocr';
 import type { RenderState, SwapStore, SwapTarget } from './swap-store';
 import type { TextLayerDeps } from './text-layer';
 

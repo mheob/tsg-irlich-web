@@ -1,5 +1,5 @@
-import { at, defineMigration, set } from 'sanity/migrate';
 import type { NodePatch } from 'sanity/migrate';
+import { at, defineMigration, set } from 'sanity/migrate';
 
 import { getSkippedHeadings } from '../../utils/heading-order';
 

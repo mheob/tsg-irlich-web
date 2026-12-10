@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { getNavigationEntries } from './navigation-entries';
 import type {
 	NavigationEntry,
 	NavigationGroupEntry,
@@ -8,6 +7,7 @@ import type {
 	NavigationLink,
 	NavigationLinkData,
 } from './navigation-entries';
+import { getNavigationEntries } from './navigation-entries';
 
 function internal(
 	key: string,
@@ -55,6 +55,7 @@ function menu(
  */
 function asGroup(entry: NavigationEntry | undefined): NavigationGroupEntry {
 	expect(entry?.kind).toBe('group');
+
 	return entry as NavigationGroupEntry;
 }
 
@@ -66,6 +67,7 @@ function asGroup(entry: NavigationEntry | undefined): NavigationGroupEntry {
  */
 function asLink(entry: NavigationEntry | undefined): NavigationLink {
 	expect(entry?.kind).toBe('link');
+
 	return (entry as Extract<NavigationEntry, { kind: 'link' }>).link;
 }
 

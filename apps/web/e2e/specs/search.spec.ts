@@ -51,7 +51,9 @@ test.describe('search panel', () => {
 
 			// The focus stays in the input; the arrow only marks the first option.
 			await page.keyboard.press('ArrowDown');
+
 			await expect(listbox.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
+
 			await page.keyboard.press('Enter');
 
 			await expect(page).toHaveURL((url) => url.pathname.startsWith('/angebot/'));

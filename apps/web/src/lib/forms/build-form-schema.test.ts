@@ -242,6 +242,7 @@ describe('form schema', () => {
 		});
 
 		expect(buildFormSchema([group]).safeParse({ g: [] }).success).toBe(false);
+
 		const optional = field('formFieldGroup', 'g', 'G', {
 			fields: [field('formFieldText', 'n', 'N')],
 			itemLabel: 'Eintrag',
@@ -328,6 +329,7 @@ describe('input caps', () => {
 			fields: [field('formFieldText', 'n', 'N')],
 			itemLabel: 'Eintrag',
 		});
+
 		expect(messagesOf({ g: manyEntries(100) }, [group])).toStrictEqual([]);
 		expect(messagesOf({ g: manyEntries(101) }, [group])).toStrictEqual([
 			'g: Bitte höchstens 100 Einträge „Eintrag“ angeben.',

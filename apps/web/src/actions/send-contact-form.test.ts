@@ -291,6 +291,7 @@ describe('building the resend request', () => {
 		);
 
 		const [sendArgs] = mockedSend.mock.calls[0];
+
 		// The full argument object, not a picked subset — this is the one case in the file that
 		// guards `from` (and any unexpected extra field), so a regression that corrupts, drops or
 		// hardcodes the wrong sender address would otherwise be invisible to this suite. `from` is
@@ -325,6 +326,7 @@ describe('building the resend request', () => {
 		);
 
 		const [props] = mockedContactForwardEmail.mock.calls[0];
+
 		expect(mockedContactForwardEmail).toHaveBeenCalledOnce();
 		// The whole prop object, not a subset — `baseUrl` is pinned to a literal rather than merely
 		// typed. `getBaseUrl()` (`src/utils/url.ts`) checks `VERCEL_PROJECT_PRODUCTION_URL` first, which

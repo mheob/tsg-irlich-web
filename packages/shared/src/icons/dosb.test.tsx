@@ -11,6 +11,7 @@ describe('rendering the dosb icon', () => {
 
 	it('renders an svg for a known icon name', () => {
 		const { container } = render(<DOSBIcon icon="Turnen" />);
+
 		expect(container.querySelector('svg')).not.toBeNull();
 	});
 
@@ -20,6 +21,7 @@ describe('rendering the dosb icon', () => {
 	it('has no accessible name of its own, relying on a surrounding link for one', () => {
 		const { container } = render(<DOSBIcon icon="Turnen" />);
 		const svg = container.querySelector('svg');
+
 		expect(svg?.getAttribute('aria-label')).toBeNull();
 		expect(svg?.getAttribute('aria-labelledby')).toBeNull();
 		expect(svg?.querySelector('title')).toBeNull();
@@ -31,11 +33,13 @@ describe('rendering the dosb icon', () => {
 	it('renders different markup for different icon names', () => {
 		const { container: turnen } = render(<DOSBIcon icon="Turnen" />);
 		const { container: yoga } = render(<DOSBIcon icon="Yoga" />);
+
 		expect(turnen.innerHTML).not.toBe(yoga.innerHTML);
 	});
 
 	it('falls back to rendering the icon prop as plain text for an unknown icon name', () => {
 		render(<DOSBIcon icon="Z" />);
+
 		expect(screen.getByText('Z')).not.toBeNull();
 	});
 
@@ -45,6 +49,7 @@ describe('rendering the dosb icon', () => {
 	it.each(DOSB_ICONS)('renders non-empty svg markup for the %s icon', (name) => {
 		const { container } = render(<DOSBIcon icon={name} />);
 		const svg = container.querySelector('svg');
+
 		expect(svg).not.toBeNull();
 		expect(svg?.innerHTML).not.toBe('');
 	});

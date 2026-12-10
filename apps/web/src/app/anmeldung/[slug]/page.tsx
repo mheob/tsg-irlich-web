@@ -7,8 +7,8 @@ import { FORM_DEFAULT_TEXTS } from '@tsgi-web/shared';
 
 import { Hero } from '@/components/section/hero';
 import { getRegisteredCount } from '@/lib/forms/registered-count';
-import { getRegistrationState, getRemainingPlaces } from '@/lib/forms/registration-state';
 import type { RegistrationState } from '@/lib/forms/registration-state';
+import { getRegistrationState, getRemainingPlaces } from '@/lib/forms/registration-state';
 import { sanityFetch } from '@/lib/sanity/live';
 import { formPageQuery } from '@/lib/sanity/queries/forms';
 import type { FormPageQueryResult } from '@/types/sanity.types';

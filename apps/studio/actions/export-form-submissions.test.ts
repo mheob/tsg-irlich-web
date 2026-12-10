@@ -79,6 +79,7 @@ describe('export form submissions action', () => {
 		await click(createProps({}));
 
 		expect(studio.loadExportData).toHaveBeenCalledWith(expect.anything(), 'form-1');
+
 		const sheets: unknown = expect.any(Array);
 
 		expect(studio.writeWorkbook).toHaveBeenCalledExactlyOnceWith(

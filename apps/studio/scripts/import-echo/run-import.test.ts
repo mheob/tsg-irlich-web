@@ -1,13 +1,13 @@
-import { describe, expect, it, vi } from 'vite-plus/test';
 import type { Mock } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 // @vitest-environment node
 import type { RenderedPage } from '@tsgi-web/pdf-pages';
 
 import type { ArchiveStore } from './archive-store';
 import type { IssuePlan } from './manifest';
-import { isSuccessful, runImport, summarize } from './run-import';
 import type { ImportDependencies } from './run-import';
+import { isSuccessful, runImport, summarize } from './run-import';
 
 const PDF_ID = 'file-8c3211369d3d2da0c150d50d7cb5bca911b15f5e-pdf';
 const SCAN: IssuePlan = {

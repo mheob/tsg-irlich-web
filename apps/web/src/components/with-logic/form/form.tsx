@@ -2,8 +2,8 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { use, useId, useLayoutEffect, useMemo, useState } from 'react';
 import type { ComponentProps, ReactElement } from 'react';
+import { use, useId, useLayoutEffect, useMemo, useState } from 'react';
 import type { ControllerProps, FieldPath, FieldValues } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
 

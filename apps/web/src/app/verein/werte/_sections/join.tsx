@@ -1,6 +1,6 @@
 import { ButtonLink } from '@/components/ui/button';
-import { getNavigationEntries } from '@/components/with-logic/navigation/navigation-entries';
 import type { NavigationLink } from '@/components/with-logic/navigation/navigation-entries';
+import { getNavigationEntries } from '@/components/with-logic/navigation/navigation-entries';
 import { VALUES_PAGE_PATH } from '@/utils/links';
 
 import type { JoinSection } from '../_shared/types';

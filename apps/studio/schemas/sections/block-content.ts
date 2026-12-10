@@ -1,6 +1,6 @@
 import { RiFileTextLine } from 'react-icons/ri';
-import { defineField } from 'sanity';
 import type { PortableTextSpan, PortableTextTextBlock } from 'sanity';
+import { defineField } from 'sanity';
 
 import externalLink from '../objects/external-link';
 import internalLink from '../objects/internal-link';

@@ -2,13 +2,13 @@
 
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
 import type { VariantProps } from 'class-variance-authority';
-import { createContext, use, useMemo } from 'react';
 import type { ComponentProps } from 'react';
+import { createContext, use, useMemo } from 'react';
 
 import { cn } from '@tsgi-web/shared';
 
-import { Toggle } from '@/components/ui/toggle';
 import type { toggleVariants } from '@/components/ui/toggle';
+import { Toggle } from '@/components/ui/toggle';
 
 const ToggleGroupContext = createContext<VariantProps<typeof toggleVariants>>({
 	size: 'default',

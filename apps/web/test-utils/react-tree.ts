@@ -1,5 +1,5 @@
-import { Children, isValidElement } from 'react';
 import type { ElementType, ReactElement, ReactNode } from 'react';
+import { Children, isValidElement } from 'react';
 
 /**
  * Collects every element of a given component type from a React element tree.

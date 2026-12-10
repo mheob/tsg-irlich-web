@@ -14,6 +14,7 @@ describe('the search form', () => {
 		);
 
 		const form = getByRole('search');
+
 		expect(form.getAttribute('method')).toBe('get');
 		expect(form.getAttribute('action')).toBe('/suche');
 	});
@@ -24,6 +25,7 @@ describe('the search form', () => {
 		);
 
 		const input = getByRole('searchbox', { name: 'Suchbegriff' });
+
 		expect(input.getAttribute('placeholder')).toBe('Wonach suchst du?');
 		expect((input as HTMLInputElement).value).toBe('');
 	});

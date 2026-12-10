@@ -1,5 +1,5 @@
-import { createImageUrlBuilder } from '@sanity/image-url';
 import type { ImageFormat } from '@sanity/image-url';
+import { createImageUrlBuilder } from '@sanity/image-url';
 
 import type { SanityImage, SanityImageReference } from '@/types/sanity.types';
 

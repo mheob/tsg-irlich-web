@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { renderWithUser } from '../../../../../../test-utils/render';
-import { Downloads } from './downloads';
 import type { ArticleDownloads } from './downloads';
+import { Downloads } from './downloads';
 
 // The download URL is built from the Sanity asset, which reaches `src/lib/sanity/api.ts` — and
 // that asserts its project variables at import time. `vi.hoisted` runs before the imports are

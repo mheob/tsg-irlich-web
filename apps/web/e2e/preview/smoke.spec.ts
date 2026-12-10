@@ -66,15 +66,18 @@ test.describe('preview smoke', () => {
 	test('serves the files of the echo archive with their own noindex header', async ({ page }) => {
 		await page.goto('/verein/echo');
 		const cover = page.getByRole('img', { name: /^Titelseite von /u }).first();
+
 		// Without a finished issue the archive says so instead of showing a cover, and `getAttribute`
 		// would wait for one until the test timed out, never reaching the skip below. That happened
 		// once `db:sync` had copied production, whose issues were all unpublished, into `development`.
 		await expect(cover.or(page.getByText('Noch keine Ausgaben online.'))).toBeVisible();
+
 		const src = (await cover.count()) > 0 ? ((await cover.getAttribute('src')) ?? '') : '';
 		const file =
 			/(?:cdn\.sanity\.io%2Fimages%2F[^%]+%2F[^%]+%2F|\/echo-archiv\/images\/)(?<file>[^%?&]+)/u.exec(
 				src,
 			)?.groups?.file;
+
 		test.skip(!file, 'No TSG-Echo issue in this dataset');
 
 		const response = await page.request.get(`/echo-archiv/images/${file}?w=100`);

@@ -1,9 +1,9 @@
-import { VisualEditing } from 'next-sanity/visual-editing';
 import type * as visualEditing from 'next-sanity/visual-editing';
+import { VisualEditing } from 'next-sanity/visual-editing';
 import type localFont from 'next/font/local';
 import { draftMode } from 'next/headers';
-import { Children } from 'react';
 import type { ReactNode } from 'react';
+import { Children } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import RootLayout, { metadata } from '@/app/layout';
@@ -168,6 +168,7 @@ describe('the root layout', () => {
 
 		expect(findElement(layout, Navigation)?.props.navItems).toStrictEqual([]);
 		expect(warnSpy).toHaveBeenCalledWith('No navigation items loaded from Sanity');
+
 		warnSpy.mockRestore();
 	});
 
@@ -180,6 +181,7 @@ describe('the root layout', () => {
 
 		expect(findElement(layout, Navigation)?.props.navItems).toStrictEqual([]);
 		expect(findElement(layout, Navigation)?.props.searchPlaceholder).toBeNull();
+
 		warnSpy.mockRestore();
 	});
 

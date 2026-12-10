@@ -176,6 +176,7 @@ describe('generating a sanity image url', () => {
 		const url = urlForImage(buildImage(), 300);
 
 		const params = new URL(assertUrlDefined(url)).searchParams;
+
 		expect(params.get('w')).toBe('300');
 		expect(params.get('h')).toBe('300');
 		expect(params.get('fit')).toBe('crop');
@@ -196,6 +197,7 @@ describe('generating a sanity image url', () => {
 		const url = urlForImage(buildImage(), 300, 400);
 
 		const params = new URL(assertUrlDefined(url)).searchParams;
+
 		expect(params.get('w')).toBe('400');
 		expect(params.get('h')).toBe('300');
 		expect(params.get('fit')).toBe('crop');
@@ -207,6 +209,7 @@ describe('generating a sanity image url', () => {
 		const url = urlForImage(buildImage());
 
 		const params = new URL(assertUrlDefined(url)).searchParams;
+
 		expect(params.get('fit')).toBe('max');
 		expect(params.get('q')).toBe('90');
 		expect(params.has('w')).toBe(false);
@@ -238,6 +241,7 @@ describe('generating a sanity image url for another service', () => {
 		const url = urlForSharedImage(buildImage(), 630, 1200);
 
 		const params = new URL(assertUrlDefined(url)).searchParams;
+
 		expect(params.get('w')).toBe('1200');
 		expect(params.get('h')).toBe('630');
 		expect(params.get('fit')).toBe('crop');
@@ -259,6 +263,7 @@ describe('generating a scaled down sanity image url', () => {
 		const url = urlForImageMax(buildImage(), 2560);
 
 		const params = new URL(assertUrlDefined(url)).searchParams;
+
 		expect(params.get('w')).toBe('2560');
 		expect(params.get('fit')).toBe('max');
 		expect(params.has('h')).toBe(false);

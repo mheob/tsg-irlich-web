@@ -1,8 +1,8 @@
 import type { SearchResult, SearchTab } from '@/lib/search/types';
 
 import { getTotalHits } from '../_shared/search-params';
-import { NoResults } from './no-results';
 import type { NoResultsContent } from './no-results';
+import { NoResults } from './no-results';
 import { SearchResults } from './search-results';
 import { SearchTabs } from './search-tabs';
 

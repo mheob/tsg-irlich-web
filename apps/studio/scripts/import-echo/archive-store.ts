@@ -1,7 +1,7 @@
 import type { SanityClient } from 'sanity';
 
-import { RELEASE_DESCRIPTION, RELEASE_TITLE } from './issue-document';
 import type { EchoIssueDocument } from './issue-document';
+import { RELEASE_DESCRIPTION, RELEASE_TITLE } from './issue-document';
 
 const DRAFTS_PREFIX = 'drafts.';
 

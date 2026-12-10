@@ -5,8 +5,8 @@ import type {
 	PageFlip,
 } from '@gullabs/react-flipbook';
 import { act, within } from '@testing-library/react';
-import { forwardRef, useImperativeHandle } from 'react';
 import type { ForwardedRef } from 'react';
+import { forwardRef, useImperativeHandle } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { renderWithUser } from '../../../../test-utils/render';

@@ -17,7 +17,8 @@ import type { FormFieldDefinition, FormValues } from '@/lib/forms/types';
 import { ErrorAlert, Form, SuccessAlert } from '../form';
 import { FieldRenderer } from './field-renderer';
 import { GroupField } from './group-field';
-import { HONEYPOT_NAME, Honeypot } from './honeypot';
+import { Honeypot } from './honeypot';
+import { HONEYPOT_NAME } from './honeypot-name';
 
 const SEND_ERROR = 'Die Anmeldung konnte nicht gesendet werden. Bitte versuche es später erneut.';
 const UNAVAILABLE_ERROR = 'Die Anmeldung ist gerade nicht möglich. Bitte lade die Seite neu.';

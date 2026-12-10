@@ -1,8 +1,8 @@
 import { access } from 'node:fs/promises';
 import path from 'node:path';
 
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import type { PDFDocumentLoadingTask, PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 // Under Node pdf.js runs its worker in-process and would import this file at runtime, which
 // Next.js' output tracing never sees (the spike failed with "Setting up fake worker failed").
 // Importing it statically ships the file, and evaluating it sets `globalThis.pdfjsWorker`, where

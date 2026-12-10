@@ -27,6 +27,7 @@ describe('the card of a page hit', () => {
 
 		// The mark inside the title does not change the name.
 		const link = getByRole('link', { name: 'Tanzen' });
+
 		expect(link.getAttribute('href')).toBe('/angebot/tanzen');
 	});
 
@@ -46,6 +47,7 @@ describe('the card of a page hit', () => {
 		const { getByRole } = renderWithUser(<SearchHitCard hit={buildHit()} words={['tanz']} />);
 
 		const marks = getByRole('link').querySelectorAll('mark');
+
 		expect([...marks].map((mark) => mark.textContent)).toStrictEqual(['Tanz']);
 	});
 
@@ -62,6 +64,7 @@ describe('the card of a page hit', () => {
 
 		// The title's match is "Tanz" with a capital, the snippet's is "tanz".
 		const match = getByText('tanz', { selector: 'mark' });
+
 		expect(match.parentElement?.textContent).toBe('Wir tanzen jeden Dienstag.');
 	});
 
@@ -75,6 +78,7 @@ describe('the card of a page hit', () => {
 		const { container } = renderWithUser(<SearchHitCard hit={buildHit()} words={['tanz']} />);
 
 		const image = container.querySelector('img');
+
 		expect(image?.getAttribute('src')).toBe(
 			'https://cdn.sanity.io/images/x/y/tanzen.jpg?w=480&h=270',
 		);

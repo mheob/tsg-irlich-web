@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { createLinearIssue } from '@/actions/create-linear-issue';
 
-import { renderWithUser } from '../../../../test-utils/render';
 import type { RenderWithUserResult } from '../../../../test-utils/render';
+import { renderWithUser } from '../../../../test-utils/render';
 import { danglingIdReferences, hydrate, renderOnServer } from '../../../../test-utils/ssr';
 import { FeedbackForm } from './form';
 
@@ -154,6 +154,7 @@ describe('the feedback form', () => {
 
 		await findByRole('heading', { name: 'Vielen Dank!' });
 		const alert = getByRole('alert');
+
 		expect(alert.textContent).toContain('Deine Ticketnummer für Nachfragen lautet: TSG-42.');
 
 		expect(mockedCreateLinearIssue).toHaveBeenCalledExactlyOnceWith({
@@ -180,6 +181,7 @@ describe('the feedback form', () => {
 		await user.click(getByRole('button', { name: 'Feedback senden' }));
 
 		await findByRole('heading', { name: 'Fehler' });
+
 		await expect(findByText('Der Server hat ein Problem.')).resolves.not.toBeNull();
 	});
 
@@ -195,6 +197,7 @@ describe('the feedback form', () => {
 		await user.click(getByRole('button', { name: 'Feedback senden' }));
 
 		const pendingButton = await findByRole('button', { name: 'Wird gesendet...' });
+
 		expect(pendingButton.hasAttribute('disabled')).toBe(true);
 
 		// Resolved with a server error rather than success, so the form (and its submit button)
@@ -202,6 +205,7 @@ describe('the feedback form', () => {
 		deferred.resolve({ serverError: 'Der Server hat ein Problem.' });
 
 		const enabledButton = await findByRole('button', { name: 'Feedback senden' });
+
 		expect(enabledButton.hasAttribute('disabled')).toBe(false);
 	});
 
@@ -248,6 +252,7 @@ describe('the feedback form', () => {
 				name: 'Titel',
 			}),
 		).toBe(title);
+
 		for (const field of [
 			title,
 			getByRole('textbox', { name: 'Beschreibung' }),

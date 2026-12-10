@@ -1,7 +1,7 @@
 import { SectionHeader } from '@/components/ui/section-header';
 
-import { DownloadCard } from './download-card';
 import type { MembershipDownload } from './download-card';
+import { DownloadCard } from './download-card';
 
 import styles from './downloads.module.css';
 

@@ -15,6 +15,7 @@ describe('the thumbnail of a hit', () => {
 		);
 
 		const image = container.querySelector('img');
+
 		expect(image?.getAttribute('alt')).toBe('');
 	});
 

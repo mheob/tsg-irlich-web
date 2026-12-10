@@ -17,8 +17,8 @@ import { TextareaWithLabel } from '@/components/ui/textarea';
 import { ErrorAlert, Form, FormField, SuccessAlert } from '@/components/with-logic/form';
 import { CONTACT_FORM_TITLE } from '@/constants/contact-form';
 import { useIsHydrated } from '@/hooks/use-is-hydrated';
-import { contactFormSchema, contactFormWithReceiverSchema } from '@/lib/validations/contact-form';
 import type { ContactFormData } from '@/lib/validations/contact-form';
+import { contactFormSchema, contactFormWithReceiverSchema } from '@/lib/validations/contact-form';
 import type { ResolvedImage } from '@/types/image.types';
 import type { ContactPageQueryResult } from '@/types/sanity.types.generated';
 

@@ -748,8 +748,8 @@ but commit -b feat/web-354-echo-archive-import -m "feat(studio): build the impor
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { buildIntroRequest, draftIntro } from './intro';
 import type { IntroInput } from './intro';
+import { buildIntroRequest, draftIntro } from './intro';
 
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
 const INPUT: IntroInput = {
@@ -1216,8 +1216,8 @@ Run: `pnpm --filter studio exec vp test run scripts/import-echo/archive-store.te
 ```ts
 import type { SanityClient } from 'sanity';
 
-import { RELEASE_DESCRIPTION, RELEASE_ID, RELEASE_TITLE } from './issue-document';
 import type { EchoIssueDocument } from './issue-document';
+import { RELEASE_DESCRIPTION, RELEASE_ID, RELEASE_TITLE } from './issue-document';
 
 const DRAFTS_PREFIX = 'drafts.';
 const VERSION_PREFIX = `versions.${RELEASE_ID}.`;
@@ -1394,16 +1394,16 @@ Run: `pnpm install` Expected: the lockfile links `packages/pdf-pages` into `apps
 `apps/studio/scripts/import-echo/run-import.test.ts`:
 
 ```ts
-import { describe, expect, it, vi } from 'vite-plus/test';
 import type { Mock } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 // @vitest-environment node
 import type { RenderedPage } from '@tsgi-web/pdf-pages';
 
 import type { ArchiveStore } from './archive-store';
 import type { IssuePlan } from './manifest';
-import { isSuccessful, runImport, summarize } from './run-import';
 import type { ImportDependencies } from './run-import';
+import { isSuccessful, runImport, summarize } from './run-import';
 
 const PDF_ID = 'file-8c3211369d3d2da0c150d50d7cb5bca911b15f5e-pdf';
 const SCAN: IssuePlan = {
@@ -1763,8 +1763,9 @@ import type { RenderedPage } from '@tsgi-web/pdf-pages';
 import { settle } from '@tsgi-web/shared';
 
 import type { ArchiveStore } from './archive-store';
-import { INTRO_PAGE_COUNT } from './intro';
 import type { IntroInput } from './intro';
+import { INTRO_PAGE_COUNT } from './intro';
+import type { EchoPage } from './issue-document';
 import {
 	ARCHIVE_CUTOFF,
 	RELEASE_TITLE,
@@ -1773,7 +1774,6 @@ import {
 	toPageFilename,
 	toPageText,
 } from './issue-document';
-import type { EchoPage } from './issue-document';
 import type { IssuePlan } from './manifest';
 
 const YEAR_LENGTH = 4;

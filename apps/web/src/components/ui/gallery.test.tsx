@@ -36,6 +36,7 @@ describe('gallery', () => {
 		await user.click(getByRole('button', { name: 'Bild 1 vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Bild 1' });
+
 		expect(within(dialog).getByRole('img', { name: 'Bild 1' })).not.toBeNull();
 	});
 
@@ -46,6 +47,7 @@ describe('gallery', () => {
 		await user.click(getByRole('button', { name: 'Bild 3 vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Bild 3' });
+
 		expect(within(dialog).getByRole('img', { name: 'Bild 3' })).not.toBeNull();
 	});
 
@@ -56,6 +58,7 @@ describe('gallery', () => {
 		await user.click(getByRole('button', { name: 'Bild 2 vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Bild 2' });
+
 		expect(within(dialog).getByRole('img', { name: 'Bild 2' })).not.toBeNull();
 	});
 
@@ -66,6 +69,7 @@ describe('gallery', () => {
 		await user.click(getByRole('button', { name: 'Bild 1 vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Bild 1' });
+
 		expect(within(dialog).getByRole('img', { name: 'Bild 1' })).not.toBeNull();
 	});
 
@@ -76,6 +80,7 @@ describe('gallery', () => {
 		await user.click(getByRole('button', { name: 'Bild 4 vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Bild 4' });
+
 		expect(within(dialog).getByRole('img', { name: 'Bild 4' })).not.toBeNull();
 	});
 
@@ -96,6 +101,7 @@ describe('gallery', () => {
 
 		for (const trigger of triggers) {
 			const alt = within(trigger).getByRole('img').getAttribute('alt');
+
 			expect(trigger.getAttribute('aria-label')).toBe(`${alt} vergrößern`);
 		}
 	});
@@ -120,8 +126,10 @@ describe('gallery', () => {
 			);
 
 			const [first, ...others] = getAllByRole('img');
+
 			expect(first?.getAttribute('loading')).toBe('eager');
 			expect(first?.getAttribute('fetchpriority')).toBe('high');
+
 			for (const image of others) {
 				expect(image.getAttribute('loading')).toBeNull();
 				expect(image.getAttribute('fetchpriority')).toBeNull();

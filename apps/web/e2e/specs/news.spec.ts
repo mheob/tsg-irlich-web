@@ -12,6 +12,7 @@ test.describe('news', () => {
 		await waitForPage(page);
 
 		const combobox = page.getByRole('combobox', { name: 'News-Kategorie' });
+
 		await expect(combobox).toHaveValue('Alle News');
 
 		// `waitForPage` proves the App Router exists, not that this island is hydrated. The server renders
@@ -20,6 +21,7 @@ test.describe('news', () => {
 		// for hydration and for the combobox to load; typing before that would land in the placeholder.
 		await expect(async () => {
 			await combobox.click();
+
 			await expect(page.getByRole('listbox')).toBeVisible({ timeout: 1000 });
 		}).toPass();
 
@@ -27,7 +29,9 @@ test.describe('news', () => {
 		await page.getByRole('option', { name: /^Fußball, \d+ Artikel$/u }).click();
 
 		await expect(page).toHaveURL('/news/fussball');
+
 		await waitForPage(page);
+
 		await expect(combobox).toHaveValue('Fußball');
 
 		await combobox.click();
@@ -52,6 +56,7 @@ test.describe('news', () => {
 			clientWidth: document.documentElement.clientWidth,
 			scrollWidth: document.documentElement.scrollWidth,
 		}));
+
 		expect(scrollWidth).toBe(clientWidth);
 	});
 
@@ -150,10 +155,12 @@ test.describe('news', () => {
 		await waitForPage(page);
 
 		const pagination = page.getByRole('navigation', { name: 'Seiten' });
+
 		// The first page of more than seven: pages 1 to 5, an ellipsis and the last page.
 		await expect(pagination.getByRole('link', { name: /^Seite \d+$/u })).toHaveCount(6);
 
 		const box = await pagination.getByRole('list').boundingBox();
+
 		expect(box?.x).toBeGreaterThanOrEqual(0);
 		expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(375);
 	});
@@ -175,6 +182,7 @@ test.describe('news', () => {
 		await expect(page).toHaveURL(/\/news\/[^/]+\/[^/]+/u);
 
 		const breadcrumb = page.getByRole('navigation', { name: 'breadcrumb' });
+
 		// The trail ends in the headline, not in the hero's title that every article shares.
 		await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText(title);
 
@@ -190,6 +198,7 @@ test.describe('news', () => {
 		await expect(page.getByRole('navigation', { name: 'breadcrumb' })).toContainText(categoryName);
 
 		await breadcrumb.getByRole('link', { name: 'News', exact: true }).click();
+
 		await expect(page).toHaveURL('/news');
 	});
 

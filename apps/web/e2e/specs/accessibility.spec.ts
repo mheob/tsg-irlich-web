@@ -120,6 +120,7 @@ test.describe('accessibility', () => {
 		await waitForPage(page);
 
 		expect(response?.status()).toBe(404);
+
 		await expectOneH1(page);
 		await expectNoAxeViolations(page, testInfo, 'not found');
 	});
@@ -169,6 +170,7 @@ test.describe('accessibility', () => {
 			await waitForPage(page);
 
 			await page.getByRole('button', { name: submit }).click();
+
 			// The registration form shows the same message under every empty required field.
 			await expect(page.getByText(error).first()).toBeVisible();
 
@@ -190,7 +192,9 @@ test.describe('accessibility', () => {
 		await openFirstDepartment(page);
 
 		await firstDrillDown(page).click();
+
 		await expect(page).toHaveURL(/\/angebot\/[^/]+\/[^/]+$/u);
+
 		await waitForPage(page);
 
 		await expectOneH1(page);

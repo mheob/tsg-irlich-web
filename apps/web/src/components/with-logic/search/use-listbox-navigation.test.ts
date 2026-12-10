@@ -1,11 +1,11 @@
-import { act, renderHook } from '@testing-library/react';
 import type { RenderHookResult } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import type { KeyboardEvent } from 'react';
-import { describe, expect, it, vi } from 'vite-plus/test';
 import type { Mock } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { useListboxNavigation } from './use-listbox-navigation';
 import type { ListboxNavigation } from './use-listbox-navigation';
+import { useListboxNavigation } from './use-listbox-navigation';
 
 const IDS = ['first', 'second', 'third'];
 

@@ -2,8 +2,8 @@ import { render } from '@testing-library/react';
 import type { PortableTextBlock } from 'next-sanity';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { PortableText } from './portable-text';
 import type { PortableTextValue } from './portable-text';
+import { PortableText } from './portable-text';
 
 /** Minimal shape of a mark definition, matching what `internalLink`/`externalLink` need. */
 interface MarkDef {
@@ -45,6 +45,7 @@ describe('portable text', () => {
 		const { getByText } = renderPortableText([textBlock('bq', 'Ein Zitat.', 'blockquote')]);
 
 		const quote = getByText('Ein Zitat.');
+
 		expect(quote.closest('blockquote')).not.toBeNull();
 	});
 
@@ -52,9 +53,11 @@ describe('portable text', () => {
 		const { getByRole } = renderPortableText([textBlock('section-1', 'Abschnitt', 'h2')]);
 
 		const heading = getByRole('heading', { level: 2, name: 'Abschnitt' });
+
 		expect(heading.id).toBe('section-1');
 
 		const anchor = getByRole('link', { name: 'Zum Abschnitt springen' });
+
 		expect(anchor.getAttribute('href')).toBe('#section-1');
 	});
 
@@ -62,9 +65,11 @@ describe('portable text', () => {
 		const { getByRole } = renderPortableText([textBlock('section-2', 'Unterabschnitt', 'h3')]);
 
 		const heading = getByRole('heading', { level: 3, name: 'Unterabschnitt' });
+
 		expect(heading.id).toBe('section-2');
 
 		const anchor = getByRole('link', { name: 'Zum Abschnitt springen' });
+
 		expect(anchor.getAttribute('href')).toBe('#section-2');
 	});
 
@@ -75,8 +80,11 @@ describe('portable text', () => {
 		]);
 
 		const list = getByRole('list');
+
 		expect(list.tagName).toBe('UL');
+
 		const items = list.querySelectorAll('li');
+
 		expect(items).toHaveLength(2);
 		expect(items[0]?.textContent).toBe('Erster Punkt');
 		expect(items[1]?.textContent).toBe('Zweiter Punkt');
@@ -89,8 +97,11 @@ describe('portable text', () => {
 		]);
 
 		const list = getByRole('list');
+
 		expect(list.tagName).toBe('OL');
+
 		const items = list.querySelectorAll('li');
+
 		expect(items).toHaveLength(2);
 		expect(items[0]?.textContent).toBe('Erster Schritt');
 		expect(items[1]?.textContent).toBe('Zweiter Schritt');
@@ -106,6 +117,7 @@ describe('portable text', () => {
 		]);
 
 		const link = getByRole('link', { name: 'Zu den News' });
+
 		expect(link.getAttribute('href')).toBe('/news/aktuelles');
 	});
 
@@ -132,6 +144,7 @@ describe('portable text', () => {
 		]);
 
 		const link = getByRole('link', { name: 'TSG Sponsoren (öffnet in neuem Tab)' });
+
 		expect(link.getAttribute('href')).toBe('https://sponsor.example.com');
 		expect(link.getAttribute('rel')).toBe('noopener noreferrer');
 		expect(link.getAttribute('target')).toBe('_blank');
@@ -165,6 +178,7 @@ describe('portable text', () => {
 		const link = getByRole('link', {
 			name: 'Skigebiet Gitschberg-Jochtal. (öffnet in neuem Tab)',
 		});
+
 		expect(link.querySelector('strong')?.textContent).toBe('Gitschberg-Jochtal');
 	});
 

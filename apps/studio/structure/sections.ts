@@ -3,8 +3,8 @@ import type { DocumentDefinition } from 'sanity';
 import type { ListBuilder, ListItemBuilder, StructureBuilder } from 'sanity/structure';
 
 import { getGroup } from './index';
-import { PAGE_LAYOUT, getPlacedPages } from './pages';
 import type { PageSection, SinglePageType } from './pages';
+import { PAGE_LAYOUT, getPlacedPages } from './pages';
 
 /** Single documents with a place of their own outside the pages. */
 const PLACED_ELSEWHERE: ReadonlySet<string> = new Set(['site-settings']);

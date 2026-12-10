@@ -1,10 +1,10 @@
 import { act } from '@testing-library/react';
 import type { ReactElement } from 'react';
-import { hydrateRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
+import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
-import { vi } from 'vite-plus/test';
 import type { Mock } from 'vite-plus/test';
+import { vi } from 'vite-plus/test';
 
 interface HydratedRoot {
 	/** Called by React for every hydration mismatch it recovers from; a clean hydration never calls it. */

@@ -180,7 +180,9 @@ describe('submitting a form', () => {
 
 		expect(result).toStrictEqual({ data: { status: 'registered' } });
 		expect(writeCreate).toHaveBeenCalledOnce();
+
 		const [document] = writeCreate.mock.calls[0] as [Record<string, unknown>];
+
 		expect(document).toMatchObject({
 			_type: 'form.submission',
 			form: { _ref: 'form-1', _type: 'reference' },
@@ -231,6 +233,7 @@ describe('submitting a form', () => {
 
 		const payloads = mockedSend.mock.calls.map(([payload]) => payload);
 		const organizer = payloads.find((payload) => payload.subject?.startsWith('Neuer Eingang'));
+
 		expect(organizer?.replyTo).toBe('b@example.com');
 		expect(organizer).not.toHaveProperty('bcc');
 	});
@@ -250,6 +253,7 @@ describe('submitting a form', () => {
 
 		const payloads = mockedSend.mock.calls.map(([payload]) => payload);
 		const organizer = payloads.find((payload) => payload.subject?.startsWith('Neuer Eingang'));
+
 		expect(organizer).not.toHaveProperty('replyTo');
 		expect(organizer).not.toHaveProperty('bcc');
 	});
@@ -258,6 +262,7 @@ describe('submitting a form', () => {
 		await submit();
 
 		const [document] = writeCreate.mock.calls[0] as [{ submittedAt: string }];
+
 		expect(new Date(document.submittedAt).toISOString()).toBe(document.submittedAt);
 	});
 

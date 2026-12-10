@@ -142,6 +142,7 @@ describe('the field renderer', () => {
 		const category = within(
 			getByRole('group', { description: 'Aktiv heißt: mindestens ein Einsatz', name: 'Kategorie' }),
 		);
+
 		expect(
 			['Hobby', 'Aktive'].map((name) =>
 				category.getByRole('button', { name }).getAttribute('aria-pressed'),
@@ -150,7 +151,9 @@ describe('the field renderer', () => {
 		expect(
 			getByRole('combobox', { description: 'Wie im Shop', name: 'Größe' }).textContent,
 		).toContain('M');
+
 		const food = within(getByRole('group', { name: 'Essen' }));
+
 		expect(
 			['Bratwurst', 'Pommes'].map((name) =>
 				food.getByRole('checkbox', { name }).getAttribute('aria-checked'),
@@ -170,6 +173,7 @@ describe('the field renderer', () => {
 		await user.click(getByRole('button', { name: 'Anmelden' }));
 
 		await findByText('Danke');
+
 		// Pressing the pressed button again takes the choice back.
 		expect(mockedSubmitForm).toHaveBeenCalledWith(
 			expect.objectContaining({ values: { cat: '', food: ['Bratwurst', 'Pommes'], size: '' } }),

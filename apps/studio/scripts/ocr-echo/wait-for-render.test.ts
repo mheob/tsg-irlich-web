@@ -2,8 +2,8 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { RenderState, SwapTarget } from './swap-store';
-import { waitForRender } from './wait-for-render';
 import type { WaitDeps } from './wait-for-render';
+import { waitForRender } from './wait-for-render';
 
 const OLD_PDF = 'file-1111111111111111111111111111111111111111-pdf';
 const NEW_PDF = 'file-2222222222222222222222222222222222222222-pdf';

@@ -1,6 +1,6 @@
 import type { LivePerspective } from 'next-sanity/live';
-import { vi } from 'vite-plus/test';
 import type { MockedFunction } from 'vite-plus/test';
+import { vi } from 'vite-plus/test';
 
 import { sanityFetch } from '@/lib/sanity/live';
 

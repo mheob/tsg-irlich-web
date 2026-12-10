@@ -1,8 +1,8 @@
-import { parseBody } from 'next-sanity/webhook';
 import type { ParsedBody } from 'next-sanity/webhook';
+import { parseBody } from 'next-sanity/webhook';
 import { revalidatePath, revalidateTag } from 'next/cache';
-import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 
 import { env } from '@/lib/env';
 import {

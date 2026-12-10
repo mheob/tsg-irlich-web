@@ -86,6 +86,7 @@ describe('the empty state of a search', () => {
 		);
 
 		const external = getByRole('link', { name: /Stadt Neuwied/u });
+
 		expect(external.getAttribute('target')).toBe('_blank');
 		expect(external.getAttribute('rel')).toBe('noopener noreferrer');
 	});

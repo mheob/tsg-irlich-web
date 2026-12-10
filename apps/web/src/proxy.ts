@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 
 import { ARCHIVE_ROBOTS_TAG, toCdnUrl } from '@/lib/echo/archive-url';
 import { dataset, projectId } from '@/lib/sanity/api';

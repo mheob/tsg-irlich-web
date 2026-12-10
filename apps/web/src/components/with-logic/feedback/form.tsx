@@ -8,8 +8,8 @@ import { settle } from '@tsgi-web/shared';
 
 import { createLinearIssue } from '@/actions/create-linear-issue';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { feedbackFormSchema } from '@/lib/validations/feedback';
 import type { FeedbackFormValues } from '@/lib/validations/feedback';
+import { feedbackFormSchema } from '@/lib/validations/feedback';
 
 import { ErrorAlert, Form } from '../form';
 import { BrowserField } from './browse-field';

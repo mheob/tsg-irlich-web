@@ -383,6 +383,7 @@ describe('search page', () => {
 			const { getByRole } = await renderPage({ q: 'Tanzen', typ: 'seiten' });
 
 			const form = getByRole('search') as HTMLFormElement;
+
 			expect(Object.fromEntries(new FormData(form))).toStrictEqual({ q: 'Tanzen', typ: 'seiten' });
 		});
 

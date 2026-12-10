@@ -1,7 +1,7 @@
 import { Body, Container, Head, Heading, Html, Link, Preview, Tailwind, Text } from 'react-email';
 
-import { AnswerSections } from '../components/form/answer-sections';
 import type { EmailAnswerSection } from '../components/form/answer-sections';
+import { AnswerSections } from '../components/form/answer-sections';
 import { tailwindConfig } from '../tailwind.config';
 
 function FormSubmissionNotificationEmail({

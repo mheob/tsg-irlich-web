@@ -160,6 +160,7 @@ describe(searchSite, () => {
 			next: { revalidate: 3600, tags: [...SEARCH_PAGE_TYPES, 'news.article', 'news.category'] },
 			perspective: 'published',
 		};
+
 		expect(mockedFetch.mock.calls.map((call) => call[2])).toStrictEqual([
 			expected,
 			expected,

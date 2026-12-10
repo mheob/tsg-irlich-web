@@ -38,6 +38,7 @@ describe('form field group', () => {
 
 	it('rejects minItems above maxItems', () => {
 		const [validate] = getField('maxItems').validation({ custom: (fn) => fn });
+
 		expect(validate(2, { parent: { minItems: 6 } })).toBe(
 			'Das Maximum darf nicht kleiner als das Minimum sein',
 		);

@@ -57,6 +57,7 @@ describe('the hero of a page', () => {
 		);
 
 		const image = getByRole('img', { name: 'Ein Büro' });
+
 		expect(image.getAttribute('loading')).toBe('eager');
 		expect(image.getAttribute('fetchpriority')).toBe('high');
 	});
@@ -141,6 +142,7 @@ describe('the hero of a page', () => {
 				'Fußball',
 				'1. Mannschaft',
 			]);
+
 			const links = within(nav).getAllByRole('link');
 
 			// The text itself, which carries the invisible characters the overlays read.

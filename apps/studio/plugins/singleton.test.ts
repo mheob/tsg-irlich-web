@@ -3,8 +3,8 @@ import type { StructureResolverContext } from 'sanity/structure';
 import { describe, expect, it } from 'vite-plus/test';
 
 import { SinglePageInput } from '@/components/single-page-input';
-import { DIVIDER_TITLE, createFakeStructureBuilder } from '@/test-utils/fake-structure-builder';
 import type { FakeBuilder } from '@/test-utils/fake-structure-builder';
+import { DIVIDER_TITLE, createFakeStructureBuilder } from '@/test-utils/fake-structure-builder';
 
 import { pageStructure, singletonPlugin } from './singleton';
 

@@ -87,6 +87,7 @@ describe('category combobox', () => {
 
 		await waitFor(() => {
 			const combobox = getByRole('combobox', { name: 'News-Kategorie' });
+
 			expect(isPlaceholder(combobox)).toBe(false);
 			expect(document.activeElement).toBe(combobox);
 		});
@@ -121,6 +122,7 @@ describe('category combobox', () => {
 		await waitFor(() => {
 			expect(isPlaceholder(getByRole('combobox', { name: 'News-Kategorie' }))).toBe(false);
 		});
+
 		expect(queryAllByRole('option')).toStrictEqual([]);
 		expect(document.activeElement).not.toBe(getByRole('combobox', { name: 'News-Kategorie' }));
 	});
@@ -129,6 +131,7 @@ describe('category combobox', () => {
 		const { getByRole } = renderWithUser(<CategoryCombobox categories={CATEGORIES} total={95} />);
 
 		await delay(50);
+
 		expect(isPlaceholder(getByRole('combobox', { name: 'News-Kategorie' }))).toBe(true);
 
 		globalThis.dispatchEvent(new Event('load'));
