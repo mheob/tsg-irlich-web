@@ -20,7 +20,7 @@ One round of updates is one Linear ticket, one branch, one PR into `next`, and i
 | Overrides | `overrides:` in `pnpm-workspace.yaml` | review every round, see step 6 |
 | Playwright | catalog + image in `.github/workflows/e2e.yml`, `apps/web/scripts/update-screenshots.sh`, tag in `apps/web/AGENTS.md` | all together, image digest from MCR |
 | Node patch | `.node-version` | alone; the `engines` ranges stay |
-| Node minor/major | `.node-version`, `engines.node` in three `package.json`, `@types/node`, docs | see the root `AGENTS.md` (Deployment) |
+| Node minor/major | `.node-version`, `engines.node` in three `package.json`, `@types/node`, docs | see `docs/agents/deployment.md` |
 | pnpm | `packageManager` in the root `package.json`, docs | then the `update-md-data` skill |
 | GitHub Actions | SHA pins with a `# vX.Y.Z` comment in `.github/workflows/*.yml` | resolve the tag to its SHA |
 | Snyk ignores | `apps/web/.snyk`, `apps/studio/.snyk`, `packages/email/.snyk` | review every round, see step 7 |
