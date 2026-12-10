@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { waitFor } from '@testing-library/react';
+import { configure, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { renderWithUser } from '../../../../test-utils/render';
@@ -32,6 +32,9 @@ describe('category combobox', () => {
 	// page counts as still loading, so only using the placeholder loads the combobox unless a case says
 	// otherwise: a load right after the first render would swap the placeholder from under the click.
 	beforeEach(async () => {
+		// The lazy load of Base UI behind each fresh import takes longer than the one second Testing
+		// Library waits by default on a loaded CI runner that also collects coverage.
+		configure({ asyncUtilTimeout: 5000 });
 		vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
 		vi.resetModules();
 		({ CategoryCombobox } = await import('./category-combobox'));
