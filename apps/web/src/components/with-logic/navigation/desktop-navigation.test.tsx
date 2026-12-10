@@ -111,6 +111,7 @@ describe('desktop navigation', () => {
 		await user.click(trigger);
 
 		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+
 		const panel = getByRole('link', { name: 'Übersicht' }).closest('ul') as HTMLElement;
 
 		expect(
@@ -148,6 +149,7 @@ describe('desktop navigation', () => {
 		await waitFor(() => {
 			expect(queryByRole('link', { name: 'Übersicht' })).toBeNull();
 		});
+
 		expect(getByRole('button', { name: 'Verein' }).getAttribute('aria-expanded')).toBe('false');
 	});
 
@@ -177,6 +179,7 @@ describe('desktop navigation', () => {
 		await waitFor(() => {
 			expect(queryByRole('link', { name: 'Übersicht' })).toBeNull();
 		});
+
 		expect(getByRole('button', { name: 'Verein' }).getAttribute('aria-expanded')).toBe('false');
 	});
 
@@ -187,6 +190,7 @@ describe('desktop navigation', () => {
 		const desktop = globalThis.matchMedia('(min-width: 64rem)');
 
 		await user.click(getByRole('button', { name: 'Verein' }));
+
 		expect(queryByRole('link', { name: 'Übersicht' })).not.toBeNull();
 
 		act(() => {
@@ -199,6 +203,7 @@ describe('desktop navigation', () => {
 		act(() => {
 			dispatchMediaQueryChange(desktop, true);
 		});
+
 		expect(queryByRole('link', { name: 'Übersicht' })).toBeNull();
 		expect(getByRole('button', { name: 'Verein' }).getAttribute('aria-expanded')).toBe('false');
 	});
@@ -238,6 +243,7 @@ describe('desktop navigation', () => {
 		await waitFor(() => {
 			expect(queryByRole('link', { name: 'Übersicht' })).toBeNull();
 		});
+
 		expect(getByRole('button', { name: 'Verein' }).getAttribute('aria-expanded')).toBe('false');
 	});
 });

@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { sendContactForm } from '@/actions/send-contact-form';
 
-import { renderWithUser } from '../../../test-utils/render';
 import type { RenderWithUserResult } from '../../../test-utils/render';
+import { renderWithUser } from '../../../test-utils/render';
 import { danglingIdReferences, hydrate, renderOnServer } from '../../../test-utils/ssr';
 import { ContactForm } from './contact-form';
 
@@ -167,6 +167,7 @@ describe('the contact form', () => {
 		await user.click(getByRole('button', { name: 'Kontaktiere uns' }));
 
 		await findByRole('heading', { name: 'Fehler' });
+
 		await expect(findByText('Der Server hat ein Problem.')).resolves.not.toBeNull();
 	});
 
@@ -206,6 +207,7 @@ describe('the contact form', () => {
 		await user.click(getByRole('button', { name: 'Kontaktiere uns' }));
 
 		const pendingButton = await findByRole('button', { name: 'Wird gesendet...' });
+
 		expect(pendingButton.hasAttribute('disabled')).toBe(true);
 
 		// Resolved with a server error rather than success, so the form (and its submit button)
@@ -214,6 +216,7 @@ describe('the contact form', () => {
 		deferred.resolve({ serverError: 'Der Server hat ein Problem.' });
 
 		const enabledButton = await findByRole('button', { name: 'Kontaktiere uns' });
+
 		expect(enabledButton.hasAttribute('disabled')).toBe(false);
 	});
 
@@ -272,6 +275,7 @@ describe('the contact form', () => {
 			description: 'Kein Empfänger ausgewählt.',
 			name: 'Empfänger',
 		});
+
 		expect(select.getAttribute('aria-invalid')).toBe('true');
 	});
 
@@ -319,6 +323,7 @@ describe('the contact form', () => {
 				name: 'Name',
 			}),
 		).toBe(name);
+
 		for (const field of [
 			name,
 			getByRole('textbox', { name: 'Nachricht' }),

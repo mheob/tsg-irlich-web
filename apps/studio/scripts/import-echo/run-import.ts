@@ -2,8 +2,9 @@ import type { RenderedPage } from '@tsgi-web/pdf-pages';
 import { settle } from '@tsgi-web/shared';
 
 import type { ArchiveStore } from './archive-store';
-import { INTRO_PAGE_COUNT } from './intro';
 import type { IntroInput } from './intro';
+import { INTRO_PAGE_COUNT } from './intro';
+import type { EchoPage } from './issue-document';
 import {
 	ARCHIVE_CUTOFF,
 	RELEASE_TITLE,
@@ -12,7 +13,6 @@ import {
 	toPageFilename,
 	toPageText,
 } from './issue-document';
-import type { EchoPage } from './issue-document';
 import type { IssuePlan } from './manifest';
 
 const YEAR_LENGTH = 4;

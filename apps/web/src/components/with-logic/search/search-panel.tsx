@@ -2,8 +2,8 @@
 
 import { LoaderCircle, Search, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useRef, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent, RefObject } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { cn } from '@tsgi-web/shared';
 
@@ -24,8 +24,8 @@ import { SearchPanelHits } from './search-panel-hits';
 import { SearchPanelNotice, SearchPanelPopular } from './search-panel-states';
 import { useListboxNavigation } from './use-listbox-navigation';
 import { usePopularSearches } from './use-popular-searches';
-import { useSearchResults } from './use-search-results';
 import type { SearchStatus } from './use-search-results';
+import { useSearchResults } from './use-search-results';
 
 /** The placeholder while the singleton of the search page is missing. */
 const FALLBACK_PLACEHOLDER = 'Wonach suchst du?';

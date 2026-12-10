@@ -1,7 +1,7 @@
 import { PortableText } from '@/components/ui/portable-text';
 import { NavigationAnchor } from '@/components/with-logic/navigation/navigation-anchor';
-import { getNavigationEntries } from '@/components/with-logic/navigation/navigation-entries';
 import type { NavigationLink } from '@/components/with-logic/navigation/navigation-entries';
+import { getNavigationEntries } from '@/components/with-logic/navigation/navigation-entries';
 import { SEARCH_PATH } from '@/lib/search/path';
 import type { SearchPageQueryResult } from '@/types/sanity.types';
 

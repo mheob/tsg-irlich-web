@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { buildIntroRequest, checkIntroAccess, draftIntro } from './intro';
 import type { IntroInput } from './intro';
+import { buildIntroRequest, checkIntroAccess, draftIntro } from './intro';
 
 // Made up per run, so no key-shaped literal sits in the repository.
 const API_KEY = randomUUID();

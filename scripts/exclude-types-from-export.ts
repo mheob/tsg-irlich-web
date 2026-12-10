@@ -63,8 +63,8 @@ async function readExportFolder(workDir: string, archivePath: string): Promise<s
 /**
  * Removes every document of the given types from a `sanity datasets export` archive, in place.
  * Assets and everything else in the archive stay untouched.
- * @param archivePath The `.tar.gz` the export wrote.
- * @param types The `_type` values to drop.
+ * @param archivePath - The `.tar.gz` the export wrote.
+ * @param types - The `_type` values to drop.
  * @returns The number of removed documents.
  */
 export async function excludeTypesFromExport(

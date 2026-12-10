@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { expect, it } from 'vite-plus/test';
 import type { MockedFunction } from 'vite-plus/test';
+import { expect, it } from 'vite-plus/test';
 
 import { PAGE_HERO_IMAGE } from './page-images';
 

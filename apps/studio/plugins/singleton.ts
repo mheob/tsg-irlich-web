@@ -1,5 +1,5 @@
-import { definePlugin } from 'sanity';
 import type { DocumentDefinition } from 'sanity';
+import { definePlugin } from 'sanity';
 import type { StructureResolver } from 'sanity/structure';
 
 import { SinglePageInput } from '@/components/single-page-input';
@@ -36,7 +36,7 @@ const singletonPlugin = definePlugin((types: string[]) => ({
  * The StructureResolver is how we're changing the DeskTool structure to linking to document
  * (named Singleton) like how "Home" is handled.
  *
- * @param typeDefinitionArray The array of document definitions that are singletons
+ * @param typeDefinitionArray - The array of document definitions that are singletons
  * @returns The StructureResolver
  */
 function pageStructure(typeDefinitionArray: DocumentDefinition[]): StructureResolver {

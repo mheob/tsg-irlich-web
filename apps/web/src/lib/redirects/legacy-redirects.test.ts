@@ -225,6 +225,7 @@ describe('legacy redirects', () => {
 
 	it('lists every old article once, as a slug that needs no escaping', () => {
 		expect(new Set(LEGACY_ARTICLE_SLUGS).size).toBe(LEGACY_ARTICLE_SLUGS.length);
+
 		for (const slug of LEGACY_ARTICLE_SLUGS) {
 			expect(slug).toMatch(/^[\da-z]+(?:-[\da-z]+)*$/u);
 		}

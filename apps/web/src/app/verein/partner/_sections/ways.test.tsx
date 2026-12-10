@@ -81,10 +81,12 @@ describe('the ways section of the partner page', () => {
 		);
 
 		rerender(<Ways {...buildSection({ ideaCta: undefined })} inquiry={INQUIRY} />);
+
 		expect(queryByText('Du hast eine eigene Idee?')).toBeNull();
 		expect(queryByRole('link', { name: 'Jetzt melden' })).toBeNull();
 
 		rerender(<Ways {...buildSection({ ideaText: undefined })} inquiry={INQUIRY} />);
+
 		expect(queryByRole('link', { name: 'Jetzt melden' })).toBeNull();
 	});
 });

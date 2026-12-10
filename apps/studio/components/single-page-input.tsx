@@ -1,10 +1,10 @@
 import { Card, Stack, Text } from '@sanity/ui';
 import type { ReactNode } from 'react';
-import { useSchema } from 'sanity';
 import type { InputProps } from 'sanity';
+import { useSchema } from 'sanity';
 
-import { findSinglePage } from '@/structure/pages';
 import type { SinglePageInfo } from '@/structure/pages';
+import { findSinglePage } from '@/structure/pages';
 
 /**
  * Tells the editors where a single page sits on the website: its address, the page it sits under,

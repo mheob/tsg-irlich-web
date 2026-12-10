@@ -32,6 +32,7 @@ describe('form field date', () => {
 	it('requires a reference date when a minimum age is set', () => {
 		const { validation } = getField('referenceDate');
 		const validate = validation?.({ custom: (fn) => fn });
+
 		expect(validate?.(undefined, { parent: { minAge: 16 } })).toBe('Bitte einen Stichtag angeben');
 		expect(validate?.(undefined, { parent: {} })).toBe(true);
 		expect(validate?.('2026-01-01', { parent: { minAge: 16 } })).toBe(true);

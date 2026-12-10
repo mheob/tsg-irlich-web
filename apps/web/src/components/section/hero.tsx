@@ -1,6 +1,6 @@
 import { stegaClean } from 'next-sanity';
-import Image from 'next/image';
 import type { ImageProps } from 'next/image';
+import Image from 'next/image';
 import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '@tsgi-web/shared';

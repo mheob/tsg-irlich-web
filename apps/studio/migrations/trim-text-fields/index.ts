@@ -1,5 +1,5 @@
-import { defineMigration, set } from 'sanity/migrate';
 import type { Path } from 'sanity/migrate';
+import { defineMigration, set } from 'sanity/migrate';
 
 import { normalizeLineSpacing, normalizeTextSpacing } from '../../utils/whitespace';
 

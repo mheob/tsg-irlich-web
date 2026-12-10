@@ -120,7 +120,9 @@ describe('search route', () => {
 		const response = await GET(requestFor('?q=Tanzen'));
 
 		expect(response.status).toBe(200);
+
 		const result = (await response.json()) as SearchResult;
+
 		expect(result.query).toBe('Tanzen');
 		expect(result.totals).toStrictEqual({ news: 1, pages: 1 });
 		expect(result.pages).toMatchObject([

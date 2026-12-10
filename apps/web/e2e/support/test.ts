@@ -1,5 +1,5 @@
-import { test as base } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { test as base } from '@playwright/test';
 
 /** The Live Content API stream `<SanityLive />` opens from the browser. */
 const LIVE_EVENTS = '**/data/live/events/**';

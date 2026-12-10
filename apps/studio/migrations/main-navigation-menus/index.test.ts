@@ -1,5 +1,5 @@
-import { at, set } from 'sanity/migrate';
 import type { SanityDocument } from 'sanity/migrate';
+import { at, set } from 'sanity/migrate';
 import { describe, expect, it } from 'vite-plus/test';
 
 import migration, { toMenuOrLink } from './index';

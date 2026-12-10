@@ -1,8 +1,8 @@
 import { RiMenuLine } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-import { navigationTitleField } from './navigation-link';
 import type { NavigationLinkPreview } from './navigation-link';
+import { navigationTitleField } from './navigation-link';
 
 /** More children than this make the dropdown hard to scan. */
 const MAX_CHILDREN = 8;

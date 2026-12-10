@@ -3,8 +3,8 @@ import { settle } from '@tsgi-web/shared';
 import type { OcrEntry } from './manifest';
 import type { OcrTools } from './ocrmypdf';
 import type { SwapStore, SwapTarget } from './swap-store';
-import { needsRecognition, prepareTextLayer } from './text-layer';
 import type { PreparedPdf, TextLayerDeps } from './text-layer';
+import { needsRecognition, prepareTextLayer } from './text-layer';
 import { RENDER_TIMEOUT_MS, RERENDER_HINT, waitForRender } from './wait-for-render';
 
 const SOURCE_LABELS: Record<PreparedPdf['source'], string> = {

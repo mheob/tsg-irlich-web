@@ -138,6 +138,8 @@ export function presentationWithPreview(): PluginOptions {
 		previewUrl: {
 			initial: previewUrl,
 			previewMode: {
+				// Studio 6.28 marks `disable` as not yet implemented, but the website's draft-mode route still needs the address.
+				// oxlint-disable-next-line typescript/no-deprecated
 				disable: '/api/draft-mode/disable',
 				enable: '/api/draft-mode/enable',
 			},

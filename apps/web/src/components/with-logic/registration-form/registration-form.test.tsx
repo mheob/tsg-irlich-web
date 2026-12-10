@@ -7,8 +7,8 @@ import { submitForm } from '@/actions/submit-form';
 import type { FormFieldDefinition } from '@/lib/forms/types';
 
 import { blockText, field } from '../../../../test-utils/form-fields';
-import { renderWithUser } from '../../../../test-utils/render';
 import type { RenderWithUserResult } from '../../../../test-utils/render';
+import { renderWithUser } from '../../../../test-utils/render';
 import { hydrate, renderOnServer } from '../../../../test-utils/ssr';
 import { RegistrationForm } from './registration-form';
 
@@ -81,6 +81,7 @@ describe('the registration form', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		await rendered.findByText(SUCCESS_TEXT);
+
 		expect(mockedSubmitForm).toHaveBeenCalledExactlyOnceWith({
 			formId: 'form-1',
 			hp_confirm: '',
@@ -105,6 +106,7 @@ describe('the registration form', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		await rendered.findByText(SUCCESS_TEXT);
+
 		expect(mockedSubmitForm).toHaveBeenCalledWith(
 			expect.objectContaining({ hp_confirm: 'https://spam.example' }),
 		);
@@ -118,6 +120,7 @@ describe('the registration form', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		const alert = await rendered.findByRole('alert');
+
 		expect(alert.textContent).toContain(SUCCESS_TEXT);
 		expect(rendered.queryByRole('button', { name: 'Anmelden' })).toBeNull();
 		expect(rendered.queryByRole('textbox', { name: 'Teamname' })).toBeNull();
@@ -131,6 +134,7 @@ describe('the registration form', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Auf die Warteliste' }));
 
 		const alert = await rendered.findByRole('alert');
+
 		expect(alert.textContent).toContain(WAITLIST_SUCCESS_TEXT);
 		expect(rendered.queryByText(SUCCESS_TEXT)).toBeNull();
 	});
@@ -155,6 +159,7 @@ describe('the registration form', () => {
 		deferred.resolve({ serverError: 'Fehler' });
 
 		await rendered.findByText(SEND_ERROR);
+
 		expect(rendered.getByRole('button', { name: 'Anmelden' }).hasAttribute('disabled')).toBe(false);
 	});
 

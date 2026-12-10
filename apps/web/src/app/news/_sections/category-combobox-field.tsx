@@ -13,8 +13,8 @@ import {
 } from '@/components/ui/combobox';
 import type { NewsCategoriesQueryResult } from '@/types/sanity.types';
 
-import { getCategoryOptions, getCurrentHref } from './category-options';
 import type { CategoryOption } from './category-options';
+import { getCategoryOptions, getCurrentHref } from './category-options';
 
 interface CategoryComboboxFieldProps extends NewsCategoriesQueryResult {
 	/** The slug of the category whose page renders the combobox; the overview passes none. */

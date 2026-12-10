@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { urlForImage, urlForImageMax } from '@/lib/sanity/utils';
-import { getGalleryImages, getInitials } from '@/utils/image';
 import type { GalleryImageSource } from '@/utils/image';
+import { getGalleryImages, getInitials } from '@/utils/image';
 
 // `getGalleryImages` only orchestrates `urlForImage`/`urlForImageMax`; Task 5
 // (`src/lib/sanity/utils.test.ts`) already pins their real behavior, so this file mocks both to

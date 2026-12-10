@@ -251,9 +251,11 @@ describe('export sheets', () => {
 
 		expect(names[1]).toBe('Spielerinnen Team mit einem seh');
 		expect(names[1]).not.toMatch(/[[\]:*?/\\]/u);
+
 		for (const name of names) {
 			expect(name.length).toBeLessThanOrEqual(31);
 		}
+
 		expect(names[2]).toMatch(/ \(2\)$/u);
 		expect(names.slice(3)).toStrictEqual(['Tabelle', 'Tabelle (2)', 'anmeldungen (2)']);
 		expect(new Set(names.map((name) => name.toLowerCase())).size).toBe(names.length);

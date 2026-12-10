@@ -1,7 +1,7 @@
 'use client';
 
-import { HTMLFlipBook } from '@gullabs/react-flipbook';
 import type { BookSnapshot, FlipBookHandle, PointerKind } from '@gullabs/react-flipbook';
+import { HTMLFlipBook } from '@gullabs/react-flipbook';
 import { ZoomIn } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 

@@ -49,7 +49,9 @@ test.describe('structured data', () => {
 			.getByRole('link', { name: /^Mehr über .* erfahren$/u })
 			.first()
 			.click();
+
 		await expect(page).toHaveURL(/\/angebot\/fussball\/[^/]+$/u);
+
 		await waitForPage(page);
 
 		const blocks = await readStructuredData(page);
@@ -71,6 +73,7 @@ test.describe('structured data', () => {
 		expect(typesOf(blocks)).toStrictEqual(
 			expect.arrayContaining(['BreadcrumbList', 'NewsArticle', 'SportsOrganization', 'WebSite']),
 		);
+
 		const article = blocks.find((block) => block['@type'] === 'NewsArticle');
 		const trail = blocks.find((block) => block['@type'] === 'BreadcrumbList') as
 			| { itemListElement: { name: string }[] }

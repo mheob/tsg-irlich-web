@@ -18,6 +18,7 @@ describe('the contact link', () => {
 		);
 
 		const link = getByRole('button');
+
 		expect(link.getAttribute('href')).toBe('#');
 
 		await user.click(link);

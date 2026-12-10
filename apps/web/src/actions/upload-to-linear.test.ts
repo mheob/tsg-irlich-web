@@ -222,6 +222,7 @@ describe('completing an upload to linear', () => {
 		expect(result).toStrictEqual({ data: { assetUrl: 'https://uploads.linear.app/asset-1' } });
 
 		const { variables } = parseGraphqlBody(mock.calls[0]);
+
 		expect(variables).toStrictEqual({ contentType: 'image/png', filename: 'photo.png', size: 4 });
 		expect({
 			authorization: mock.calls[0].headers.authorization,

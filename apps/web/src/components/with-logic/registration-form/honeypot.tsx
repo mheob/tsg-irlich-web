@@ -1,7 +1,6 @@
 import { useFormContext } from 'react-hook-form';
 
-/** The name of the honeypot, in the form and in the action's input. */
-const HONEYPOT_NAME = 'hp_confirm';
+import { HONEYPOT_NAME } from './honeypot-name';
 
 /**
  * A text input no visitor sees, reaches or has filled in by the browser: off-screen, hidden from
@@ -25,4 +24,4 @@ function Honeypot() {
 	);
 }
 
-export { HONEYPOT_NAME, Honeypot };
+export { Honeypot };

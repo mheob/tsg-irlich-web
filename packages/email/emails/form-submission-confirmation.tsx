@@ -1,7 +1,7 @@
 import { Body, Container, Head, Html, Preview, Tailwind, Text } from 'react-email';
 
-import { AnswerSections } from '../components/form/answer-sections';
 import type { EmailAnswerSection } from '../components/form/answer-sections';
+import { AnswerSections } from '../components/form/answer-sections';
 import { LineBreaks } from '../components/form/line-breaks';
 import { tailwindConfig } from '../tailwind.config';
 

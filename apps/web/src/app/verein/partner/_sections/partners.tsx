@@ -5,8 +5,8 @@ import { cn } from '@tsgi-web/shared';
 import { SectionHeader } from '@/components/ui/section-header';
 import { getMailHref } from '@/utils/mail';
 
-import { getPartnerColumns } from '../_shared/partner-grid';
 import type { PartnerColumns } from '../_shared/partner-grid';
+import { getPartnerColumns } from '../_shared/partner-grid';
 import type { Inquiry, PartnersSection, Sponsor } from '../_shared/types';
 import { SponsorTile } from './sponsor-tile';
 

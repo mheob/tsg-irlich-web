@@ -914,8 +914,8 @@ Run: `pnpm --filter web exec vp test run src/components/with-logic/flipbook/flip
 ```tsx
 'use client';
 
-import HTMLFlipBook from '@gullabs/react-flipbook';
 import type { BookSnapshot, FlipBookHandle } from '@gullabs/react-flipbook';
+import HTMLFlipBook from '@gullabs/react-flipbook';
 import { useMemo, useRef, useState } from 'react';
 
 import { ArrowButton } from '@/components/ui/arrow-button';
@@ -1132,8 +1132,8 @@ Run: `pnpm --filter web exec vp test run src/components/with-logic/flipbook/flip
 ```tsx
 'use client';
 
-import { lazy, Suspense, useMemo, useSyncExternalStore } from 'react';
 import type { CSSProperties } from 'react';
+import { lazy, Suspense, useMemo, useSyncExternalStore } from 'react';
 
 import type { FlipbookProps } from './flipbook';
 import type { FlipbookPage } from './types';

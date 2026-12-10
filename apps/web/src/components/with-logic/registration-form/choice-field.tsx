@@ -1,7 +1,7 @@
 import { CheckboxGroup } from '@base-ui/react/checkbox-group';
 import { useId } from 'react';
-import { useFormContext } from 'react-hook-form';
 import type { ControllerRenderProps, FieldValues } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 
 import { Checkbox } from '@/components/ui/checkbox';
 import { SelectWithLabel } from '@/components/ui/select';

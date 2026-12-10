@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { useState } from 'react';
 
 interface ListboxNavigation {
 	/** The id of the highlighted option, `null` while the focus stays on the input. */

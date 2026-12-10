@@ -26,6 +26,7 @@ describe('the lazily loaded draft mode exit', () => {
 		const { findByRole } = renderWithUser(<DisableDraftModeLazy />);
 
 		const link = await findByRole('link', { name: 'Vorschau beenden' });
+
 		expect(link.getAttribute('href')).toBe('/api/draft-mode/disable');
 	});
 });

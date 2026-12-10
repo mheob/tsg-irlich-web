@@ -10,26 +10,7 @@ ignore:
           @sanity/cli-build, through next-sanity and sanity), which extracts the type archives of
           Sanity's own module-federation remotes while building; nothing in the deployed website
           runs it. Revisit once adm-zip publishes a patched release.
-        expires: 2026-12-13T00:00:00.000Z
-  SNYK-JS-BRACES-19963945:
-    - '*':
-        reason: >-
-          braces has no fixed version: 3.0.3 is the latest published release and every version is
-          affected (CVE-2026-93687). It reaches this project only through Sanity's CLI tooling
-          (micromatch, chokidar and fast-glob below @sanity/cli and @sanity/codegen), which expands
-          glob patterns from this repository's own configuration and never outside input. Revisit
-          once braces publishes a patched release.
-        expires: 2026-12-13T00:00:00.000Z
-  SNYK-JS-FFLATE-22392372:
-    - '*':
-        reason: >-
-          fflate has no fixed version: 0.8.3 is the latest published release and every version
-          from 0.4.8 is affected (CVE-2026-122146, published 2026-11-10). The flaw is in
-          unzipSync, which allocates whatever uncompressed size a crafted ZIP archive declares.
-          It reaches this project only through @vitest/ui below vitest, the optional peer of
-          get-it below @sanity/client, which extracts no archive from outside input and does not
-          run in the deployed website. Revisit once fflate publishes a patched release.
-        expires: 2026-12-12T00:00:00.000Z
+        expires: 2027-01-10T00:00:00.000Z
   SNYK-JS-MINIMATCH-22111072:
     - '*':
         reason: >-
@@ -41,5 +22,62 @@ ignore:
           so it cannot be pinned forward, and GitHub's advisory does not list 3.x at all. None of
           it runs in the deployed website or sees outside input. Revisit once Lighthouse CI drops
           rimraf 3.
-        expires: 2026-12-01T00:00:00.000Z
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-ADMZIP-23787353:
+    - '*':
+        reason: >-
+          adm-zip has no fixed version: 0.6.1 is the latest published release and every version is
+          affected (uncaught exception in decompress() on a corrupt archive). It reaches this project
+          only through Sanity's CLI tooling (@module-federation/dts-plugin), the same path as the
+          ignore above, which unpacks the type archives of Sanity's own module-federation remotes
+          while building; nothing in the deployed website or the static studio bundle runs it. Revisit
+          once adm-zip publishes a patched release.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-DIFF-24169313:
+    - '*':
+        reason: >-
+          diff has no published fix: 9.0.0 is the latest release and the maintainers have pushed the
+          fix to master without releasing it. The flaw is uncontrolled recursion in applyPatches() on
+          a crafted multi-file patch. It reaches this project only through @sanity/workflows-cli below
+          the Sanity CLI, which applies patches this repository's own tooling produces; nothing in the
+          deployed website runs it. Revisit once diff publishes the fix.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019615:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
+          css-select or node-html-parser moves to 8. The flaw is a RangeError from a selector with
+          thousands of nested selectors; the tooling only parses selectors written in this
+          repository's own configuration, never outside input, and nothing in the deployed website
+          runs it. Revisit once node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019618:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
+          css-select or node-html-parser moves to 8. The flaw is in stringify(), which the tooling never
+          calls on outside input, and nothing in the deployed website runs it. Revisit once 
+          node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-CSSWHAT-24019606:
+    - '*':
+        reason: >-
+          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
+          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of
+          css-select or node-html-parser moves to 8. The flaw is uncontrolled recursion in
+          stringify(), which the tooling never calls on outside input, and nothing in the deployed
+          website runs it. Revisit once node-html-parser or css-select takes css-what 8.
+        expires: 2027-01-10T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: >-
+          picomatch has no published fix: the advisory covers every version, and the maintainers
+          have pushed the fix to master without releasing it. The flaw is a slow regular expression
+          for globstar patterns. It reaches this project only through the Sanity CLI and its build
+          tooling (chokidar, micromatch, the rolldown plugins), which match file paths from this
+          repository's own configuration, never outside input; nothing in the deployed website runs
+          it. Revisit once picomatch publishes the fix.
+        expires: 2027-01-10T00:00:00.000Z
 patch: {}

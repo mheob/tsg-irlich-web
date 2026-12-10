@@ -1,5 +1,5 @@
-import { vi } from 'vite-plus/test';
 import type { MockedFunction } from 'vite-plus/test';
+import { vi } from 'vite-plus/test';
 
 import { client } from '@/lib/sanity/client';
 

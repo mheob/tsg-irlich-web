@@ -17,6 +17,8 @@ const studio = vi.hoisted(() => ({
 // plain function is enough once those hooks are replaced, because it renders nothing itself.
 vi.mock(import('sanity'), () => ({
 	useClient: (() => ({ fetch: studio.fetch })) as never,
+	// Studio 6.28 marks it deprecated ahead of v7; the replacement is a private internals path that follows no semver, so it moves with the Studio 7 upgrade.
+	// oxlint-disable-next-line typescript/no-deprecated
 	useDocumentOperation: (() => ({ patch: { execute: studio.execute } })) as never,
 }));
 

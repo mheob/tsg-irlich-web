@@ -51,6 +51,7 @@ describe('the sponsors beside an article', () => {
 		);
 
 		const link = getByRole('link', { name: 'Sponsor one' });
+
 		expect(link.getAttribute('href')).toBe('https://sponsor.example/');
 		expect(link.getAttribute('rel')).toBe('sponsored noopener noreferrer');
 		expect(link.getAttribute('target')).toBe('_blank');

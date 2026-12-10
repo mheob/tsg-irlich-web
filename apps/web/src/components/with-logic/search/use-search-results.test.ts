@@ -1,13 +1,13 @@
-import { act, renderHook } from '@testing-library/react';
 import type { RenderHookResult } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import type { SearchResult } from '@/lib/search/types';
 
-import { createFetchMock } from '../../../../test-utils/fetch-mock';
 import type { FetchCall } from '../../../../test-utils/fetch-mock';
-import { useSearchResults } from './use-search-results';
+import { createFetchMock } from '../../../../test-utils/fetch-mock';
 import type { SearchResultsState } from './use-search-results';
+import { useSearchResults } from './use-search-results';
 
 const DEBOUNCE_MS = 250;
 
