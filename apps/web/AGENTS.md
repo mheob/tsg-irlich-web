@@ -242,7 +242,7 @@ The search (WEB-204) finds pages and news. It has two surfaces, the panel in the
 
 ## Environment variables
 
-Read them through `env('KEY')` from `@/lib/env` — never `process.env` directly. The helper validates a single variable lazily with Zod and caches it. A new variable has to be added to the schema in `src/lib/env.ts`, to `globalEnv` (or the matching task) in the root `turbo.json`, and to the list in the root `AGENTS.md`.
+Read them through `env('KEY')` from `@/lib/env` — never `process.env` directly. The helper validates a single variable lazily with Zod and caches it. A new variable has to be added to the schema in `src/lib/env.ts`, to `globalEnv` (or the matching task) in the root `turbo.json`, and to the list in `docs/agents/environment.md`.
 
 Keep `@/lib/env` out of client components, also indirectly. Zod and the whole schema come with it, and a client component in the root layout puts them into the JavaScript of every page: the footer's Google Maps dialog did that through `src/utils/url.ts` until WEB-412, which is why `printGoogleMapsLink` lives in `src/utils/google-maps.ts`. The Sanity image builder (`src/lib/sanity/utils.ts`) is built from `projectId` and `dataset` of `src/lib/sanity/api.ts` instead of the client for the same reason.
 
