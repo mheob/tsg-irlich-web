@@ -97,7 +97,9 @@ test.describe('a tsg-echo issue', () => {
 		await openNewestEchoIssue(page);
 		const lens = page.getByRole('button', { name: 'Lupe' });
 		const indicator = page.getByText(/^Seiten? \d+(?:–\d+)? von \d+$/u);
+
 		await expect(indicator).toHaveText(/^Seite 1 von/u);
+
 		// The mouse only reaches what is on screen. With the controls in view the whole book is, and
 		// clicking the toggle scrolls nothing, which would move the page away from the corner.
 		await lens.scrollIntoViewIfNeeded();
@@ -105,7 +107,9 @@ test.describe('a tsg-echo issue', () => {
 		const corner = { x: leaf.x + leaf.width - 10, y: leaf.y + leaf.height - 10 };
 
 		await lens.click();
+
 		await expect(lens).toHaveAttribute('aria-pressed', 'true');
+
 		await page.mouse.click(corner.x, corner.y);
 		// A turn the click had started would have reached the next spread by now.
 		await page.waitForTimeout(TURN_DURATION);

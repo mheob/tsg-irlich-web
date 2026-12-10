@@ -2,8 +2,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import { waitFor, within } from '@testing-library/react';
 import { useRef, useState } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { MockInstance } from 'vite-plus/test';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import type { SearchResult } from '@/lib/search/types';
 
@@ -210,10 +210,12 @@ describe('the search panel', () => {
 
 		const pages = await within(dialog).findByRole('group', { name: 'Seiten' });
 		const option = within(pages).getByRole('option', { name: 'Tanzen' });
+
 		expect(option.getAttribute('href')).toBe('/angebot/tanzen');
 		expect(option.getAttribute('aria-selected')).toBe('false');
 
 		const news = within(dialog).getByRole('group', { name: 'News' });
+
 		expect(within(news).getByRole('option', { name: 'Tanz in den Mai' })).not.toBeNull();
 	});
 
@@ -244,6 +246,7 @@ describe('the search panel', () => {
 		await user.keyboard('{Enter}');
 
 		expect(routerMock.push).toHaveBeenCalledExactlyOnceWith('/angebot/tanzen');
+
 		await waitFor(() => {
 			expect(queryByRole('dialog')).toBeNull();
 		});
@@ -255,6 +258,7 @@ describe('the search panel', () => {
 		await user.type(input, ' Tanzen {Enter}');
 
 		expect(routerMock.push).toHaveBeenCalledExactlyOnceWith('/suche?q=Tanzen');
+
 		await waitFor(() => {
 			expect(queryByRole('dialog')).toBeNull();
 		});
@@ -326,10 +330,12 @@ describe('the search panel', () => {
 
 		const morePages = await within(dialog).findByRole('link', { name: 'Alle 4 Seiten anzeigen' });
 		const moreNews = within(dialog).getByRole('link', { name: 'Alle 9 News anzeigen' });
+
 		expect(morePages.getAttribute('href')).toBe('/suche?q=Diamonds&typ=seiten');
 		expect(moreNews.getAttribute('href')).toBe('/suche?q=Diamonds&typ=news');
 
 		const listbox = within(dialog).getByRole('listbox');
+
 		expect(listbox.contains(morePages)).toBe(false);
 		expect(listbox.contains(moreNews)).toBe(false);
 	});
@@ -411,6 +417,7 @@ describe('the search panel', () => {
 			await waitFor(() => {
 				expect(status.textContent).toBe('Keine Treffer für „Xyz“.');
 			});
+
 			expect(
 				within(dialog).getByText('Keine Treffer für „Xyz“.', { selector: VISIBLE_TEXT }),
 			).not.toBeNull();
@@ -425,6 +432,7 @@ describe('the search panel', () => {
 			await waitFor(() => {
 				expect(status.textContent).toBe('Die Suche ist gerade nicht erreichbar.');
 			});
+
 			expect(
 				within(dialog).getByText('Die Suche ist gerade nicht erreichbar.', {
 					selector: VISIBLE_TEXT,

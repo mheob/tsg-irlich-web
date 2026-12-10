@@ -37,7 +37,9 @@ async function openForm(page: Page): Promise<Locator> {
  */
 async function firstPlayer(form: Locator): Promise<Locator> {
 	await expect(form.getByRole('button', { name: 'Anmelden' })).toBeEnabled();
+
 	const entry = form.getByRole('group', { name: 'Spieler 1' });
+
 	await expect(entry).toBeVisible();
 
 	return entry;

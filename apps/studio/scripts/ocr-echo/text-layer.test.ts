@@ -3,8 +3,8 @@ import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { needsRecognition, prepareTextLayer } from './text-layer';
 import type { TextLayerDeps } from './text-layer';
+import { needsRecognition, prepareTextLayer } from './text-layer';
 
 const FOLDER = '/home/test/echo';
 const ENTRY = { documentId: 'echo-archiv-1979-01', file: '1979 Erste Exemplare/1979_01.pdf' };

@@ -1,6 +1,6 @@
 import { RiBuilding2Line, RiHomeHeartLine, RiSparklingLine } from 'react-icons/ri';
-import { defineArrayMember, defineField } from 'sanity';
 import type { ValidationContext } from 'sanity';
+import { defineArrayMember, defineField } from 'sanity';
 
 import { getDefaultPageSectionFieldsWithGroup } from '@/shared/fields/general';
 

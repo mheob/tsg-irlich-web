@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
-import { subscribeToNewsletter } from '@/actions/subscribe-to-newsletter';
 import type { NewsletterFormState } from '@/actions/subscribe-to-newsletter';
+import { subscribeToNewsletter } from '@/actions/subscribe-to-newsletter';
 
 import { renderWithUser } from '../../../test-utils/render';
 import { Newsletter } from './newsletter';
@@ -44,6 +44,7 @@ describe('newsletter', () => {
 		await user.click(getByRole('button', { name: 'Abonnieren' }));
 
 		await findByRole('heading', { name: 'Vielen Dank!' });
+
 		await expect(findByText(SUCCESS_STATE.message)).resolves.not.toBeNull();
 	});
 
@@ -55,6 +56,7 @@ describe('newsletter', () => {
 		await user.click(getByRole('button', { name: 'Abonnieren' }));
 
 		await findByRole('heading', { name: 'Fehler' });
+
 		await expect(findByText(ERROR_STATE.message)).resolves.not.toBeNull();
 	});
 
@@ -68,7 +70,9 @@ describe('newsletter', () => {
 		await findByRole('heading', { name: 'Vielen Dank!' });
 
 		expect(mockedSubscribeToNewsletter).toHaveBeenCalledOnce();
+
 		const [, formData] = mockedSubscribeToNewsletter.mock.calls[0];
+
 		expect(formData.get('email')).toBe('max@mustermann.de');
 	});
 
@@ -89,6 +93,7 @@ describe('newsletter', () => {
 
 		await findByRole('heading', { name: 'Vielen Dank!' });
 		const enabledButton = await findByRole('button', { name: 'Abonnieren' });
+
 		expect(enabledButton.hasAttribute('disabled')).toBe(false);
 	});
 });

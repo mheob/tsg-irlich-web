@@ -5,8 +5,8 @@ import { z } from 'zod';
 import { assertHuman } from '@/lib/actions/bot-protection';
 import { actionClient } from '@/lib/actions/safe-action';
 import { env } from '@/lib/env';
-import { feedbackFormSchema } from '@/lib/validations/feedback';
 import type { FeedbackFormValues } from '@/lib/validations/feedback';
+import { feedbackFormSchema } from '@/lib/validations/feedback';
 
 const LINEAR_API_URL = 'https://api.linear.app/graphql';
 

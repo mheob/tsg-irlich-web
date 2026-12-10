@@ -9,6 +9,7 @@ describe('the lupe', () => {
 		const { getByRole } = renderWithUser(<SearchButton onOpen={vi.fn()} />);
 
 		const button = getByRole('button', { name: 'Suche öffnen' });
+
 		expect(button.getAttribute('aria-haspopup')).toBe('dialog');
 		// Inside a form a button without a type would submit it.
 		expect(button.getAttribute('type')).toBe('button');

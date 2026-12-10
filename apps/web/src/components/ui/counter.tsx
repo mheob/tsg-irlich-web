@@ -24,7 +24,7 @@ function CounterItem({ prefix = '', suffix = '', title, value }: Readonly<Stats>
 }
 
 interface CounterProps extends ComponentPropsWithRef<'div'> {
-	values: Readonly<Stats[]>;
+	values: readonly Stats[];
 }
 
 export function Counter({ className, values, ...props }: Readonly<CounterProps>) {

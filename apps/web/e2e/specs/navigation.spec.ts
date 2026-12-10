@@ -10,6 +10,7 @@ test.describe('navigation', () => {
 		const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
 
 		await navigation.getByRole('link', { name: 'Angebot', exact: true }).click();
+
 		await expect(page).toHaveURL('/angebot');
 		await expect(
 			page.getByRole('heading', { name: 'Unsere Abteilungen', exact: true }),
@@ -25,12 +26,15 @@ test.describe('navigation', () => {
 		).not.toHaveAttribute('aria-current', 'page');
 
 		await navigation.getByRole('link', { name: 'Aktuelles', exact: true }).click();
+
 		await expect(page).toHaveURL('/news');
 
 		await navigation.getByRole('link', { name: 'Mitgliedschaft', exact: true }).click();
+
 		await expect(page).toHaveURL('/mitgliedschaft');
 
 		await navigation.getByRole('link', { name: 'Home', exact: true }).click();
+
 		await expect(page).toHaveURL('/');
 	});
 
@@ -57,24 +61,29 @@ test.describe('navigation', () => {
 		await collapsedLink.evaluate((element: HTMLElement) => {
 			element.focus();
 		});
+
 		await expect(collapsedLink).not.toBeFocused();
 
 		await toggle.click();
+
 		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
 		// Open, the same link takes the focus and can be reached by keyboard.
 		const link = menu.getByRole('link', { name: 'Angebot', exact: true });
 		await link.focus();
+
 		await expect(link).toBeFocused();
 
 		// Escape closes the menu from inside it and hands the focus back to the toggle. Without that,
 		// collapsing the menu makes it `inert` and the browser drops the focus to `<body>`.
 		await page.keyboard.press('Escape');
+
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 		await expect(toggle).toBeFocused();
 
 		await toggle.click();
 		await link.click();
+
 		await expect(page).toHaveURL('/angebot');
 	});
 
@@ -89,7 +98,9 @@ test.describe('navigation', () => {
 			.getByRole('button', { name: 'Verein', exact: true });
 
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
 		await trigger.click();
+
 		await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
 		// The panel is portalled to the end of `<body>`, outside the navigation landmark.
@@ -110,6 +121,7 @@ test.describe('navigation', () => {
 		).toHaveAccessibleDescription('Schreib uns eine Nachricht');
 
 		await overview.click();
+
 		await expect(page).toHaveURL('/verein');
 		await expect(overview).toBeHidden();
 	});
@@ -125,13 +137,16 @@ test.describe('navigation', () => {
 
 		await trigger.focus();
 		await page.keyboard.press('Enter');
+
 		await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
 		await page.keyboard.press('Tab');
+
 		await expect(page.getByRole('link', { name: 'Übersicht', exact: true })).toBeFocused();
 
 		// Escape closes the panel from inside it and hands the focus back to the trigger.
 		await page.keyboard.press('Escape');
+
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		await expect(trigger).toBeFocused();
 
@@ -140,8 +155,11 @@ test.describe('navigation', () => {
 		await page.keyboard.press('Tab');
 		await page.keyboard.press('Tab');
 		await page.keyboard.press('Tab');
+
 		await expect(page.getByRole('link', { name: /^Stadt Neuwied/u })).toBeFocused();
+
 		await page.keyboard.press('Tab');
+
 		await expect(navigation.getByRole('link', { name: 'Angebot', exact: true })).toBeFocused();
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 	});
@@ -161,6 +179,7 @@ test.describe('navigation', () => {
 
 		await trigger.focus();
 		await page.keyboard.press('Enter');
+
 		await expect(page.getByRole('link', { name: 'Übersicht', exact: true })).toBeVisible();
 
 		// The header is fixed. A panel positioned against the document scrolls away with the page and
@@ -192,14 +211,17 @@ test.describe('navigation', () => {
 		// hover behind, so Base UI has no blur and no pointer leave to close the panel on by itself when
 		// the tablet turns and the bar disappears.
 		await trigger.dispatchEvent('click');
+
 		await expect(overview).toBeVisible();
 
 		// Below lg the bar is hidden, and a panel left open would float at the top left.
 		await page.setViewportSize({ height: 900, width: 800 });
+
 		await expect(overview).toBeHidden();
 
 		// Closing the group, not just hiding the panel, keeps it from coming back.
 		await page.setViewportSize({ height: 800, width: 1280 });
+
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		await expect(overview).toBeHidden();
 	});
@@ -218,13 +240,16 @@ test.describe('navigation', () => {
 		const group = menu.getByRole('button', { name: 'Verein', exact: true });
 
 		await toggle.click();
+
 		await expect(group).toHaveAttribute('aria-expanded', 'false');
 		await expect(menu.getByRole('link', { name: 'Übersicht', exact: true })).toBeHidden();
 
 		await group.click();
+
 		await expect(group).toHaveAttribute('aria-expanded', 'true');
 
 		await menu.getByRole('link', { name: 'Kontakt', exact: true }).click();
+
 		await expect(page).toHaveURL('/kontakt');
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	});
@@ -240,16 +265,19 @@ test.describe('navigation', () => {
 		await page.setViewportSize({ height: 800, width: 1100 });
 		await page.goto('/');
 		await waitForPage(page);
+
 		await expect(short).toBeVisible();
 		await expect(long).toBeHidden();
 
 		await page.setViewportSize({ height: 800, width: 1280 });
+
 		await expect(short).toBeHidden();
 		await expect(long).toBeVisible();
 
 		// Below lg it lives in the mobile menu, which used to hide it from 640 px on.
 		await page.setViewportSize({ height: 1000, width: 800 });
 		await page.getByRole('button', { name: 'Menü' }).click();
+
 		await expect(
 			page
 				.locator('#mobile-navigation')
@@ -273,21 +301,26 @@ test.describe('navigation', () => {
 
 		// Shrunk to the one pixel of `sr-only` until it takes the focus, then shown above the fixed bar.
 		const hiddenBox = await skipLink.boundingBox();
+
 		expect(hiddenBox?.width).toBeLessThanOrEqual(1);
 
 		await page.keyboard.press('Tab');
+
 		await expect(skipLink).toBeFocused();
 		await expect(skipLink).toBeInViewport();
 
 		const shownBox = await skipLink.boundingBox();
+
 		expect(shownBox?.width).toBeGreaterThan(1);
 
 		// Following it moves the focus onto `<main>`, so the next Tab starts in the content and not in
 		// the bar again.
 		await page.keyboard.press('Enter');
+
 		await expect(page.getByRole('main')).toBeFocused();
 
 		await page.keyboard.press('Tab');
+
 		await expect(page.getByRole('main').locator(':focus')).toHaveCount(1);
 	});
 
@@ -319,6 +352,7 @@ test.describe('navigation', () => {
 
 		// The fourth only exists below the overviews.
 		await openFirstArticle(page);
+
 		await expect(page.getByRole('navigation', { exact: true, name: 'Breadcrumb' })).toHaveCount(1);
 	});
 
@@ -331,15 +365,19 @@ test.describe('navigation', () => {
 		const footer = page.getByRole('contentinfo');
 
 		await footer.getByRole('link', { name: 'Impressum' }).click();
+
 		await expect(page).toHaveURL('/impressum');
 
 		await footer.getByRole('link', { name: 'Datenschutz' }).click();
+
 		await expect(page).toHaveURL('/datenschutz');
 
 		await footer.getByRole('link', { name: 'Barrierefreiheit' }).click();
+
 		await expect(page).toHaveURL('/barrierefreiheit');
 
 		await footer.getByRole('link', { name: 'Feedback geben' }).click();
+
 		await expect(page).toHaveURL('/kontakt/feedback');
 	});
 });

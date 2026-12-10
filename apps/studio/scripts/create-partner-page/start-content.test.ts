@@ -45,6 +45,7 @@ describe('the start content of the partner page', () => {
 
 	it('only uses icons the studio offers', () => {
 		const offered = PAGE_ICONS.map((icon) => icon.value);
+
 		expect(offered).toStrictEqual(
 			expect.arrayContaining([...reasons, ...ways].map((card) => card.icon)),
 		);
@@ -56,6 +57,7 @@ describe('the start content of the partner page', () => {
 			...ways.map((card) => card._key),
 			...page.content.contactPersonsSection.contactPersons.map((person) => person._key),
 		];
+
 		expect(new Set(keys).size).toBe(keys.length);
 	});
 

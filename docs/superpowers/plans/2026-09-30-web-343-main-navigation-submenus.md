@@ -275,8 +275,8 @@ export { INTERNAL_LINK_TARGETS };
 
 ```ts
 import { RiLinkM } from 'react-icons/ri';
-import { defineField, defineType } from 'sanity';
 import type { ValidationContext } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 import { INTERNAL_LINK_TARGETS } from './internal-link';
 
@@ -425,8 +425,8 @@ export type { NavigationLinkSelection };
 import { RiMenuLine } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-import { navigationLinkFields, prepareNavigationLink } from './navigation-link';
 import type { NavigationLinkSelection } from './navigation-link';
+import { navigationLinkFields, prepareNavigationLink } from './navigation-link';
 
 /** More children than this make the dropdown hard to scan. */
 const MAX_CHILDREN = 8;
@@ -561,8 +561,8 @@ Through `create-commit`, suggested message `feat(studio): add navigation link ty
 `apps/studio/migrations/main-navigation-items/index.test.ts`:
 
 ```ts
-import { at, set } from 'sanity/migrate';
 import type { SanityDocument } from 'sanity/migrate';
+import { at, set } from 'sanity/migrate';
 import { describe, expect, it } from 'vitest';
 
 import migration, { toMainNavigationItem } from './index';
@@ -839,8 +839,8 @@ type NavigationEntry = NavigationGroupEntry | NavigationLinkEntry;
 ```ts
 import { describe, expect, it } from 'vitest';
 
-import { getNavigationEntries } from './navigation-entries';
 import type { NavigationItemData, NavigationLinkData } from './navigation-entries';
+import { getNavigationEntries } from './navigation-entries';
 
 function internal(key: string, title: string | null, type: string, slug: string | null) {
 	return {

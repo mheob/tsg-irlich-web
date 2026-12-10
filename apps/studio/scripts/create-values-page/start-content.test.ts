@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vite-plus/test';
 
-import { buildStartContent, JOIN_TARGETS, START_QUERY, VALUES_PAGE_ID } from './start-content';
 import type { StartSource } from './start-content';
+import { buildStartContent, JOIN_TARGETS, START_QUERY, VALUES_PAGE_ID } from './start-content';
 
 const HERO_IMAGE = {
 	_type: 'image',

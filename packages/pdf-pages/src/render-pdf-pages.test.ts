@@ -4,8 +4,8 @@ import { beforeAll, describe, expect, it } from 'vite-plus/test';
 import { createFixturePdf } from '../test-utils/create-fixture-pdf';
 import { createScanPdf } from '../test-utils/create-scan-pdf';
 import { createUnmappedTextPdf } from '../test-utils/create-unmapped-text-pdf';
-import { renderPdfPages } from './render-pdf-pages';
 import type { RenderOptions, RenderedPage } from './render-pdf-pages';
+import { renderPdfPages } from './render-pdf-pages';
 
 async function collect(pages: AsyncIterable<RenderedPage>): Promise<RenderedPage[]> {
 	const result: RenderedPage[] = [];

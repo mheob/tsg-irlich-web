@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import type { NamedImageInput } from '@/components/named-image-input';
 import { singlePages } from '@/schemas/single-pages';
 
-import { PAGE_LAYOUT, SINGLE_PAGES, findSinglePage, getPlacedPages } from './pages';
 import type { PageSection, SinglePageType } from './pages';
+import { PAGE_LAYOUT, SINGLE_PAGES, findSinglePage, getPlacedPages } from './pages';
 
 // The single pages carry `meta`, whose image input pulls in `sanity-plugin-media`, which breaks
 // under Vitest (see `schemas/objects/meta.test.ts`).

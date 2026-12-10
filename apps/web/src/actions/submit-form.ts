@@ -10,8 +10,8 @@ import { assertHuman } from '@/lib/actions/bot-protection';
 import { actionClient } from '@/lib/actions/safe-action';
 import { buildFormSchema } from '@/lib/forms/build-form-schema';
 import { getRegisteredCount, submissionsTag } from '@/lib/forms/registered-count';
-import { getRegistrationState } from '@/lib/forms/registration-state';
 import type { RegistrationState } from '@/lib/forms/registration-state';
+import { getRegistrationState } from '@/lib/forms/registration-state';
 import { sendSubmissionMails } from '@/lib/forms/send-submission-mails';
 import {
 	getConfirmationRecipient,
@@ -23,8 +23,8 @@ import type { FormValues } from '@/lib/forms/types';
 import { client } from '@/lib/sanity/client';
 import { formByIdQuery } from '@/lib/sanity/queries/forms';
 import { getWriteClient } from '@/lib/sanity/write-client';
-import { submitFormInputSchema } from '@/lib/validations/submit-form';
 import type { SubmitFormStatus } from '@/lib/validations/submit-form';
+import { submitFormInputSchema } from '@/lib/validations/submit-form';
 import type { FormByIdQueryResult } from '@/types/sanity.types.generated';
 
 const FORM_REVALIDATE_SECONDS = 60;

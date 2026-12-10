@@ -1,6 +1,6 @@
 import { RiLinkM } from 'react-icons/ri';
-import { defineField, defineType } from 'sanity';
 import type { ValidationContext } from 'sanity';
+import { defineField, defineType } from 'sanity';
 
 import { INTERNAL_LINK_TARGETS } from './internal-link';
 

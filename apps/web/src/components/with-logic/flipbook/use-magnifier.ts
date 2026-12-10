@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import type { DOMAttributes, PointerEvent } from 'react';
+import { useState } from 'react';
 
 /** How much larger the lens shows a page than the book does. */
 const ZOOM = 2.5;

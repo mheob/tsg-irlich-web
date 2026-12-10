@@ -178,7 +178,9 @@ describe('the screenshot upload', () => {
 		await user.click(getByRole('button', { name: 'Screenshot 1 entfernen' }));
 
 		expect(queryAllByRole('img')).toHaveLength(1);
+
 		const remaining = getByRole('img', { name: 'Screenshot 1' });
+
 		expect(remaining.getAttribute('src')).toBe(survivingSource);
 		expect(queryByRole('button', { name: 'Screenshot 2 entfernen' })).toBeNull();
 	});

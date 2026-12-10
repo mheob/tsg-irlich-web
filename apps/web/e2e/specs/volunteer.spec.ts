@@ -80,11 +80,14 @@ test.describe('volunteer page', () => {
 		// Retried until the accordion is hydrated and answers the click.
 		await expect(async () => {
 			await second.click();
+
 			await expect(second).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
 		}).toPass();
 		await expect(newest).toHaveAttribute('aria-expanded', 'false');
+
 		// The closing panel stays visible until its transition has ended.
 		const button = page.getByRole('link', { exact: true, name: 'Jetzt melden' });
+
 		await expect(button).toHaveCount(1);
 		await expect(button).toHaveAttribute(
 			'href',

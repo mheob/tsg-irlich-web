@@ -317,6 +317,7 @@ describe('search queries', () => {
 				"_type in ['department', 'home']",
 				"!(_type in ['department', 'home', 'echo.issue'])",
 			]);
+
 			for (const { weight } of catchAll) {
 				expect(weight).toBe(WEIGHTS.body);
 			}
@@ -343,6 +344,7 @@ describe('search queries', () => {
 			const fields = everyOtherPage.lhs.slice(1, -1).split(', ');
 
 			expect(everyOtherPage.guard).not.toContain("'partnerPage'");
+
 			for (const path of PARTNER_PATHS) {
 				expect(fields).toContain(path);
 			}
@@ -354,6 +356,7 @@ describe('search queries', () => {
 			const fields = everyOtherPage.lhs.slice(1, -1).split(', ');
 
 			expect(everyOtherPage.guard).not.toContain("'volunteerPage'");
+
 			for (const path of VOLUNTEER_PATHS) {
 				expect(fields).toContain(path);
 			}
@@ -365,6 +368,7 @@ describe('search queries', () => {
 			const fields = everyOtherPage.lhs.slice(1, -1).split(', ');
 
 			expect(everyOtherPage.guard).not.toContain("'venuePage'");
+
 			for (const path of VENUE_LEAD_PATHS) {
 				expect(fields).toContain(path);
 			}
@@ -376,6 +380,7 @@ describe('search queries', () => {
 			const fields = everyOtherPage.lhs.slice(1, -1).split(', ');
 
 			expect(everyOtherPage.guard).not.toContain("'valuesPage'");
+
 			for (const path of [...VALUES_LEAD_PATHS, ...VALUES_BODY_PATHS]) {
 				expect(fields).toContain(path);
 			}

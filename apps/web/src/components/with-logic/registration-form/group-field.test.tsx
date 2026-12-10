@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { submitForm } from '@/actions/submit-form';
 
 import { field } from '../../../../test-utils/form-fields';
-import { renderWithUser } from '../../../../test-utils/render';
 import type { RenderWithUserResult } from '../../../../test-utils/render';
+import { renderWithUser } from '../../../../test-utils/render';
 import { RegistrationForm } from './registration-form';
 
 vi.mock(import('@/actions/submit-form'), () => ({ submitForm: vi.fn() }));
@@ -105,6 +105,7 @@ describe('the repeatable group', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: '+ Spieler hinzufügen' }));
 
 		const summary = rendered.getByRole('button', { name: '1 · Müller, Max' });
+
 		expect(summary.getAttribute('aria-expanded')).toBe('false');
 		expect((rendered.getByRole('textbox', { name: 'Nachname' }) as HTMLInputElement).value).toBe(
 			'',
@@ -140,6 +141,7 @@ describe('the repeatable group', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		const message = await rendered.findByText('Bitte fülle dieses Feld aus.');
+
 		// The first entry opened with its message and the focus; the valid one collapsed.
 		expect(document.activeElement).toBe(
 			rendered.getByRole('textbox', { description: message.textContent, name: 'Vorname' }),
@@ -170,6 +172,7 @@ describe('the repeatable group', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		await rendered.findAllByText('Bitte fülle dieses Feld aus.');
+
 		expect(rendered.getByRole('button', { name: 'Spieler 1' }).getAttribute('aria-expanded')).toBe(
 			'true',
 		);
@@ -195,6 +198,7 @@ describe('the repeatable group', () => {
 		await rendered.user.click(rendered.getByRole('button', { name: 'Anmelden' }));
 
 		await rendered.findByText('Bitte fülle dieses Feld aus.');
+
 		expect(rendered.getByRole('button', { name: '2 · Schmidt (fehlerhaft)' })).not.toBeNull();
 	});
 
@@ -206,6 +210,7 @@ describe('the repeatable group', () => {
 		await user.click(getByRole('button', { name: 'Anmelden' }));
 
 		const message = await findByRole('alert');
+
 		expect(message.textContent).toBe('Bitte mindestens 1 Eintrag „Spieler“ angeben.');
 		expect(
 			getByRole('group', { description: message.textContent, name: 'Mitspieler (Pflichtfeld)' }),

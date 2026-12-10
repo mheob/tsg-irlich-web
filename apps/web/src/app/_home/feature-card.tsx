@@ -1,5 +1,5 @@
-import { Calendar, CircleHelp, Dumbbell, GraduationCap, House } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
+import { Calendar, CircleHelp, Dumbbell, GraduationCap, House } from 'lucide-react';
 import type { HTMLAttributes } from 'react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

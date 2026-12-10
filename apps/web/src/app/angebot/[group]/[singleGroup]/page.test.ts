@@ -1,7 +1,7 @@
 import { stegaEncodeSourceMap } from '@sanity/client/stega';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { Children, isValidElement } from 'react';
 import type { ReactElement, ReactNode } from 'react';
+import { Children, isValidElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import SingleGroupsPage, {

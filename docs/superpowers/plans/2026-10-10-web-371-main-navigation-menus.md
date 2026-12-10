@@ -329,8 +329,8 @@ export default mainNavigationLink;
 import { RiMenuLine } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-import { navigationTitleField } from './navigation-link';
 import type { NavigationLinkPreview } from './navigation-link';
+import { navigationTitleField } from './navigation-link';
 
 /** More children than this make the dropdown hard to scan. */
 const MAX_CHILDREN = 8;
@@ -448,8 +448,8 @@ but commit -b feat/web-371-main-navigation-menus -m "feat(studio): split menu en
 `apps/studio/migrations/main-navigation-menus/index.test.ts`:
 
 ```ts
-import { at, set } from 'sanity/migrate';
 import type { SanityDocument } from 'sanity/migrate';
+import { at, set } from 'sanity/migrate';
 import { describe, expect, it } from 'vite-plus/test';
 
 import migration, { toMenuOrLink } from './index';

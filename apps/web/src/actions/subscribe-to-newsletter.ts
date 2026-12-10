@@ -4,8 +4,8 @@ import { headers } from 'next/headers';
 import { treeifyError } from 'zod';
 
 import { isBotRequest } from '@/lib/actions/bot-protection';
-import { subscribe, subscriberSchema } from '@/lib/cleverreach';
 import type { DoiMetadata } from '@/lib/cleverreach';
+import { subscribe, subscriberSchema } from '@/lib/cleverreach';
 
 const ERROR_MESSAGES: Record<string, string> = {
 	ALREADY_SUBSCRIBED: 'Diese E-Mail-Adresse ist bereits für den Newsletter registriert.',
@@ -67,8 +67,8 @@ const SUCCESS_STATE: Extract<NewsletterFormState, { success: true }> = {
  *   const [state, formAction, isPending] = useActionState(subscribeToNewsletter, null);
  *   <form action={formAction}>...</form>
  *
- * @param _previousState Previous form state (unused; required by useActionState signature)
- * @param formData Incoming form data (expects an 'email' field)
+ * @param _previousState - Previous form state (unused; required by useActionState signature)
+ * @param formData - Incoming form data (expects an 'email' field)
  * @returns NewsletterFormState indicating success or error, with message and optional error code for the UI
  */
 export async function subscribeToNewsletter(

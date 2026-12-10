@@ -177,9 +177,11 @@ describe('volunteer page', () => {
 
 		it('tells the reasons whether there are positions', async () => {
 			mockedFetch.mockResolvedValue(buildPage());
+
 			expect(findElement(await VolunteerPage(), Reasons)?.props.hasPositions).toBe(true);
 
 			mockedFetch.mockResolvedValue(buildPage({ positions: [] }));
+
 			expect(findElement(await VolunteerPage(), Reasons)?.props.hasPositions).toBe(false);
 		});
 

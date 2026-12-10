@@ -46,7 +46,9 @@ describe('the archive store', () => {
 		const store = createArchiveStore(client, 'tsg-echo-archiv');
 
 		await expect(store.getReleaseState()).resolves.toBeUndefined();
+
 		fake.releases.get.mockResolvedValue({ state: 'published' });
+
 		await expect(store.getReleaseState()).resolves.toBe('published');
 		expect(fake.releases.get).toHaveBeenCalledWith({ releaseId: 'tsg-echo-archiv' });
 	});
@@ -141,9 +143,11 @@ describe('the archive store', () => {
 		await expect(store.findExisting(['echo-archiv-1979-01'])).resolves.toStrictEqual(
 			new Set(['echo-archiv-1979-01']),
 		);
+
 		await store.createRelease();
 		await store.createVersion('echo-archiv-1979-01', { _type: 'echo.issue' } as EchoIssueDocument);
 		await store.getReleaseState();
+
 		expect(fake.fetch.mock.calls[0]?.[1]).toStrictEqual({
 			ids: [
 				'echo-archiv-1979-01',

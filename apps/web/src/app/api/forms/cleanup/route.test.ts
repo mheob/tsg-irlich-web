@@ -132,6 +132,7 @@ describe('form submission clean-up cron', () => {
 		expect(response.status).toBe(500);
 		await expect(response.json()).resolves.toStrictEqual({ error: 'Cleanup failed' });
 		expect(consoleError).toHaveBeenCalledWith(expect.any(Error));
+
 		consoleError.mockRestore();
 	});
 });

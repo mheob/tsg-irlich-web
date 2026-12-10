@@ -6,8 +6,8 @@ import { useActionState, useEffect, useRef } from 'react';
 
 import { cn } from '@tsgi-web/shared';
 
-import { subscribeToNewsletter } from '@/actions/subscribe-to-newsletter';
 import type { NewsletterFormState } from '@/actions/subscribe-to-newsletter';
+import { subscribeToNewsletter } from '@/actions/subscribe-to-newsletter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SectionHeader } from '@/components/ui/section-header';

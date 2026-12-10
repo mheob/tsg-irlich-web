@@ -1,7 +1,7 @@
-import { parseBody } from 'next-sanity/webhook';
 import type { ParsedBody } from 'next-sanity/webhook';
+import { parseBody } from 'next-sanity/webhook';
 import { revalidatePath, revalidateTag } from 'next/cache';
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 
 import { POST } from '@/app/api/revalidate/route';
@@ -25,7 +25,7 @@ interface WebhookBody {
 }
 
 // The handler never touches the request itself — it is passed straight through to `parseBody`.
-const REQUEST = {} as NextRequest;
+const REQUEST = new NextRequest('https://example.test/api/revalidate', { method: 'POST' });
 
 function parsed(
 	body: WebhookBody | null,
@@ -430,6 +430,7 @@ describe('sanity revalidation webhook', () => {
 		expect(response.status).toBe(500);
 		await expect(response.json()).resolves.toStrictEqual({ message: 'Invalid body' });
 		expect(consoleError).toHaveBeenCalledWith(failure);
+
 		consoleError.mockRestore();
 	});
 
@@ -441,6 +442,7 @@ describe('sanity revalidation webhook', () => {
 
 		expect(response.status).toBe(500);
 		await expect(response.json()).resolves.toStrictEqual({ message: 'Internal Server Error' });
+
 		consoleError.mockRestore();
 	});
 });

@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { OCR_ARGS, createOcrTools } from './ocrmypdf';
 import type { OcrToolDeps } from './ocrmypdf';
+import { OCR_ARGS, createOcrTools } from './ocrmypdf';
 
 const LANGUAGES =
 	'List of available languages in "/opt/homebrew/share/tessdata/" (3):\ndeu\neng\nosd\n';

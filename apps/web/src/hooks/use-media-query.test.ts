@@ -15,12 +15,14 @@ describe('media query hook', () => {
 
 	it('returns false when the query does not match', () => {
 		const { result } = renderHook(() => useMediaQuery(QUERY));
+
 		expect(result.current).toBe(false);
 	});
 
 	it('returns true when the query matches on mount', () => {
 		vi.stubGlobal('matchMedia', createMatchMediaStub(true));
 		const { result } = renderHook(() => useMediaQuery(QUERY));
+
 		expect(result.current).toBe(true);
 	});
 

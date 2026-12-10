@@ -51,6 +51,7 @@ describe('pdf download', () => {
 		await expect(downloadPdf('https://cdn.sanity.io/files/p/d/x.pdf', 10)).rejects.toThrow(
 			new RenderError('Die PDF konnte nicht rechtzeitig geladen werden.'),
 		);
+
 		hanging.mockRestore();
 	});
 
@@ -59,6 +60,7 @@ describe('pdf download', () => {
 		const broken = vi.spyOn(globalThis, 'fetch').mockRejectedValue(failure);
 
 		await expect(downloadPdf('https://cdn.sanity.io/files/p/d/x.pdf')).rejects.toBe(failure);
+
 		broken.mockRestore();
 	});
 });

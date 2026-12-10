@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import type { ImageProps } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { cn } from '@tsgi-web/shared';

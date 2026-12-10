@@ -143,6 +143,7 @@ function SelectWithLabel({
 				// oxlint-disable-next-line typescript/no-unsafe-assignment
 				onValueChange={onValueChange ?? field?.onChange}
 				required={required}
+				// oxlint-disable-next-line typescript/no-unsafe-assignment
 				value={field?.value}
 			>
 				{/* `Select` renders no element of its own, so the id, the error state and the

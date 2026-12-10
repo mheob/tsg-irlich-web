@@ -8,6 +8,8 @@ const operation = vi.hoisted(() => ({ disabled: false as boolean | string, execu
 // The action only needs the patch operation of the studio. Calling the component as a plain
 // function is enough once that hook is replaced, because it renders nothing itself.
 vi.mock(import('sanity'), () => ({
+	// Studio 6.28 marks it deprecated ahead of v7; the replacement is a private internals path that follows no semver, so it moves with the Studio 7 upgrade.
+	// oxlint-disable-next-line typescript/no-deprecated
 	useDocumentOperation: (() => ({ patch: operation })) as never,
 }));
 

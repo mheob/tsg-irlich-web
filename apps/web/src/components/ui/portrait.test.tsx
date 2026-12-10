@@ -37,6 +37,7 @@ describe('the portrait of a person', () => {
 		);
 
 		const source = new URL((getByRole('img') as HTMLImageElement).src);
+
 		expect(source.searchParams.get('w')).toBe('64');
 		expect(source.searchParams.get('h')).toBe('64');
 	});

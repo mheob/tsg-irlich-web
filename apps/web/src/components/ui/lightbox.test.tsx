@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { describe, expect, it } from 'vite-plus/test';
 
 import { renderWithUser } from '../../../test-utils/render';
-import { LightboxGallery, LightboxTrigger } from './lightbox';
 import type { LightboxImage } from './lightbox';
+import { LightboxGallery, LightboxTrigger } from './lightbox';
 
 const FIRST_IMAGE: LightboxImage = { alt: 'Erstes Bild', key: 'first', srcFull: '/full/first.jpg' };
 
@@ -43,6 +43,7 @@ describe('lightbox gallery', () => {
 		await user.click(getByRole('button', { name: 'Erstes Bild vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Erstes Bild' });
+
 		expect(within(dialog).getByRole('img', { name: 'Erstes Bild' })).not.toBeNull();
 	});
 
@@ -52,6 +53,7 @@ describe('lightbox gallery', () => {
 		await user.click(getByRole('button', { name: 'Drittes Bild vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Drittes Bild' });
+
 		expect(within(dialog).getByRole('img', { name: 'Drittes Bild' })).not.toBeNull();
 	});
 
@@ -63,10 +65,12 @@ describe('lightbox gallery', () => {
 
 		await user.click(getByRole('button', { name: 'Nächstes Bild' }));
 		const secondDialog = await findByRole('dialog', { name: 'Zweites Bild' });
+
 		expect(within(secondDialog).getByRole('img', { name: 'Zweites Bild' })).not.toBeNull();
 
 		await user.click(getByRole('button', { name: 'Vorheriges Bild' }));
 		const firstDialog = await findByRole('dialog', { name: 'Erstes Bild' });
+
 		expect(within(firstDialog).getByRole('img', { name: 'Erstes Bild' })).not.toBeNull();
 	});
 
@@ -79,6 +83,7 @@ describe('lightbox gallery', () => {
 		await user.click(getByRole('button', { name: 'Nächstes Bild' }));
 
 		const dialog = await findByRole('dialog', { name: 'Erstes Bild' });
+
 		expect(within(dialog).getByRole('img', { name: 'Erstes Bild' })).not.toBeNull();
 	});
 
@@ -91,6 +96,7 @@ describe('lightbox gallery', () => {
 		await user.click(getByRole('button', { name: 'Vorheriges Bild' }));
 
 		const dialog = await findByRole('dialog', { name: 'Drittes Bild' });
+
 		expect(within(dialog).getByRole('img', { name: 'Drittes Bild' })).not.toBeNull();
 	});
 
@@ -123,10 +129,12 @@ describe('lightbox gallery', () => {
 
 		await user.keyboard('{ArrowRight}');
 		const secondDialog = await findByRole('dialog', { name: 'Zweites Bild' });
+
 		expect(secondDialog.getAttribute('role')).toBe('dialog');
 
 		await user.keyboard('{ArrowLeft}');
 		const firstDialog = await findByRole('dialog', { name: 'Erstes Bild' });
+
 		expect(firstDialog.getAttribute('role')).toBe('dialog');
 	});
 
@@ -164,6 +172,7 @@ describe('lightbox gallery', () => {
 		await user.click(getByRole('button', { name: 'Zweites Bild vergrößern' }));
 
 		const dialog = await findByRole('dialog', { name: 'Zweites Bild' });
+
 		expect(dialog.getAttribute('role')).toBe('dialog');
 	});
 });

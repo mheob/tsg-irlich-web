@@ -1,8 +1,8 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { MockInstance } from 'vite-plus/test';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import type * as popularSearchesModule from './use-popular-searches';
 
@@ -45,9 +45,11 @@ describe('the popular searches of the panel', () => {
 		const { result } = renderHook(() => usePopularSearches());
 
 		expect(result.current).toBeNull();
+
 		await waitFor(() => {
 			expect(result.current).toStrictEqual(POPULAR);
 		});
+
 		expect(fetchSpy).toHaveBeenCalledWith('/api/search/popular');
 	});
 
@@ -91,13 +93,16 @@ describe('the popular searches of the panel', () => {
 
 		const first = renderHook(() => usePopularSearches());
 		await flushRequests();
+
 		expect(first.result.current).toBeNull();
+
 		first.unmount();
 
 		const second = renderHook(() => usePopularSearches());
 		await waitFor(() => {
 			expect(second.result.current).toStrictEqual(POPULAR);
 		});
+
 		expect(fetchSpy).toHaveBeenCalledTimes(2);
 	});
 });

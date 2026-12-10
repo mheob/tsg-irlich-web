@@ -13,11 +13,11 @@ const receiverSchema = z
 	.min(1, { error: NO_RECEIVER_MESSAGE });
 
 export const contactFormSchema = z.object({
-	email: z.email({ message: 'Die E-Mail Adresse ist ungültig.' }),
-	message: z.string().min(32, { message: 'Die Nachricht muss mindestens 32 Zeichen lang sein.' }),
-	name: z.string().min(2, { message: 'Der Name muss mindestens 2 Zeichen lang sein.' }),
+	email: z.email({ error: 'Die E-Mail Adresse ist ungültig.' }),
+	message: z.string().min(32, { error: 'Die Nachricht muss mindestens 32 Zeichen lang sein.' }),
+	name: z.string().min(2, { error: 'Der Name muss mindestens 2 Zeichen lang sein.' }),
 	privacy: z
-		.boolean({ message: 'Bitte akzeptiere die Datenschutzbestimmungen' })
+		.boolean({ error: 'Bitte akzeptiere die Datenschutzbestimmungen' })
 		.refine((value) => value),
 	receiver: receiverSchema.optional(),
 });

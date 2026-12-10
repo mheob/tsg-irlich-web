@@ -1,8 +1,8 @@
 import type { DocumentDefinition } from 'sanity';
 import { describe, expect, it } from 'vite-plus/test';
 
-import { createFakeStructureBuilder, getItemTitles } from '@/test-utils/fake-structure-builder';
 import type { FakeBuilder } from '@/test-utils/fake-structure-builder';
+import { createFakeStructureBuilder, getItemTitles } from '@/test-utils/fake-structure-builder';
 
 import { SINGLE_PAGES } from './pages';
 import { getPageListItems } from './sections';

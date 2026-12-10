@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import { useId } from 'react';
 import type { ComponentProps } from 'react';
+import { useId } from 'react';
 
 import { ExternalLink } from '@/components/ui/external-link';
 

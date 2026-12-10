@@ -2,8 +2,8 @@
 import type { SanityClient } from 'sanity';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { createSwapStore } from './swap-store';
 import type { SwapTarget } from './swap-store';
+import { createSwapStore } from './swap-store';
 
 const OLD_PDF = 'file-1111111111111111111111111111111111111111-pdf';
 const NEW_PDF = 'file-2222222222222222222222222222222222222222-pdf';

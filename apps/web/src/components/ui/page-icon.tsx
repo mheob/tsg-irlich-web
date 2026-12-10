@@ -1,3 +1,4 @@
+import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
 	Award,
 	Building2,
@@ -20,7 +21,6 @@ import {
 	Trophy,
 	Users,
 } from 'lucide-react';
-import type { LucideIcon, LucideProps } from 'lucide-react';
 import type { ReactElement } from 'react';
 
 import type { PageIconName } from '@tsgi-web/shared/page-icons';

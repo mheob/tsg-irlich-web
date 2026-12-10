@@ -1,7 +1,7 @@
 import { parseArgs } from 'node:util';
 
-import { resolveFolder, resolveListFile } from '../shared/archive-folder';
 import type { ArchivePlace } from '../shared/archive-folder';
+import { resolveFolder, resolveListFile } from '../shared/archive-folder';
 
 const SEPARATOR = '--';
 const MANIFEST_FILE = 'ocr-manifest.json';

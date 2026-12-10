@@ -7,6 +7,7 @@ const values: string[] = PAGE_ICONS.map(({ value }) => value);
 describe('page icons', () => {
 	it('names every icon once, in the kebab-case of lucide.dev', () => {
 		expect(new Set(values).size).toBe(values.length);
+
 		for (const value of values) {
 			// Lucide numbers some of its names, such as `building-2`.
 			expect(value).toMatch(/^[a-z]+(?:-[a-z0-9]+)*$/u);

@@ -38,6 +38,7 @@ describe('badge', () => {
 		);
 
 		const link = getByRole('link', { name: 'Kontakt' });
+
 		expect(link.tagName).toBe('A');
 		expect(link.getAttribute('href')).toBe('https://tsg-irlich.de/kontakt');
 	});

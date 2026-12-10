@@ -1,7 +1,6 @@
-import { parseBody } from 'next-sanity/webhook';
 import type { ParsedBody } from 'next-sanity/webhook';
-import { after } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { parseBody } from 'next-sanity/webhook';
+import { NextRequest, after } from 'next/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vite-plus/test';
 
 import { POST } from '@/app/api/echo/render/route';
@@ -33,7 +32,7 @@ const mockedAfter = vi.mocked(after);
 const mockedClaim = vi.mocked(claimRender);
 const mockedRun = vi.mocked(runRender);
 
-const REQUEST = {} as NextRequest;
+const REQUEST = new NextRequest('https://example.test/api/echo/render', { method: 'POST' });
 const PDF_REF = 'file-8c3211369d3d2da0c150d50d7cb5bca911b15f5e-pdf';
 const JOB = { id: 'drafts.echo-2025', pdfRef: PDF_REF, startedAt: '2026-10-10T10:00:00.000Z' };
 
@@ -126,6 +125,7 @@ describe('echo render webhook', () => {
 		await (task as () => Promise<void>)();
 
 		expect(log).toHaveBeenCalledWith(`[echo/render] ${JOB.id}: error`, failure);
+
 		log.mockRestore();
 	});
 
