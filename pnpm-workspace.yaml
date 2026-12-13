@@ -114,7 +114,7 @@ catalog:
   cve-lite-cli: ^1.47.0
   czg: ^1.14.1
   eslint-plugin-better-tailwindcss: ^4.12.0
-  knip: ^6.54.0
+  knip: ^6.55.0
   lefthook: ^2.3.2
   turbo: ^2.11.14
   typescript: ^7.0.2
@@ -128,7 +128,7 @@ catalog:
   # Next.js app
   "@base-ui/react": ^1.9.0
   "@gullabs/react-flipbook": ^3.2.2
-  "@hookform/resolvers": ^7.0.12
+  "@hookform/resolvers": ^7.0.13
   "@icons-pack/react-simple-icons": ^13.16.0
   "@vercel/analytics": ^2.0.1
   "@vercel/speed-insights": ^2.1.1
@@ -138,7 +138,7 @@ catalog:
   next: ^16.5.1
   next-safe-action: ^8.7.4
   react-hook-form: ^7.93.0
-  resend: ^6.43.0
+  resend: ^6.43.1
   schema-dts: ^2.1.0
   server-only: ^0.0.1
   zod: ^4.6.7
@@ -159,10 +159,10 @@ catalog:
   "@sanity/image-url": ^2.2.0
   "@sanity/locale-de-de": ^1.1.39
   "@sanity/ui": ^4.4.16
-  "@sanity/vision": ^6.28.0
+  "@sanity/vision": ^6.28.1
   next-sanity: ^13.5.2
   react-icons: ^5.7.0
-  sanity: ^6.28.0
+  sanity: ^6.28.1
   sanity-plugin-media: ^6.6.7
   slugify: ^1.6.9
   styled-components: ^6.7.0
@@ -176,7 +176,7 @@ catalog:
 
   # Tests: Vitest environment and plugins, end-to-end, accessibility and Lighthouse
   "@axe-core/playwright": ^4.14.1
-  "@lhci/cli": ^0.16.1
+  "@lhci/cli": ^0.17.0
   "@playwright/test": ^1.65.2
   "@testing-library/react": ^16.3.3
   "@testing-library/user-event": ^14.6.14
