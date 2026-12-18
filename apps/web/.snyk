@@ -11,18 +11,6 @@ ignore:
           Sanity's own module-federation remotes while building; nothing in the deployed website
           runs it. Revisit once adm-zip publishes a patched release.
         expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-MINIMATCH-22111072:
-    - '*':
-        reason: >-
-          minimatch is only fixed in 11.0.1, and the flaw needs a crafted glob pattern parsed with
-          optimizationLevel 2 or higher. The 10.x copies are gone (react-email and @sentry/node
-          moved to glob 14, @oclif/core is overridden to 11), but 3.1.5 still sits below @lhci/cli
-          (chrome-launcher 0.13, rimraf 3, glob 7), a dev dependency that removes its own
-          temporary Chrome profile. glob 7 builds on the minimatch 3 API, which 11 no longer has,
-          so it cannot be pinned forward, and GitHub's advisory does not list 3.x at all. None of
-          it runs in the deployed website or sees outside input. Revisit once Lighthouse CI drops
-          rimraf 3.
-        expires: 2027-01-10T00:00:00.000Z
   SNYK-JS-ADMZIP-23787353:
     - '*':
         reason: >-
@@ -41,34 +29,6 @@ ignore:
           a crafted multi-file patch. It reaches this project only through @sanity/workflows-cli below
           the Sanity CLI, which applies patches this repository's own tooling produces; nothing in the
           deployed website runs it. Revisit once diff publishes the fix.
-        expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019615:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
-          css-select or node-html-parser moves to 8. The flaw is a RangeError from a selector with
-          thousands of nested selectors; the tooling only parses selectors written in this
-          repository's own configuration, never outside input, and nothing in the deployed website
-          runs it. Revisit once node-html-parser or css-select takes css-what 8.
-        expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019618:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
-          css-select or node-html-parser moves to 8. The flaw is in stringify(), which the tooling never
-          calls on outside input, and nothing in the deployed website runs it. Revisit once 
-          node-html-parser or css-select takes css-what 8.
-        expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019606:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of
-          css-select or node-html-parser moves to 8. The flaw is uncontrolled recursion in
-          stringify(), which the tooling never calls on outside input, and nothing in the deployed
-          website runs it. Revisit once node-html-parser or css-select takes css-what 8.
         expires: 2027-01-10T00:00:00.000Z
   SNYK-JS-PICOMATCH-23050693:
     - '*':

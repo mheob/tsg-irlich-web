@@ -30,34 +30,6 @@ ignore:
           the Sanity CLI, which applies patches this repository's own tooling produces; nothing in the
           deployed website runs it. Revisit once diff publishes the fix.
         expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019615:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
-          css-select or node-html-parser moves to 8. The flaw is a RangeError from a selector with
-          thousands of nested selectors; the tooling only parses selectors written in this
-          repository's own configuration, never outside input, and nothing in the deployed website
-          runs it. Revisit once node-html-parser or css-select takes css-what 8.
-        expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019618:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of 
-          css-select or node-html-parser moves to 8. The flaw is in stringify(), which the tooling never
-          calls on outside input, and nothing in the deployed website runs it. Revisit once 
-          node-html-parser or css-select takes css-what 8.
-        expires: 2027-01-10T00:00:00.000Z
-  SNYK-JS-CSSWHAT-24019606:
-    - '*':
-        reason: >-
-          css-what is fixed in 8.1.0 only, a major release that css-select 5 (below node-html-parser,
-          below the Sanity CLI build tooling) cannot use: it asks for ^6.1.0, and no release of
-          css-select or node-html-parser moves to 8. The flaw is uncontrolled recursion in
-          stringify(), which the tooling never calls on outside input, and nothing in the deployed
-          website runs it. Revisit once node-html-parser or css-select takes css-what 8.
-        expires: 2027-01-10T00:00:00.000Z
   SNYK-JS-PICOMATCH-23050693:
     - '*':
         reason: >-
