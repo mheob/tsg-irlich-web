@@ -272,7 +272,7 @@ exports[`newsletter snapshots > matches the mailing snapshot 1`] = `
                                 <tr>
                                   <td>
                                     <hr
-                                      style="width:100%;border:none;border-color:rgb(180,180,180);border-top:1px solid #eaeaea;margin-bottom:16px;margin-top:16px" />
+                                      style="width:100%;border:none;border-top:1px solid #eaeaea;margin-bottom:16px;margin-top:16px;border-color:rgb(180,180,180)" />
                                     <table
                                       align="center"
                                       width="100%"
@@ -954,7 +954,7 @@ exports[`newsletter snapshots > matches the template snapshot 1`] = `
                                 <tr>
                                   <td>
                                     <hr
-                                      style="width:100%;border:none;border-color:rgb(180,180,180);border-top:1px solid #eaeaea;margin-bottom:16px;margin-top:16px" />
+                                      style="width:100%;border:none;border-top:1px solid #eaeaea;margin-bottom:16px;margin-top:16px;border-color:rgb(180,180,180)" />
                                     <table
                                       align="center"
                                       width="100%"
