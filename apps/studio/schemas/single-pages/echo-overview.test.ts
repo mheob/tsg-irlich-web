@@ -27,6 +27,7 @@ describe('echo overview page', () => {
 			'slug',
 			'title',
 			'subtitle',
+			'heroImage',
 			'intro',
 			'meta',
 		]);
@@ -34,6 +35,14 @@ describe('echo overview page', () => {
 
 	it('lets editors format the intro in the general group', () => {
 		expect(field('intro')).toMatchObject({ group: 'general', type: 'simpleBlockContent' });
+	});
+
+	it('offers an optional hero image in the general group', () => {
+		expect(field('heroImage')).toMatchObject({
+			group: 'general',
+			name: 'heroImage',
+			type: 'extendedImage',
+		});
 	});
 
 	it('shows a fixed title in lists', () => {

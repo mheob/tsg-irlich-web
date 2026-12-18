@@ -148,6 +148,32 @@ describe('page hero image', () => {
 	});
 });
 
+describe('picking an image with a file', () => {
+	it('prefers the first image that has a file', async () => {
+		const { pickImageWithFile } = await loadHeroImage();
+		const own = sanityImage('Eigenes', HERO_ASSET);
+
+		expect(pickImageWithFile(own, sanityImage('Ersatz', CARD_ASSET))).toBe(own);
+	});
+
+	it.each([
+		['is missing', undefined],
+		['is null', null],
+		['has no file', sanityImage('Leer')],
+	])('falls back to the next image when the first one %s', async (_name, first) => {
+		const { pickImageWithFile } = await loadHeroImage();
+		const fallback = sanityImage('Ersatz', CARD_ASSET);
+
+		expect(pickImageWithFile(first, fallback)).toBe(fallback);
+	});
+
+	it('gives nothing when no image has a file', async () => {
+		const { pickImageWithFile } = await loadHeroImage();
+
+		expect(pickImageWithFile(null, sanityImage('Leer'))).toBeUndefined();
+	});
+});
+
 describe('object position of an image', () => {
 	it('places the hotspot of an uncropped image', async () => {
 		const { getObjectPosition } = await loadHeroImage();

@@ -7,14 +7,12 @@ import { Newsletter } from '@/components/section/newsletter';
 import { ButtonLink } from '@/components/ui/button';
 import { FlipbookLazy } from '@/components/with-logic/flipbook/flipbook-lazy';
 import { client } from '@/lib/sanity/client';
-import { aboutUsHeroImageQuery } from '@/lib/sanity/queries/pages/about-us';
 import {
 	echoContactPersonsQuery,
 	echoIssueQuery,
 	echoIssueSlugsQuery,
 } from '@/lib/sanity/queries/pages/echo';
 import type {
-	AboutUsHeroImageQueryResult,
 	EchoContactPersonsQueryResult,
 	EchoIssueQueryResult,
 	EchoIssueSlugsQueryResult,
@@ -23,6 +21,7 @@ import { getPageHeroImage } from '@/utils/hero-image';
 import { getEchoIssuePath } from '@/utils/links';
 import { getPageMetadata } from '@/utils/metadata';
 
+import { getArchiveHeroImage } from '../_shared/archive-data';
 import {
 	getCoverPage,
 	getFlipbookPages,
@@ -66,7 +65,7 @@ export default async function EchoIssuePage({
 	const [issue, contactPersons, heroImage] = await Promise.all([
 		client.fetch<EchoIssueQueryResult>(echoIssueQuery, { slug }),
 		client.fetch<EchoContactPersonsQueryResult>(echoContactPersonsQuery),
-		client.fetch<AboutUsHeroImageQueryResult>(aboutUsHeroImageQuery),
+		getArchiveHeroImage(),
 	]);
 
 	if (!issue?.pages?.length) {

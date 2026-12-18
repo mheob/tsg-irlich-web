@@ -13,11 +13,16 @@ import {
 	echoContactPersonsQuery,
 	echoIssuesQuery,
 	echoIssuesTotalQuery,
+	echoOverviewHeroImageQuery,
 	echoOverviewPageQuery,
 } from '@/lib/sanity/queries/pages/echo';
 import type { EchoContactPersonsQueryResult } from '@/types/sanity.types';
 
-import { META_OPEN_GRAPH_IMAGE, PAGE_HERO_IMAGE } from '../../../../../test-utils/page-images';
+import {
+	META_OPEN_GRAPH_IMAGE,
+	OWN_HERO_IMAGE,
+	PAGE_HERO_IMAGE,
+} from '../../../../../test-utils/page-images';
 import { findElement, findElements, sectionTypes } from '../../../../../test-utils/react-tree';
 import { clientFetchMock } from '../../../../../test-utils/sanity-client-mock';
 import { IssueGrid } from '../_sections/issue-grid';
@@ -80,6 +85,7 @@ interface Archive {
 	contactPersons?: EchoContactPersonsQueryResult;
 	heroImage?: unknown;
 	issues?: ArchiveIssue[];
+	ownHeroImage?: unknown;
 	page?: typeof PAGE | null;
 }
 
@@ -89,6 +95,7 @@ interface Archive {
  * @param archive - What the dataset holds.
  * @param archive.contactPersons - The contact persons section of the news overview.
  * @param archive.heroImage - The hero image of the about page.
+ * @param archive.ownHeroImage - The hero image of the archive's own document.
  * @param archive.issues - The finished issues, newest first.
  * @param archive.page - The archive's own document.
  */
@@ -96,12 +103,14 @@ function mockArchive({
 	contactPersons = CONTACT_PERSONS,
 	heroImage = PAGE_HERO_IMAGE,
 	issues = [],
+	ownHeroImage = null,
 	page = PAGE,
 }: Archive): void {
 	// oxlint-disable-next-line typescript/require-await -- stands in for an async fetcher
 	mockedFetch.mockImplementation(async (query: string, params?: Record<string, unknown>) => {
 		if (query === echoOverviewPageQuery) return page;
 		if (query === aboutUsHeroImageQuery) return heroImage;
+		if (query === echoOverviewHeroImageQuery) return ownHeroImage;
 		if (query === echoContactPersonsQuery) return contactPersons;
 		if (query === echoIssuesTotalQuery) return issues.length;
 		if (query === echoIssuesQuery) return issues.slice(Number(params?.start), Number(params?.end));
@@ -175,13 +184,39 @@ describe('the tsg-echo archive', () => {
 		expect(findElement(page, PortableText)).toBeUndefined();
 	});
 
-	it('shows the hero image of the about page', async () => {
+	it('shows the hero image of the about page while the archive has none', async () => {
 		mockArchive({});
 
 		const hero = findElement(await EchoArchive({ currentPage: 1 }), Hero);
 
 		expect(hero?.props.image?.alt).toBe('Hero der Seite');
 		expect(hero?.props.image?.src).toContain('heroimg111');
+	});
+
+	it('shows the hero image of its own document over the one of the about page', async () => {
+		mockArchive({ ownHeroImage: OWN_HERO_IMAGE });
+
+		const hero = findElement(await EchoArchive({ currentPage: 1 }), Hero);
+
+		expect(hero?.props.image?.alt).toBe('Eigenes Hero der Seite');
+		expect(hero?.props.image?.src).toContain('ownhero333');
+	});
+
+	it('falls back to the about page when the editors emptied its own image', async () => {
+		mockArchive({ ownHeroImage: { _type: 'extendedImage', alt: 'Leer' } });
+
+		const hero = findElement(await EchoArchive({ currentPage: 1 }), Hero);
+
+		expect(hero?.props.image?.src).toContain('heroimg111');
+	});
+
+	it('shares its own hero image as preview image', async () => {
+		mockArchive({ ownHeroImage: OWN_HERO_IMAGE });
+
+		const metadata = await getEchoArchiveMetadata(1);
+		const openGraphImage = metadata.openGraph?.images as undefined | { url?: string };
+
+		expect(openGraphImage?.url).toContain('ownhero333');
 	});
 
 	it('shares the hero image of the about page as preview image', async () => {
@@ -304,12 +339,13 @@ describe('the tsg-echo archive', () => {
 
 		const optionsByQuery = new Map(mockedFetch.mock.calls.map((call) => [call[0], call[2]]));
 
-		expect(mockedFetch).toHaveBeenCalledTimes(6);
+		expect(mockedFetch).toHaveBeenCalledTimes(7);
 		expect(Object.fromEntries(optionsByQuery)).toStrictEqual({
 			[aboutUsHeroImageQuery]: cachedAs('aboutUs'),
 			[echoContactPersonsQuery]: cachedAs('newsOverview', 'person'),
 			[echoIssuesQuery]: cachedAs('echo.issue'),
 			[echoIssuesTotalQuery]: cachedAs('echo.issue'),
+			[echoOverviewHeroImageQuery]: cachedAs('echoOverview'),
 			[echoOverviewPageQuery]: cachedAs('echoOverview'),
 		});
 	});
@@ -321,6 +357,7 @@ describe('the tsg-echo archive', () => {
 			await getEchoArchiveMetadata(1);
 
 			expect(mockedFetch.mock.calls.map((call) => call[2])).toStrictEqual([
+				cachedAs('echoOverview'),
 				cachedAs('echoOverview'),
 				cachedAs('aboutUs'),
 			]);

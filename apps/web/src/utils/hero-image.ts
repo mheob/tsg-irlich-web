@@ -44,6 +44,20 @@ function getHeroImage(
 }
 
 /**
+ * Picks the first image that has a file. A page with a hero image of its own passes it first and
+ * the image of the page it falls back to last. An image the editors emptied still exists as an
+ * object without an asset, so it counts as missing and does not hide the fallback.
+ *
+ * @param images - The candidates, the one to prefer first.
+ * @returns The first image with a file, or `undefined` when no candidate has one.
+ */
+function pickImageWithFile(
+	...images: readonly (AnyImage | null | undefined)[]
+): AnyImage | undefined {
+	return images.find((image): image is AnyImage => Boolean(image?.asset));
+}
+
+/**
  * Where a point of the image lies inside the crop, as a percentage of the visible part, clamped to
  * its edges and rounded to one decimal.
  *
@@ -97,4 +111,4 @@ function getPageHeroImage(
 	return { alt: image.alt || title, objectPosition: getObjectPosition(image), src };
 }
 
-export { getHeroImage, getObjectPosition, getPageHeroImage };
+export { getHeroImage, getObjectPosition, getPageHeroImage, pickImageWithFile };

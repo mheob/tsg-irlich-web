@@ -25,6 +25,16 @@ const newsOverviewCategoryPageQuery = defineQuery(`
 `);
 
 /**
+ * Query to get the hero image of the category pages. Without one they show the hero image of the
+ * news overview.
+ *
+ * @returns The hero image of the category pages
+ */
+const newsOverviewCategoryHeroImageQuery = defineQuery(
+	`*[_type == 'newsOverviewCategory'][0].heroImage`,
+);
+
+/**
  * Query to get the news articles for a given category
  *
  * @param category - The category to get the news articles for
@@ -50,6 +60,7 @@ const newsArticlesTotalForCategoryQuery = defineQuery(`
 `);
 
 export {
+	newsOverviewCategoryHeroImageQuery,
 	newsOverviewCategoryPageQuery,
 	newsArticlesPaginatedForCategoryQuery,
 	newsArticlesTotalForCategoryQuery,

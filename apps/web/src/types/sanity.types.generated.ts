@@ -142,6 +142,7 @@ export type NewsOverviewCategory = {
   _rev: string;
   title: string;
   subtitle: string;
+  heroImage?: ExtendedImage;
   content: {
     emptyCategoryNotice: string;
     contactPersonsSection: ContactPersonsSection;
@@ -1896,6 +1897,7 @@ export type EchoOverview = {
   slug?: Slug;
   title: string;
   subtitle: string;
+  heroImage?: ExtendedImage;
   intro?: SimpleBlockContent;
   meta?: MetaFields;
 };
@@ -4876,6 +4878,11 @@ export type EchoOverviewPageQueryResult = {
 } | null;
 
 // Source: src/lib/sanity/queries/pages/echo.ts
+// Variable: echoOverviewHeroImageQuery
+// Query: *[_type == 'echoOverview'][0].heroImage
+export type EchoOverviewHeroImageQueryResult = ExtendedImage | null;
+
+// Source: src/lib/sanity/queries/pages/echo.ts
 // Variable: echoContactPersonsQuery
 // Query: *[_type == 'newsOverview'][0].content.contactPersonsSection {		...,		contactPersons[]-> {			  _id,  firstName,  lastName,  phone,  image,  contactAs,  "email": affiliations[0].role->email,  "role": affiliations[0].role->title,  "taskDescription": affiliations[0].taskDescription,		}	}
 export type EchoContactPersonsQueryResult = {
@@ -5932,6 +5939,7 @@ export type NewsOverviewCategoryPageQueryResult = {
   _rev: string;
   title: string;
   subtitle: string;
+  heroImage?: ExtendedImage;
   content: {
     contactPersonsSection: {
       title: string;
@@ -5952,6 +5960,11 @@ export type NewsOverviewCategoryPageQueryResult = {
     emptyCategoryNotice: string;
   };
 } | null;
+
+// Source: src/lib/sanity/queries/pages/news-overview-category.ts
+// Variable: newsOverviewCategoryHeroImageQuery
+// Query: *[_type == 'newsOverviewCategory'][0].heroImage
+export type NewsOverviewCategoryHeroImageQueryResult = ExtendedImage | null;
 
 // Source: src/lib/sanity/queries/pages/news-overview-category.ts
 // Variable: newsArticlesPaginatedForCategoryQuery
@@ -7389,7 +7402,7 @@ export type SearchCandidatesQueryResult = Array<
       category: null;
       publishedAt: null;
       indexable: null;
-      image: null;
+      image: ExtendedImage | null;
       _score: number;
     }
   | {
@@ -7598,7 +7611,7 @@ export type SearchCandidatesQueryResult = Array<
             category: null;
             publishedAt: null;
             indexable: null;
-            image: null;
+            image: ExtendedImage | null;
           }
         | {
             _id: string;
@@ -8189,6 +8202,7 @@ declare global {
     "*[_type == 'contact'][0].content.receiver[] { _key, email, name }": ContactReceiversQueryResult;
     "*[_type == 'contact'][0].heroImage": ContactHeroImageQueryResult;
     "\n\t*[_type == 'echoOverview'][0] {\n\t\ttitle,\n\t\tsubtitle,\n\t\tintro,\n\t\tmeta { metaTitle, metaDescription, openGraphImage}\n\t}\n": EchoOverviewPageQueryResult;
+    "*[_type == 'echoOverview'][0].heroImage": EchoOverviewHeroImageQueryResult;
     '\n\t*[_type == \'newsOverview\'][0].content.contactPersonsSection {\n\t\t...,\n\t\tcontactPersons[]-> {\n\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t}\n\t}\n': EchoContactPersonsQueryResult;
     "count(*[_type == 'echo.issue' && render.status == 'done' && render.source == pdf.asset._ref && defined(slug.current) && count(pages) > 0])": EchoIssuesTotalQueryResult;
     '\n\t*[_type == \'echo.issue\' && render.status == \'done\' && render.source == pdf.asset._ref && defined(slug.current) && count(pages) > 0] | order(releaseDate desc) [$start...$end] {\n\t\t\n\t_id,\n\ttitle,\n\t"slug": slug.current,\n\treleaseDate,\n\tintro,\n\t"indexable": coalesce(indexable, true),\n\t"cover": pages[0] { _type, asset },\n\t"pdf": pdf.asset-> { originalFilename, size, url }\n\n\t}\n': EchoIssuesQueryResult;
@@ -8202,6 +8216,7 @@ declare global {
     '\n\t*[_type == \'news.article\' && slug.current == $slug][0] {\n\t\t_updatedAt,\n\t\tauthor -> {\n\t\t\temail,\n\t\t\tfirstName,\n\t\t\timage,\n\t\t\tlastName,\n\t\t\tjobTitle,\n\t\t},\n\t\tbody[] {\n\t\t\t...,\n\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n },\n\t\t\t_type == "grid" => {\n\t\t\t\titems[] {\n\t\t\t\t\t...,\n\t\t\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tcategories[] -> {\n\t\t\t"slug": slug.current,\n\t\t\ttitle\n\t\t},\n\t\tdownloads[] {\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\tdocument {\n\t\t\t\tasset -> {\n\t\t\t\t\toriginalFilename,\n\t\t\t\t\tsize,\n\t\t\t\t\turl,\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\texcerpt,\n\t\tfeaturedImage,\n\t\tmeta { metaTitle, metaDescription, openGraphImage},\n\t\tpublishedAt,\n\t\t"slug": slug.current,\n\t\ttitle,\n\t}\n': NewsArticleContentQueryResult;
     "\n\t*[\n\t\t_type == 'news.article' &&\n\t\t$slug in previousSlugs &&\n\t\tdefined(slug.current) &&\n\t\tdefined(categories[0]->slug.current) &&\n\t\t!(_id in path('drafts.**'))\n\t] | order(_updatedAt desc, _id asc)[0] {\n\t\t\"category\": categories[0]->slug.current,\n\t\t\"slug\": slug.current,\n\t}\n": NewsArticleRedirectQueryResult;
     '\n\t*[_type == \'newsOverviewCategory\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t},\n\t\t\temptyCategoryNotice\n\t\t}\n\t}\n': NewsOverviewCategoryPageQueryResult;
+    "*[_type == 'newsOverviewCategory'][0].heroImage": NewsOverviewCategoryHeroImageQueryResult;
     '\n\t*[_type == \'news.article\' && $category in categories[]->slug.current]\n\t| order(publishedAt desc) [$start..$end] {\n\t\t\n\t_id,\n\tpublishedAt,\n\tauthor->{ firstName, lastName, image },\n\tcategories[]->{ title, "slug": slug.current },\n\texcerpt,\n\tmeta { metaTitle, metaDescription, openGraphImage},\n\tfeaturedImage,\n\t"slug": slug.current,\n\ttitle,\n\n\t}\n': NewsArticlesPaginatedForCategoryQueryResult;
     '\n\tcount(*[_type == "news.article" && $category in categories[]->slug.current])\n': NewsArticlesTotalForCategoryQueryResult;
     '\n\t*[_type == \'newsOverview\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n': NewsOverviewPageQueryResult;

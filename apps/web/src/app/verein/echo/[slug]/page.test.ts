@@ -12,10 +12,14 @@ import { ButtonLink } from '@/components/ui/button';
 import { FlipbookLazy } from '@/components/with-logic/flipbook/flipbook-lazy';
 import type { client } from '@/lib/sanity/client';
 import { aboutUsHeroImageQuery } from '@/lib/sanity/queries/pages/about-us';
-import { echoContactPersonsQuery, echoIssueQuery } from '@/lib/sanity/queries/pages/echo';
+import {
+	echoContactPersonsQuery,
+	echoIssueQuery,
+	echoOverviewHeroImageQuery,
+} from '@/lib/sanity/queries/pages/echo';
 import type { EchoContactPersonsQueryResult, EchoIssueQueryResult } from '@/types/sanity.types';
 
-import { PAGE_HERO_IMAGE } from '../../../../../test-utils/page-images';
+import { OWN_HERO_IMAGE, PAGE_HERO_IMAGE } from '../../../../../test-utils/page-images';
 import { findElement, findElements, sectionTypes } from '../../../../../test-utils/react-tree';
 import { clientFetchMock } from '../../../../../test-utils/sanity-client-mock';
 import type { EchoPageImage } from '../_shared/utils';
@@ -98,15 +102,18 @@ function props(slug = 'tsg-echo-2025'): PageProps<'/verein/echo/[slug]'> {
  *
  * @param issue - What the issue query finds.
  * @param contactPersons - The contact persons section of the news overview.
+ * @param ownHeroImage - The hero image of the archive's own document.
  */
 function mockIssue(
 	issue: EchoIssue | null,
 	contactPersons: EchoContactPersonsQueryResult = CONTACT_PERSONS,
+	ownHeroImage: unknown = null,
 ): void {
 	// oxlint-disable-next-line typescript/require-await -- stands in for an async fetcher
 	mockedFetch.mockImplementation(async (query: string) => {
 		if (query === echoIssueQuery) return issue;
 		if (query === aboutUsHeroImageQuery) return PAGE_HERO_IMAGE;
+		if (query === echoOverviewHeroImageQuery) return ownHeroImage;
 		if (query === echoContactPersonsQuery) return contactPersons;
 		throw new Error(`unexpected query: ${query}`);
 	});
@@ -143,13 +150,22 @@ describe('a tsg-echo issue page', () => {
 		expect(hero?.props).toMatchObject({ subTitle: '2025', title: 'TSG ECHO 2025' });
 	});
 
-	it('shows the hero image of the about page', async () => {
+	it('shows the hero image of the about page while the archive has none', async () => {
 		mockIssue(buildIssue());
 
 		const hero = findElement(await EchoIssuePage(props()), Hero);
 
 		expect(hero?.props.image?.alt).toBe('Hero der Seite');
 		expect(hero?.props.image?.src).toContain('heroimg111');
+	});
+
+	it('shows the hero image of the archive when it has one', async () => {
+		mockIssue(buildIssue(), CONTACT_PERSONS, OWN_HERO_IMAGE);
+
+		const hero = findElement(await EchoIssuePage(props()), Hero);
+
+		expect(hero?.props.image?.alt).toBe('Eigenes Hero der Seite');
+		expect(hero?.props.image?.src).toContain('ownhero333');
 	});
 
 	it('hands the flipbook every page, its cover and its name', async () => {

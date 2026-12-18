@@ -9,6 +9,7 @@ import { newsOverviewHeroImageQuery } from '@/lib/sanity/queries/pages/news-over
 import {
 	newsArticlesPaginatedForCategoryQuery,
 	newsArticlesTotalForCategoryQuery,
+	newsOverviewCategoryHeroImageQuery,
 	newsOverviewCategoryPageQuery,
 } from '@/lib/sanity/queries/pages/news-overview-category';
 import {
@@ -17,7 +18,11 @@ import {
 	newsCategoryRedirectQuery,
 } from '@/lib/sanity/queries/shared/news';
 
-import { META_OPEN_GRAPH_IMAGE, PAGE_HERO_IMAGE } from '../../../../test-utils/page-images';
+import {
+	META_OPEN_GRAPH_IMAGE,
+	OWN_HERO_IMAGE,
+	PAGE_HERO_IMAGE,
+} from '../../../../test-utils/page-images';
 import { findElement } from '../../../../test-utils/react-tree';
 import { sanityFetchMock } from '../../../../test-utils/sanity-live-mock';
 import { CategoryCombobox } from '../_sections/category-combobox';
@@ -65,6 +70,7 @@ interface NewsResults {
 	articles?: null | unknown[];
 	categories?: unknown;
 	category?: unknown;
+	ownHeroImage?: unknown;
 	page?: unknown;
 	redirect?: null | string;
 	total?: number;
@@ -74,6 +80,7 @@ function mockSanity({
 	articles = [],
 	categories = CATEGORIES,
 	category = CATEGORY,
+	ownHeroImage = null,
 	page = OVERVIEW,
 	redirect = null,
 	total = 0,
@@ -84,6 +91,7 @@ function mockSanity({
 	mockedSanityFetch.mockImplementation(async ({ query }) => {
 		if (query === newsOverviewCategoryPageQuery) return { data: page };
 		if (query === newsOverviewHeroImageQuery) return { data: PAGE_HERO_IMAGE };
+		if (query === newsOverviewCategoryHeroImageQuery) return { data: ownHeroImage };
 		if (query === newsArticlesTotalForCategoryQuery) return { data: total };
 		if (query === newsCategoryQuery) return { data: category };
 		if (query === newsCategoriesQuery) return { data: categories };
@@ -127,6 +135,15 @@ describe('news category', () => {
 			mockSanity({ category: null });
 
 			await expect(getNewsCategoryMetadata('vereinsleben', 1)).resolves.toStrictEqual({});
+		});
+
+		it('shares the hero image of the category pages as preview image', async () => {
+			mockSanity({ ownHeroImage: OWN_HERO_IMAGE });
+
+			const metadata = await getNewsCategoryMetadata('vereinsleben', 1);
+			const openGraphImage = metadata.openGraph?.images as undefined | { url?: string };
+
+			expect(openGraphImage?.url).toContain('ownhero333');
 		});
 
 		it('shares the hero image of the news overview as preview image', async () => {
@@ -272,7 +289,16 @@ describe('news category', () => {
 			expect(pagination?.props).toMatchObject({ currentPage: 2, totalArticles: 10 });
 		});
 
-		it('shows the hero image of the news overview', async () => {
+		it('shows the hero image of the category pages over the one of the news overview', async () => {
+			mockSanity({ ownHeroImage: OWN_HERO_IMAGE });
+
+			const hero = findElement(await NewsCategory(categoryPage()), Hero);
+
+			expect(hero?.props.image?.alt).toBe('Eigenes Hero der Seite');
+			expect(hero?.props.image?.src).toContain('ownhero333');
+		});
+
+		it('shows the hero image of the news overview while the category pages have none', async () => {
 			mockSanity();
 
 			const hero = findElement(await NewsCategory(categoryPage()), Hero);
