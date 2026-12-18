@@ -21,7 +21,9 @@ const aboutUsPage = defineType({
 
 		// General
 		...defaultHeroFields,
-		getHeroImageField(`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Seiten des TSG-Echos.`),
+		getHeroImageField(
+			`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Seiten des TSG-Echos, solange diese kein eigenes Bild haben.`,
+		),
 
 		// Meta
 		metaField,

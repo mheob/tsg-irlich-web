@@ -12,6 +12,7 @@ import { newsOverviewHeroImageQuery } from '@/lib/sanity/queries/pages/news-over
 import {
 	newsArticlesPaginatedForCategoryQuery,
 	newsArticlesTotalForCategoryQuery,
+	newsOverviewCategoryHeroImageQuery,
 	newsOverviewCategoryPageQuery,
 } from '@/lib/sanity/queries/pages/news-overview-category';
 import {
@@ -19,7 +20,7 @@ import {
 	newsCategoryQuery,
 	newsCategoryRedirectQuery,
 } from '@/lib/sanity/queries/shared/news';
-import { getPageHeroImage } from '@/utils/hero-image';
+import { getPageHeroImage, pickImageWithFile } from '@/utils/hero-image';
 import { resolveNewsCategoryRedirect } from '@/utils/news-redirect';
 
 import { CategoryCombobox } from '../_sections/category-combobox';
@@ -47,6 +48,7 @@ async function NewsCategory({ categoryParameter, currentPage }: Readonly<NewsCat
 		{ data: category },
 		{ data: paginatedArticles },
 		{ data: categories },
+		{ data: ownHeroImage },
 		{ data: heroImage },
 	] = await Promise.all([
 		sanityFetch({ query: newsOverviewCategoryPageQuery }),
@@ -60,6 +62,7 @@ async function NewsCategory({ categoryParameter, currentPage }: Readonly<NewsCat
 			query: newsArticlesPaginatedForCategoryQuery,
 		}),
 		sanityFetch({ params: { current: categoryParameter }, query: newsCategoriesQuery }),
+		sanityFetch({ query: newsOverviewCategoryHeroImageQuery }),
 		sanityFetch({ query: newsOverviewHeroImageQuery }),
 	]);
 
@@ -91,7 +94,7 @@ async function NewsCategory({ categoryParameter, currentPage }: Readonly<NewsCat
 	return (
 		<>
 			<Hero
-				image={getPageHeroImage(heroImage, category.title)}
+				image={getPageHeroImage(pickImageWithFile(ownHeroImage, heroImage), category.title)}
 				subTitle={page.subtitle}
 				title={category.title}
 			/>

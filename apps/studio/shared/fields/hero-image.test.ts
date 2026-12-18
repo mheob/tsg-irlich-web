@@ -63,6 +63,14 @@ describe('hero image field', () => {
 		).toStrictEqual(['required', 'assetRequired', 'error: Das Hero-Bild ist erforderlich']);
 	});
 
+	it('only needs a file when the page has a fallback image', () => {
+		expect(
+			recordValidationChain(
+				getHeroImageField('Beschreibung', { isRequired: false }) as unknown as ValidatedField,
+			),
+		).toStrictEqual(['assetRequired', 'error: Das Hero-Bild braucht eine Bilddatei']);
+	});
+
 	it('tells editors how the banner crops a landscape image', () => {
 		expect(LANDSCAPE_HERO_DESCRIPTION).toBe(
 			'Querformat. Das Banner zeigt je nach Bildschirm nur einen Teil des Bildes, der Hotspot bestimmt, welcher Teil sichtbar bleibt. Ohne eigenes Open-Graph-Bild dient es auch als Vorschaubild beim Teilen.',

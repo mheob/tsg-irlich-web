@@ -3,6 +3,7 @@ import { defineField, defineType } from 'sanity';
 
 import { content, general } from '@/shared/field-groups';
 import { defaultHeroFields } from '@/shared/fields/general';
+import { getHeroImageField, LANDSCAPE_HERO_DESCRIPTION } from '@/shared/fields/hero-image';
 import { contactPersonsSectionField } from '@/shared/sections/contact-persons';
 
 const newsOverviewCategory = defineType({
@@ -11,6 +12,10 @@ const newsOverviewCategory = defineType({
 
 		// General
 		...defaultHeroFields,
+		getHeroImageField(
+			`${LANDSCAPE_HERO_DESCRIPTION} Gilt für alle Kategorieseiten der News. Ohne eigenes Bild gilt das Hero-Bild der News-Übersicht.`,
+			{ isRequired: false },
+		),
 
 		// Content
 		defineField({

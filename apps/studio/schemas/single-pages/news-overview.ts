@@ -16,7 +16,7 @@ const newsOverviewPage = defineType({
 		// General
 		...defaultHeroFields,
 		getHeroImageField(
-			`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Kategorieseiten der News.`,
+			`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Kategorieseiten der News, solange diese kein eigenes Bild haben.`,
 		),
 
 		// Meta

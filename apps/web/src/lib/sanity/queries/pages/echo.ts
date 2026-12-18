@@ -25,6 +25,12 @@ export const echoOverviewPageQuery = defineQuery(`
 `);
 
 /**
+ * The hero image of the archive's own page, which the pages of the issues show as well. Without one
+ * they fall back to the hero image of the about page.
+ */
+export const echoOverviewHeroImageQuery = defineQuery(`*[_type == 'echoOverview'][0].heroImage`);
+
+/**
  * The contact persons of the news overview. The archive and every issue page show the same section
  * as `/news`, so the editors maintain it in one place.
  */

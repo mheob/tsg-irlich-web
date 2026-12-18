@@ -5,10 +5,12 @@ import { LANDSCAPE_HERO_DESCRIPTION } from '@/shared/fields/hero-image';
 import aboutUsPage from './about-us';
 import accessibilityPage from './accessibility';
 import contactPage from './contact';
+import echoOverviewPage from './echo-overview';
 import homePage from './home';
 import imprintPage from './imprint';
 import membershipPage from './membership';
 import newsOverviewPage from './news-overview';
+import newsOverviewCategoryPage from './news-overview-category';
 import offerPage from './offer';
 import partnerPage from './partner-page';
 import privacyPage from './privacy';
@@ -34,14 +36,24 @@ const LANDSCAPE_PAGES: readonly [string, PageSchema, string][] = [
 	[
 		'aboutUs',
 		aboutUsPage,
-		`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Seiten des TSG-Echos.`,
+		`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Seiten des TSG-Echos, solange diese kein eigenes Bild haben.`,
 	],
 	['membership', membershipPage, LANDSCAPE_HERO_DESCRIPTION],
 	['contact', contactPage, `${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf der Feedback-Seite.`],
 	[
 		'newsOverview',
 		newsOverviewPage,
-		`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Kategorieseiten der News.`,
+		`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Kategorieseiten der News, solange diese kein eigenes Bild haben.`,
+	],
+	[
+		'newsOverviewCategory',
+		newsOverviewCategoryPage,
+		`${LANDSCAPE_HERO_DESCRIPTION} Gilt für alle Kategorieseiten der News. Ohne eigenes Bild gilt das Hero-Bild der News-Übersicht.`,
+	],
+	[
+		'echoOverview',
+		echoOverviewPage,
+		`${LANDSCAPE_HERO_DESCRIPTION} Erscheint auch auf den Seiten der einzelnen Ausgaben. Ohne eigenes Bild gilt das Hero-Bild von „Über uns“.`,
 	],
 	['imprint', imprintPage, LANDSCAPE_HERO_DESCRIPTION],
 	['privacy', privacyPage, LANDSCAPE_HERO_DESCRIPTION],

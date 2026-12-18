@@ -4,6 +4,7 @@ import {
 	echoContactPersonsQuery,
 	echoIssuesQuery,
 	echoIssuesTotalQuery,
+	echoOverviewHeroImageQuery,
 	echoOverviewPageQuery,
 } from '@/lib/sanity/queries/pages/echo';
 import type {
@@ -11,8 +12,10 @@ import type {
 	EchoContactPersonsQueryResult,
 	EchoIssuesQueryResult,
 	EchoIssuesTotalQueryResult,
+	EchoOverviewHeroImageQueryResult,
 	EchoOverviewPageQueryResult,
 } from '@/types/sanity.types';
+import { pickImageWithFile } from '@/utils/hero-image';
 
 /**
  * How long the archive keeps what it read from Sanity, in seconds. The revalidation webhook expires
@@ -45,12 +48,22 @@ async function getArchivePage(): Promise<EchoOverviewPageQueryResult> {
 }
 
 /**
- * Reads the hero image of the about page, which the archive shows.
+ * Reads the hero image of the archive and of the pages of its issues: the one of the archive's own
+ * document, or the one of the about page while the editors have not set one.
  *
- * @returns The image, or `null` without one.
+ * @returns The image, or `undefined` when neither document has one.
  */
-async function getArchiveHeroImage(): Promise<AboutUsHeroImageQueryResult> {
-	return client.fetch<AboutUsHeroImageQueryResult>(aboutUsHeroImageQuery, {}, cacheFor('aboutUs'));
+async function getArchiveHeroImage(): Promise<ReturnType<typeof pickImageWithFile>> {
+	const [own, fallback] = await Promise.all([
+		client.fetch<EchoOverviewHeroImageQueryResult>(
+			echoOverviewHeroImageQuery,
+			{},
+			cacheFor('echoOverview'),
+		),
+		client.fetch<AboutUsHeroImageQueryResult>(aboutUsHeroImageQuery, {}, cacheFor('aboutUs')),
+	]);
+
+	return pickImageWithFile(own, fallback);
 }
 
 /**

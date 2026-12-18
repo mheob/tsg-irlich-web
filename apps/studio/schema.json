@@ -735,6 +735,14 @@
 				},
 				"optional": false
 			},
+			"heroImage": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "inline",
+					"name": "extendedImage"
+				},
+				"optional": true
+			},
 			"content": {
 				"type": "objectAttribute",
 				"value": {
@@ -10518,6 +10526,14 @@
 					"type": "string"
 				},
 				"optional": false
+			},
+			"heroImage": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "inline",
+					"name": "extendedImage"
+				},
+				"optional": true
 			},
 			"intro": {
 				"type": "objectAttribute",

@@ -76,7 +76,7 @@ function revalidateEchoRoutes(): void {
 }
 
 const REVALIDATION_MAP: Record<string, RevalidateHandler> = {
-	// The TSG-Echo pages below the about page show its hero image.
+	// The TSG-Echo pages below the about page show its hero image until the archive has one.
 	aboutUs: () => {
 		revalidatePath('/verein', 'layout');
 	},
@@ -100,7 +100,8 @@ const REVALIDATION_MAP: Record<string, RevalidateHandler> = {
 		revalidateEchoRoutes();
 		revalidatePath('/sitemap.xml');
 	},
-	echoOverview: revalidateEchoArchive,
+	// The pages of the issues show its hero image, too.
+	echoOverview: revalidateEchoRoutes,
 	// A question can belong to several departments, and the payload carries none it belonged to
 	// before, so every department page is revalidated.
 	faq: () => {

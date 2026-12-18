@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 
 import { sanityFetch } from '@/lib/sanity/live';
 import { newsOverviewHeroImageQuery } from '@/lib/sanity/queries/pages/news-overview';
+import { newsOverviewCategoryHeroImageQuery } from '@/lib/sanity/queries/pages/news-overview-category';
 import { newsCategoryQuery } from '@/lib/sanity/queries/shared/news';
+import { pickImageWithFile } from '@/utils/hero-image';
 import { getPageMetadata } from '@/utils/metadata';
 import { getPaginatedPath } from '@/utils/pagination';
 
@@ -19,8 +21,9 @@ async function getNewsCategoryMetadata(
 	categoryParameter: string,
 	currentPage: number,
 ): Promise<Metadata> {
-	const [{ data: category }, { data: heroImage }] = await Promise.all([
+	const [{ data: category }, { data: ownHeroImage }, { data: heroImage }] = await Promise.all([
 		sanityFetch({ params: { slug: categoryParameter }, query: newsCategoryQuery, stega: false }),
+		sanityFetch({ query: newsOverviewCategoryHeroImageQuery, stega: false }),
 		sanityFetch({ query: newsOverviewHeroImageQuery, stega: false }),
 	]);
 	if (!category) {
@@ -28,7 +31,7 @@ async function getNewsCategoryMetadata(
 	}
 
 	return getPageMetadata({
-		image: heroImage,
+		image: pickImageWithFile(ownHeroImage, heroImage),
 		meta: category.meta,
 		pageNumber: currentPage,
 		path: getPaginatedPath(`/news/${category.slug}`, currentPage),
