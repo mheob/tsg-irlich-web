@@ -38,25 +38,18 @@ overrides:
   # 6.2.3 and 6.2.4 fix two crashes of the client: CR/LF in a password (GHSA-r4jh-29pc-gfqr) and
   # a `__proto__` fact in an MLSD listing (GHSA-5pm8-86m8-9m6r)
   basic-ftp: "^6.2.6"
-  # cve-lite-cli pins better-sqlite3 12, whose install script runs the unmaintained
-  # prebuild-install and prints Node's DEP0176 deprecation on every install. 13.x ships the
-  # prebuilt bindings inside the package, so nothing is built at install time any more
-  better-sqlite3: "^13.0.3"
   # socket.io (through react-email) pins engine.io 6.6.11; 6.6.13 fixes its advisory and stays in
   # socket.io's ^6.6 range
   engine.io: "^6.6.13"
-  # html-to-text (through @react-email/render, so react-email and resend) and css-select (through
-  # the Sanity CLI) pull domutils 3.2.2, which has eight Snyk advisories (inefficient algorithmic
-  # complexity, uncontrolled recursion, unbounded allocation) that only 4.1.0 fixes, and no
-  # release of html-to-text or css-select moves to it. Both use the plain tree helpers only;
-  # `render(…, { plainText: true })` and node-html-parser's selectors were run against 4.1.2
+  # html-to-text (through @react-email/render, so react-email and resend) pulls domutils 3.2.2
+  # through htmlparser2 10, which has eight Snyk advisories (inefficient algorithmic complexity,
+  # uncontrolled recursion, unbounded allocation) that only 4.1.0 fixes, and no release of
+  # htmlparser2 or html-to-text moves to it. It uses the plain tree helpers only;
+  # `render(…, { plainText: true })` was run against 4.1.2
   domutils: "^4.1.1"
   # react-email → conf → ajv pulls fast-uri 3.1.5, vulnerable to improper hex-encoding
   # handling in URL normalization (CVE-2026-76172); 3.1.6 fixes it and stays in ajv's ^3 range
   fast-uri: "^3.1.6"
-  # lighthouse (through @lhci/cli) reaches glob 14.0.4 through @sentry/node; 14.0.6 fixes its
-  # advisory and stays in the ^14 range
-  "glob@^14": "^14.0.9"
   js-yaml: ">=4.3.1"
   # @react-email/ui pins an exact next release (16.3.0 at first, 16.4.3 as of 6.11.8), so it
   # only picks up a Next.js security fix once it publishes again. 16.3.3 fixed code execution
@@ -65,7 +58,7 @@ overrides:
   # GHSA-673q-mjm6-r5xr) and a Server Actions denial of service (CVE-2026-94482).
   # The override replaces the `catalog:` spec of apps/web as well, so it has to move together
   # with the catalog entry, or the app stays on the older release
-  next: "^16.5.1"
+  next: "^16.5.3"
   # @tailwindcss/typography pins 6.0.10, which is vulnerable to uncontrolled recursion
   # in `toString()` (CVE-2026-9358, fixed in 6.1.3) and parses flat selectors in quadratic time
   # (CVE-2026-104844), which only 7.1.6 fixes; 7.1.8 fixes one more (CVE-2026-144684). 7.0's one breaking change makes insertions during
@@ -99,8 +92,8 @@ overrides:
 # manifests reference it with `catalog:`. Only workspace packages stay on `workspace:*`.
 catalog:
   # Vite+ toolchain: `vp migrate` re-pins these to the release it runs, keep them together
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
-  vite-plus: 1.10.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite-plus: 1.11.0
   vitest: 5.1.2
   "@vitest/coverage-v8": 5.1.2
 
@@ -110,17 +103,17 @@ catalog:
   "@mheob/oxfmt-config": ^1.3.3
   "@mheob/oxlint-config": ^4.1.3
   "@mheob/tsconfig": ^3.0.2
-  "@types/node": ^26.6.11
-  cve-lite-cli: ^1.47.0
+  "@types/node": ^26.6.12
+  cve-lite-cli: ^1.48.0
   czg: ^1.14.1
   eslint-plugin-better-tailwindcss: ^4.12.0
-  knip: ^6.55.0
-  lefthook: ^2.3.2
-  turbo: ^2.11.14
+  knip: ^6.56.2
+  lefthook: ^2.3.3
+  turbo: ^2.11.17
   typescript: ^7.0.2
 
   # React
-  "@types/react": ^19.3.3
+  "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -128,17 +121,17 @@ catalog:
   # Next.js app
   "@base-ui/react": ^1.9.0
   "@gullabs/react-flipbook": ^3.2.2
-  "@hookform/resolvers": ^7.0.13
+  "@hookform/resolvers": ^7.0.22
   "@icons-pack/react-simple-icons": ^13.16.0
   "@vercel/analytics": ^2.0.1
   "@vercel/speed-insights": ^2.1.1
   class-variance-authority: ^0.7.1
-  lucide-react: ^1.89.0
+  lucide-react: ^1.94.0
   motion: ^14.14.0
-  next: ^16.5.1
+  next: ^16.5.3
   next-safe-action: ^8.7.4
   react-hook-form: ^7.93.0
-  resend: ^6.43.1
+  resend: ^6.47.0
   schema-dts: ^2.1.0
   server-only: ^0.0.1
   zod: ^4.6.7
@@ -147,7 +140,7 @@ catalog:
   "@tailwindcss/postcss": ^4.3.5
   "@tailwindcss/typography": ^0.5.20
   clsx: ^2.1.1
-  postcss: ^8.5.34
+  postcss: ^8.5.35
   postcss-load-config: ^6.0.1
   tailwind-merge: ^3.7.3
   tailwindcss: ^4.3.5
@@ -159,10 +152,10 @@ catalog:
   "@sanity/image-url": ^2.2.0
   "@sanity/locale-de-de": ^1.1.39
   "@sanity/ui": ^4.4.16
-  "@sanity/vision": ^6.28.1
+  "@sanity/vision": ^6.28.2
   next-sanity: ^13.5.2
   react-icons: ^5.7.0
-  sanity: ^6.28.1
+  sanity: ^6.28.2
   sanity-plugin-media: ^6.6.7
   slugify: ^1.6.9
   styled-components: ^6.7.0
@@ -171,24 +164,27 @@ catalog:
   botid: ^1.5.15
 
   # E-mail templates
-  "@react-email/ui": ^6.11.19
-  react-email: ^6.11.19
+  "@react-email/ui": ^6.11.21
+  react-email: ^6.11.21
 
   # Tests: Vitest environment and plugins, end-to-end, accessibility and Lighthouse
   "@axe-core/playwright": ^4.14.1
   "@lhci/cli": ^0.17.0
-  "@playwright/test": ^1.65.2
+  "@playwright/test": ^1.66.0
   "@testing-library/react": ^16.3.3
-  "@testing-library/user-event": ^14.6.14
+  "@testing-library/user-event": ^14.6.15
   "@vitejs/plugin-react": ^6.3.1
-  jsdom: ^31.0.1
-  msw: ^3.0.10
+  # Pinned: jsdom 31.3.0 makes Vitest 5.1.2's `URL.createObjectURL` shim throw "Vitest cannot read
+  # the bytes of a jsdom Blob", which fails the ten uploads in `screenshot-upload.test.tsx`. Move
+  # on once a Vitest release handles it (31.2.0 is the last release that works)
+  jsdom: 31.2.0
+  msw: ^3.0.11
 
   # PDF pages: rendering and text extraction for the TSG-Echo, plus pdf-lib for the test fixtures
   "@napi-rs/canvas": ^1.2.1
   pdf-lib: ^1.17.1
   pdfjs-dist: ^6.5.438
-  write-excel-file: ^4.1.10
+  write-excel-file: ^4.1.17
   groq-js: ^2.0.4
 
 peerDependencyRules:
