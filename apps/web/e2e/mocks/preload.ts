@@ -21,7 +21,7 @@
  * It also pins `Math.random`, which is the second source of non-determinism the pages have.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -32,6 +32,7 @@ import { HttpResponse, bypass, http, passthrough } from 'msw';
 import { setupServer } from 'msw/node';
 
 const HTTP_CONFLICT = 409;
+const HTTP_FORBIDDEN = 403;
 const KEY_LENGTH = 16;
 const JSON_INDENT = 2;
 
@@ -77,6 +78,36 @@ const NEWSLETTER_SCENARIOS = {
 	ALREADY_SUBSCRIBED: 'bereits-angemeldet@tsg-irlich.test',
 	SERVER_ERROR: 'fehler@tsg-irlich.test',
 };
+
+/**
+ * The values a spec uses to steer the Linear mock: feedback that names `SERVER_ERROR` as its
+ * reporter address is refused, and so is the upload of a file named `UPLOAD_ERROR`. Everything else
+ * succeeds.
+ */
+const FEEDBACK_SCENARIOS = {
+	SERVER_ERROR: 'fehler@tsg-irlich.test',
+	UPLOAD_ERROR: 'fehler.png',
+};
+
+/**
+ * The ticket numbers the Linear mock answers a created issue with. An issue whose description links
+ * a screenshot the upload mock has stored gets a number of its own, so a spec can read from the
+ * success message that the upload made it into the issue.
+ */
+const LINEAR_ISSUES = {
+	PLAIN: 'WEB-000',
+	WITH_SCREENSHOT: 'WEB-001',
+};
+
+/** The host the Linear mock hands out for its upload and asset URLs. */
+const LINEAR_UPLOADS_HOST = 'uploads.linear.app';
+
+/**
+ * The header the mocked upload URL insists on. The real `fileUpload` mutation returns the headers
+ * its signed URL was made for, and storage refuses an upload that leaves one out, so the mock does
+ * the same.
+ */
+const LINEAR_UPLOAD_HEADER = { key: 'x-e2e-upload-signature', value: 'e2e-signature' };
 
 /**
  * Query parameters that say how a result is fetched rather than what is fetched. They differ
@@ -378,6 +409,133 @@ async function handleCleverReach(request: Request): Promise<Response> {
 	return HttpResponse.json({ success: true });
 }
 
+interface PendingUpload {
+	assetUrl: string;
+	contentType: string;
+	size: number;
+}
+
+/** The upload URLs handed out but not used yet, keyed by their path. */
+const pendingUploads = new Map<string, PendingUpload>();
+
+/** The asset URLs whose file has arrived, so an issue can only link a screenshot that was uploaded. */
+const uploadedAssets = new Set<string>();
+
+interface LinearRequest {
+	query: string;
+	variables: Record<string, unknown>;
+}
+
+/**
+ * Answers the `fileUpload` mutation with a fresh upload URL on the mock's own host, the asset URL
+ * the file will have afterwards and the header the upload has to carry.
+ *
+ * @param variables - The mutation's variables: content type, file name and size.
+ * @returns The mutation's response.
+ */
+function handleLinearFileUpload(variables: Record<string, unknown>): Response {
+	const { contentType, filename, size } = variables as {
+		contentType: string;
+		filename: string;
+		size: number;
+	};
+
+	if (filename === FEEDBACK_SCENARIOS.UPLOAD_ERROR) {
+		return HttpResponse.json({ data: null, errors: [{ message: 'e2e upload refused' }] });
+	}
+
+	const id = randomUUID();
+	const uploadPath = `/e2e/upload/${id}`;
+	const assetUrl = `https://${LINEAR_UPLOADS_HOST}/e2e/${id}/${encodeURIComponent(filename)}`;
+
+	pendingUploads.set(uploadPath, { assetUrl, contentType, size });
+
+	return HttpResponse.json({
+		data: {
+			fileUpload: {
+				success: true,
+				uploadFile: {
+					assetUrl,
+					headers: [LINEAR_UPLOAD_HEADER],
+					uploadUrl: `https://${LINEAR_UPLOADS_HOST}${uploadPath}`,
+				},
+			},
+		},
+	});
+}
+
+/**
+ * Answers the `issueCreate` mutation. The issue number tells whether the description links a
+ * screenshot that was really uploaded (see {@link LINEAR_ISSUES}).
+ *
+ * @param variables - The mutation's variables, the issue under `input`.
+ * @returns The mutation's response.
+ */
+function handleLinearIssueCreate(variables: Record<string, unknown>): Response {
+	const { description } = variables.input as { description: string };
+
+	if (description.includes(FEEDBACK_SCENARIOS.SERVER_ERROR)) {
+		return HttpResponse.json({ data: null, errors: [{ message: 'e2e issue refused' }] });
+	}
+
+	const hasScreenshot = [...uploadedAssets].some((assetUrl) => description.includes(assetUrl));
+	const identifier = hasScreenshot ? LINEAR_ISSUES.WITH_SCREENSHOT : LINEAR_ISSUES.PLAIN;
+
+	return HttpResponse.json({
+		data: { issueCreate: { issue: { id: `e2e-${identifier}`, identifier }, success: true } },
+	});
+}
+
+/**
+ * Answers the GraphQL API by the mutation the request names: the screenshot upload asks for an
+ * upload URL, the feedback form creates an issue.
+ *
+ * @param request - The intercepted request.
+ * @returns The response for the request.
+ */
+async function handleLinear(request: Request): Promise<Response> {
+	const { query, variables } = (await request.clone().json()) as LinearRequest;
+
+	if (query.includes('fileUpload(')) {
+		return handleLinearFileUpload(variables);
+	}
+
+	if (query.includes('issueCreate(')) {
+		return handleLinearIssueCreate(variables);
+	}
+
+	throw new Error(`Unmocked Linear operation in the e2e run: ${query.trim()}`);
+}
+
+/**
+ * Takes the file the screenshot upload puts to the URL `fileUpload` handed out. Like storage behind
+ * a signed URL, it refuses an upload without the agreed header, with another content type or another
+ * size than the mutation announced.
+ *
+ * @param request - The intercepted request.
+ * @returns The response for the request.
+ */
+async function handleLinearUpload(request: Request): Promise<Response> {
+	const { pathname } = new URL(request.url);
+	const pending = pendingUploads.get(pathname);
+	const body = await request.arrayBuffer();
+
+	if (
+		request.method !== 'PUT' ||
+		pending === undefined ||
+		request.headers.get(LINEAR_UPLOAD_HEADER.key) !== LINEAR_UPLOAD_HEADER.value ||
+		request.headers.get('content-type') !== pending.contentType ||
+		body.byteLength !== pending.size
+	) {
+		return new HttpResponse(null, { status: HTTP_FORBIDDEN });
+	}
+
+	pendingUploads.delete(pathname);
+	uploadedAssets.add(pending.assetUrl);
+
+	return new HttpResponse(null);
+}
+
 const handlers = [
 	http.all('*', async ({ request }) => {
 		const url = new URL(request.url);
@@ -404,9 +562,11 @@ const handlers = [
 		}
 
 		if (hostname === 'api.linear.app') {
-			return HttpResponse.json({
-				data: { issueCreate: { issue: { id: 'e2e-issue', identifier: 'WEB-000' }, success: true } },
-			});
+			return handleLinear(request);
+		}
+
+		if (hostname === LINEAR_UPLOADS_HOST) {
+			return handleLinearUpload(request);
 		}
 
 		throw new Error(
