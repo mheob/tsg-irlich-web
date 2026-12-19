@@ -24,6 +24,7 @@ import {
 import { socialMediaQuery } from '@/lib/sanity/queries/shared/social-media';
 import { sponsorsQuery } from '@/lib/sanity/queries/shared/sponsors';
 import { urlForImage } from '@/lib/sanity/utils';
+import { getAvailableDownloads } from '@/utils/article-downloads';
 import { getGalleryImages } from '@/utils/image';
 import { getInternalHref } from '@/utils/links';
 import { getPageMetadata } from '@/utils/metadata';
@@ -314,11 +315,15 @@ export default async function NewsArticlePage({
 						}
 					})}
 
+					{/* A line sets the downloads and the way to the team apart from the article's own text. */}
+					{(getAvailableDownloads(article.downloads).length > 0 || teamCardTargets.length > 0) && (
+						<Separator className="mt-10" />
+					)}
 					<Downloads downloads={article.downloads} />
+					<TeamCard targets={teamCardTargets} texts={hero.teamCard} />
 				</article>
 
 				<aside className="pt-10 lg:pt-0 lg:pl-10">
-					<TeamCard className="mb-10" targets={teamCardTargets} texts={hero.teamCard} />
 					<Author article={article} />
 					<Categories article={article} />
 					<SocialMedia socialMedia={socialMedia} />

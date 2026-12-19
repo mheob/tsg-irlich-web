@@ -535,10 +535,31 @@ describe('news article page', () => {
 
 			const article = articleElement(await NewsArticlePage(routeProps()));
 
-			expect(sectionTypes(article).at(-1)).toBe(Downloads);
+			// Only the way to the team follows them (WEB-423).
+			expect(sectionTypes(article).slice(-2)).toStrictEqual([Downloads, TeamCard]);
 			expect(findElement(article.props.children, Downloads)?.props.downloads).toStrictEqual(
 				downloads,
 			);
+		});
+
+		it('sets the downloads apart from the text with a line', async () => {
+			const downloads = [
+				{ _key: 'jhv', document: { asset: { url: 'https://cdn.example/jhv.pdf' } }, title: 'JHV' },
+			];
+			mockSanity({ article: { ...ARTICLE, body: [], downloads } });
+
+			const article = articleElement(await NewsArticlePage(routeProps()));
+
+			expect(sectionTypes(article).slice(-3)).toStrictEqual([Separator, Downloads, TeamCard]);
+		});
+
+		it('draws no line when nothing follows the text', async () => {
+			const downloads = [{ _key: 'jhv', document: { asset: null }, title: 'Einladung JHV' }];
+			mockSanity({ article: { ...ARTICLE, body: [], downloads } });
+
+			const page = await NewsArticlePage(routeProps());
+
+			expect(findElement(page, Separator)).toBeUndefined();
 		});
 
 		it('shows the sponsors only when there are sponsors', async () => {
@@ -577,6 +598,23 @@ describe('news article page', () => {
 				targets: [{ href: '/angebot/fussball/1-mannschaft', kind: 'team', title: '1. Mannschaft' }],
 				texts: teamCard,
 			});
+		});
+
+		it('ends the article below its downloads instead of heading the sidebar', async () => {
+			mockSanity({ article: { ...ARTICLE, teams: [TEAM] } });
+
+			const page = await NewsArticlePage(routeProps());
+
+			const aside = findElement<{ children?: ReactNode }>(page, 'aside');
+
+			// The line above sets it apart from the text, also without downloads.
+			expect(sectionTypes(articleElement(page)).slice(-3)).toStrictEqual([
+				Separator,
+				Downloads,
+				TeamCard,
+			]);
+			expect(aside).toBeDefined();
+			expect(findElement(aside, TeamCard)).toBeUndefined();
 		});
 
 		it('builds the links without the stega encoding of draft mode', async () => {

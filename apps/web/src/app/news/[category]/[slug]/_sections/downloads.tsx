@@ -1,32 +1,30 @@
 import { Download, FileText } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { cn } from '@tsgi-web/shared';
-
 import { getDownloadFileUrl, getFileSize } from '@/lib/sanity/utils';
-import type { NewsArticleContentQueryResult } from '@/types/sanity.types';
-
-type ArticleDownloads = NonNullable<NewsArticleContentQueryResult>['downloads'];
+import type { ArticleDownloads } from '@/utils/article-downloads';
+import { getAvailableDownloads } from '@/utils/article-downloads';
 
 interface DownloadsProps extends ComponentPropsWithoutRef<'section'> {
 	downloads: ArticleDownloads;
 }
 
 // The PDF files offered below an article (WEB-277). The article text carries the content, these
-// only add to it, so the list stays out of the way when an article has none.
+// only add to it, so the list stays out of the way when an article has none. Heading and list sit
+// inside the article's prose, so the heading looks like every other one of the article; only the
+// list leaves the prose styles.
 export function Downloads({ className, downloads, ...props }: Readonly<DownloadsProps>) {
-	// A download whose asset was deleted resolves to `null` and would only link to nothing.
-	const files = downloads?.filter((download) => download.document.asset?.url) ?? [];
+	const files = getAvailableDownloads(downloads);
 
 	if (files.length === 0) {
 		return null;
 	}
 
 	return (
-		<section className={cn('not-prose mt-10', className)} {...props}>
-			<h2 className="text-2xl font-bold uppercase">Downloads</h2>
+		<section className={className} {...props}>
+			<h2>Downloads</h2>
 
-			<ul className="mt-4 divide-y border-y">
+			<ul className="not-prose mt-4 divide-y border-y">
 				{files.map((download) => (
 					<li key={download._key}>
 						<a
@@ -50,5 +48,3 @@ export function Downloads({ className, downloads, ...props }: Readonly<Downloads
 		</section>
 	);
 }
-
-export type { ArticleDownloads };
