@@ -19,8 +19,8 @@ This is the main web application for the TSG Irlich website, featuring:
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 (package manager)
+- **Node.js** 26.x
+- **pnpm** 12.x (package manager)
 - Environment variables configured (see [Environment Variables](#environment-variables))
 
 ### Installation
@@ -244,7 +244,7 @@ See [SANITY_WEBHOOK_SETUP.md](../../docs/SANITY_WEBHOOK_SETUP.md) for webhook co
 ## Related Documentation
 
 - [CLAUDE.md](../../CLAUDE.md) - Detailed project documentation
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) - Contribution guidelines
+- [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) - Contribution guidelines
 - [packages/shared/README.md](../../packages/shared/README.md) - Shared package docs
 - [packages/email/README.md](../../packages/email/README.md) - Email templates docs
 

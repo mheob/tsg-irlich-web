@@ -16,7 +16,7 @@ set -euo pipefail
 # baseline that fails its comparison. A change smaller than `maxDiffPixelRatio` passes, so its
 # baseline stays as it was; `--update-snapshots=all` rewrites every one.
 
-readonly IMAGE='mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe'
+readonly IMAGE='mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
 readonly VOLUME_PREFIX='tsg-irlich-e2e'
 # `pwuser` is the image's own unprivileged account and the same UID the CI job runs as, so Chromium
 # keeps its sandbox in both places.

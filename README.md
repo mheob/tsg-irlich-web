@@ -127,8 +127,8 @@ tsg-web/
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 package manager
+- **Node.js** 26.x
+- **pnpm** 12.x package manager
 - **Git** for version control
 
 ### Installation
@@ -280,7 +280,7 @@ The project is configured for deployment on:
 
 ## 🤝 Contributing
 
-Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
 
 ## 📄 License
 

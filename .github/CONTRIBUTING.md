@@ -19,8 +19,8 @@ Thank you for your interest in contributing to the TSG Irlich website! This docu
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 (package manager)
+- **Node.js** 26.x
+- **pnpm** 12.x (package manager)
 - **Git** for version control
 
 ### Development Setup
@@ -353,7 +353,7 @@ pnpm outdated
 ## Getting Help
 
 - Check existing issues and pull requests
-- Review project documentation in [CLAUDE.md](CLAUDE.md)
+- Review project documentation in [CLAUDE.md](../CLAUDE.md)
 - Ask questions in pull request comments
 - Contact maintainers for guidance
 

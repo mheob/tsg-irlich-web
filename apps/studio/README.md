@@ -17,8 +17,8 @@ This Sanity Studio instance provides a custom content editing environment for th
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 (package manager)
+- **Node.js** 26.x
+- **pnpm** 12.x (package manager)
 - Environment variables configured (see [Environment Variables](#environment-variables))
 
 ### Installation
@@ -288,7 +288,7 @@ The Studio is configured in `sanity.config.ts`:
 ## Related Documentation
 
 - [CLAUDE.md](../../CLAUDE.md) - Detailed project documentation
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) - Contribution guidelines
+- [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) - Contribution guidelines
 - [apps/web/README.md](../web/README.md) - Web app documentation
 - [Sanity Documentation](https://www.sanity.io/docs)
 - [Sanity Schema Types](https://www.sanity.io/docs/schema-types)
