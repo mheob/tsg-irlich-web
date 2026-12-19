@@ -11,7 +11,8 @@ type TrialTexts = NonNullable<OfferGroupsGroupPageQueryResult>['content']['trial
 
 /**
  * The section below the training times that leads to a trial request: the contact form with the
- * group as its receiver (WEB-423).
+ * group as its receiver (WEB-423). It sits on the blue band, so the call stands out between the
+ * grey training times and the white news, and its button is the yellow one.
  *
  * @param props - The props of the section.
  * @param props.department - The slug of the department, free of the stega encoding of draft mode.
@@ -21,15 +22,21 @@ type TrialTexts = NonNullable<OfferGroupsGroupPageQueryResult>['content']['trial
  */
 function Trial({ department, group, texts }: Readonly<TrialProps>) {
 	return (
-		<section className="container mx-auto px-5 py-10 md:py-32">
-			<SectionHeader title={texts?.title ?? TRIAL_DEFAULTS.title} isCentered isCenteredOnDesktop>
-				<p>{texts?.text ?? TRIAL_DEFAULTS.text}</p>
-			</SectionHeader>
+		<section className="bg-primary text-primary-foreground">
+			<div className="container mx-auto px-5 py-14 md:py-24">
+				<SectionHeader title={texts?.title ?? TRIAL_DEFAULTS.title} isCentered isCenteredOnDesktop>
+					{/* The global `p` colour does not inherit, so the text takes the band's colour itself. */}
+					<p className="mt-4 text-primary-foreground">{texts?.text ?? TRIAL_DEFAULTS.text}</p>
+				</SectionHeader>
 
-			<div className="mt-10 flex justify-center">
-				<ButtonLink render={<Link href={getTrialRequestHref(department, group)} />}>
-					{texts?.buttonLabel ?? TRIAL_DEFAULTS.buttonLabel}
-				</ButtonLink>
+				<div className="mt-10 flex justify-center">
+					<ButtonLink
+						render={<Link href={getTrialRequestHref(department, group)} />}
+						variant="secondary"
+					>
+						{texts?.buttonLabel ?? TRIAL_DEFAULTS.buttonLabel}
+					</ButtonLink>
+				</div>
 			</div>
 		</section>
 	);

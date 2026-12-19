@@ -1,3 +1,9 @@
+'use client';
+
+// A client component on purpose: a decorative separator drops Base UI's `aria-orientation` by
+// passing `undefined`, and an `undefined` prop does not cross from a server component to a client
+// one. Base UI then fell back to its default and rendered `aria-orientation` next to `role="none"`,
+// which axe reports as `aria-allowed-attr`.
 import { Separator as BaseSeparator } from '@base-ui/react/separator';
 import type { ComponentProps } from 'react';
 

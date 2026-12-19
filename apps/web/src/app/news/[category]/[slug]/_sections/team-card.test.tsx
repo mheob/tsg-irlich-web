@@ -26,7 +26,7 @@ const TEAM: TeamCardTarget = {
 	title: '1. Mannschaft',
 };
 
-describe('the team card beside an article', () => {
+describe('the team card below an article', () => {
 	it('shows nothing without a target', () => {
 		const { container } = renderWithUser(<TeamCard targets={[]} />);
 

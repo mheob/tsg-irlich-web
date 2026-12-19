@@ -14,7 +14,7 @@ const teamCardGroup = {
 // the default each description names (WEB-423).
 const teamCardField = defineField({
 	description:
-		'Die Karte oben in der Seitenleiste eines Artikels. Sie führt zur Gruppe, deren News-Kategorie der Artikel hat, oder zur Abteilung, wenn mehrere Gruppen einer Abteilung passen. Ohne passende Gruppe erscheint sie nicht.',
+		'Der Abschnitt unter einem Artikel, nach den Downloads. Er führt zur Gruppe, deren News-Kategorie der Artikel hat, oder zur Abteilung, wenn mehrere Gruppen einer Abteilung passen. Ohne passende Gruppe erscheint er nicht.',
 	fields: [
 		defineField({
 			description: 'Leer lassen für „Mitmachen“.',

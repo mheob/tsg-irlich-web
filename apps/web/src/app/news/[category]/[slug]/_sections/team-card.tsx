@@ -23,12 +23,14 @@ const BUTTON_LABEL_FIELDS = {
 } as const satisfies Record<TeamCardTarget['kind'], keyof typeof TEAM_CARD_DEFAULTS>;
 
 /**
- * The card beside an article that leads to the group or department it reports on (WEB-423).
+ * The section below an article that leads to the group or department it reports on (WEB-423). It
+ * follows the downloads and shares their look: a heading of the article's prose, then one row per
+ * target between lines.
  *
- * @param props - The props of the card, passed on to its section apart from the two below.
- * @param props.targets - Where the card leads, from `getTeamCardTargets`.
+ * @param props - The props of the section, passed on to it apart from the two below.
+ * @param props.targets - Where the section leads, from `getTeamCardTargets`.
  * @param props.texts - The texts the editors set.
- * @returns The card, or nothing when the article matches no group.
+ * @returns The section, or nothing when the article matches no group.
  */
 function TeamCard({ targets, texts, ...props }: Readonly<TeamCardProps>) {
 	if (targets.length === 0) {
@@ -37,19 +39,17 @@ function TeamCard({ targets, texts, ...props }: Readonly<TeamCardProps>) {
 
 	return (
 		<section aria-labelledby={TITLE_ID} {...props}>
-			<h2 className="text-2xl font-bold uppercase" id={TITLE_ID}>
-				{texts?.title ?? TEAM_CARD_DEFAULTS.title}
-			</h2>
-			<p className="mt-3">{texts?.text ?? TEAM_CARD_DEFAULTS.text}</p>
+			<h2 id={TITLE_ID}>{texts?.title ?? TEAM_CARD_DEFAULTS.title}</h2>
+			<p>{texts?.text ?? TEAM_CARD_DEFAULTS.text}</p>
 
-			<ul className="mt-6 flex flex-col gap-8">
+			<ul className="not-prose mt-4 divide-y border-y">
 				{targets.map((target) => {
 					const imageSource = urlForImage(target.image, IMAGE_SIZE * 2, IMAGE_SIZE * 2);
 					const labelField = BUTTON_LABEL_FIELDS[target.kind];
 
 					return (
-						<li key={target.href}>
-							<div className="flex items-center gap-4">
+						<li className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center" key={target.href}>
+							<div className="flex grow items-center gap-4">
 								{imageSource && target.image?.alt && (
 									<Image
 										alt={target.image.alt}
@@ -61,14 +61,18 @@ function TeamCard({ targets, texts, ...props }: Readonly<TeamCardProps>) {
 								)}
 
 								<div className="flex flex-col gap-1">
-									<div className="text-xl font-bold">{target.title}</div>
+									<div className="text-lg font-bold">{target.title}</div>
 									{target.subtitle && (
-										<div className="text-muted-foreground">{target.subtitle}</div>
+										<div className="text-sm text-muted-foreground">{target.subtitle}</div>
 									)}
 								</div>
 							</div>
 
-							<ButtonLink className="mt-4" render={<Link href={target.href} />} variant="secondary">
+							<ButtonLink
+								className="self-start sm:self-auto"
+								render={<Link href={target.href} />}
+								variant="secondary"
+							>
 								{texts?.[labelField] ?? TEAM_CARD_DEFAULTS[labelField]}
 							</ButtonLink>
 						</li>
