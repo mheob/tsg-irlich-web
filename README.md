@@ -127,8 +127,8 @@ tsg-web/
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 package manager
+- **Node.js** 26.x
+- **pnpm** 12.x package manager
 - **Git** for version control
 
 ### Installation

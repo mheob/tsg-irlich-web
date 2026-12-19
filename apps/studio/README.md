@@ -17,8 +17,8 @@ This Sanity Studio instance provides a custom content editing environment for th
 
 ### Prerequisites
 
-- **Node.js** ^26.13.0
-- **pnpm** 12.29.0 (package manager)
+- **Node.js** 26.x
+- **pnpm** 12.x (package manager)
 - Environment variables configured (see [Environment Variables](#environment-variables))
 
 ### Installation
