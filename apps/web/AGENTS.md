@@ -167,6 +167,7 @@ The addresses of the WordPress site that ran until the relaunch are redirected p
 - A news card (`news-article-preview.tsx`, `news-article-preview-wide.tsx`) has a single link to its article: the title, whose `::after` stretches over the whole `relative` card (`ARTICLE_LINK_CLASS_NAME` in `news-article-link.ts`), with the focus ring drawn on that overlay. The image is no link of its own, so the card is one tab stop named by the title, and the image keeps its alt text. The category links sit above the overlay with `relative z-10`. The search page's `SearchHitCard` uses the same pattern.
 - Small text links get a target of at least 24 × 24 px (WCAG 2.2, 2.5.8) without moving anything: the footer links are `inline-block`, which makes them as tall as the 24 px line, and the category links of the wide card trade `py-0.5` for `-my-0.5`. The badges are tall enough on their own.
 - The anchor link next to a heading in rich text shows on hover and on keyboard focus (`focus-visible:opacity-100`).
+- `PortableText` drops the bold mark from every heading before it renders. Many articles of the old site marked their headings bold as well, which wrapped the whole heading in a `<strong>`.
 
 ## Draft mode
 

@@ -73,6 +73,36 @@ describe('portable text', () => {
 		expect(anchor.getAttribute('href')).toBe('#section-2');
 	});
 
+	it('drops the bold mark of a heading, which is bold by itself, and keeps its other marks', () => {
+		const heading: PortableTextBlock = {
+			_key: 'bold-heading',
+			_type: 'block',
+			children: [
+				{ _key: 'a', _type: 'span', marks: ['strong'], text: 'Individueller Fehler ' },
+				{ _key: 'b', _type: 'span', marks: ['strong', 'em'], text: 'führt zum Gegentor' },
+			],
+			markDefs: [],
+			style: 'h2',
+		};
+
+		const { container, getByRole } = renderPortableText([heading]);
+
+		expect(
+			getByRole('heading', { level: 2, name: 'Individueller Fehler führt zum Gegentor' }),
+		).not.toBeNull();
+		expect(container.querySelector('h2 strong')).toBeNull();
+		expect(container.querySelector('h2 em')?.textContent).toBe('führt zum Gegentor');
+	});
+
+	it('keeps the bold mark in running text', () => {
+		const paragraph = textBlock('bold-text', 'Wichtig');
+		paragraph.children = [{ _key: 'a', _type: 'span', marks: ['strong'], text: 'Wichtig' }];
+
+		const { container } = renderPortableText(paragraph);
+
+		expect(container.querySelector('p strong')?.textContent).toBe('Wichtig');
+	});
+
 	it('renders a bullet list block as a ul with a li per item', () => {
 		const { getByRole } = renderPortableText([
 			{ ...textBlock('item-1', 'Erster Punkt'), level: 1, listItem: 'bullet' },

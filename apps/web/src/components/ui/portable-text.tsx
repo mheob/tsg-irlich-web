@@ -188,6 +188,42 @@ const Link: PortableTextMarkComponent = ({ children, value }) => {
 };
 
 type PortableTextValue = PortableTextPrimitiveProps['value'];
+type PortableTextNode = Exclude<PortableTextValue, readonly unknown[]>;
+
+/** The block styles that render as headings; a heading is bold by itself. */
+const HEADING_STYLES = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+
+function isHeadingBlock(node: PortableTextNode): node is PortableTextBlock {
+	return (
+		node?._type === 'block' &&
+		typeof node.style === 'string' &&
+		HEADING_STYLES.has(node.style) &&
+		Array.isArray(node.children)
+	);
+}
+
+/**
+ * Drops the bold mark from the text of every heading. Many articles of the old site mark their
+ * headings bold as well — 25 in `production` on 2026-12-19 — which wrapped the whole heading in a
+ * `<strong>`: emphasis inside a heading that is bold anyway, and nothing a reader sees.
+ *
+ * @param node - A block or another node of portable text.
+ * @returns The node, a heading without its bold marks.
+ */
+function withoutBoldHeading(node: PortableTextNode): PortableTextNode {
+	if (!isHeadingBlock(node)) {
+		return node;
+	}
+
+	return {
+		...node,
+		children: node.children.map((child) =>
+			Array.isArray(child.marks) && child.marks.includes('strong')
+				? { ...child, marks: child.marks.filter((mark) => mark !== 'strong') }
+				: child,
+		),
+	};
+}
 
 interface PortableTextProps {
 	value: PortableTextValue;
@@ -215,7 +251,11 @@ const components: PortableTextComponents = {
 };
 
 function PortableText({ value }: Readonly<PortableTextProps>) {
-	return <PortableTextPrimitive components={components} value={value} />;
+	const blocks = Array.isArray(value)
+		? value.map((node) => withoutBoldHeading(node))
+		: withoutBoldHeading(value);
+
+	return <PortableTextPrimitive components={components} value={blocks} />;
 }
 
 export { PortableText, type PortableTextValue };
