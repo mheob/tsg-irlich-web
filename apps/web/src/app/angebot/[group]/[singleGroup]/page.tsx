@@ -26,6 +26,7 @@ import { getBaseUrl } from '@/utils/url';
 import { Main } from './_sections/main';
 import { News } from './_sections/news';
 import { Training } from './_sections/training';
+import { Trial } from './_sections/trial';
 
 /** What the main section shows for a group without description, such as a fresh draft. */
 const EMPTY_DESCRIPTION: SimpleBlockContent = { _type: 'simpleBlockContent', text: [] };
@@ -153,6 +154,8 @@ export default async function SingleGroupsPage({
 					}}
 				/>
 			)}
+			{/* The slugs come from the address, so they carry no stega characters. */}
+			<Trial department={group} group={singleGroup} texts={page.content.trialSection} />
 			{news && news.articles.length > 0 && <News {...news} />}
 			<ContactPersons {...page.content.contactPersonsSection} contactPersons={contactPersons} />
 			<Newsletter />

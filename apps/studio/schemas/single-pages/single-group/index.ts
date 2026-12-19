@@ -4,9 +4,10 @@ import { defineField, defineType } from 'sanity';
 import { content, general } from '@/shared/field-groups';
 import { defaultHeroFields } from '@/shared/fields/general';
 
-import { contactPersons, trainings } from './_groups';
+import { contactPersons, trainings, trial } from './_groups';
 import { contactPersonsField } from './contact-persons';
 import { trainingsField } from './training';
+import { trialField } from './trial';
 
 const singleGroupPage = defineType({
 	fields: [
@@ -17,9 +18,9 @@ const singleGroupPage = defineType({
 
 		// Content
 		defineField({
-			fields: [contactPersonsField, trainingsField],
+			fields: [contactPersonsField, trainingsField, trialField],
 			group: 'content',
-			groups: [contactPersons, trainings],
+			groups: [contactPersons, trainings, trial],
 			icon: RiLinksLine,
 			name: 'content',
 			title: 'Inhalte',

@@ -31,6 +31,14 @@ const contactPage = defineType({
 					type: 'array',
 					validation: (Rule) => [Rule.required().error('Das Feld "Kontakt zu" ist erforderlich')],
 				}),
+				defineField({
+					description:
+						'Steht im Nachrichtenfeld, wenn jemand über „Probetraining anfragen“ einer Gruppenseite kommt und noch nichts geschrieben hat. Leer lassen für „Hallo, ich möchte gern ein Probetraining machen.“',
+					name: 'trialMessage',
+					rows: 3,
+					title: 'Nachricht bei Probetraining-Anfragen',
+					type: 'text',
+				}),
 				contactPersonsSectionField,
 			],
 			group: 'content',

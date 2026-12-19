@@ -8,4 +8,9 @@ const trainings = {
 	title: 'Trainings',
 };
 
-export { contactPersons, trainings };
+const trial = {
+	name: 'trial',
+	title: 'Probetraining',
+};
+
+export { contactPersons, trainings, trial };

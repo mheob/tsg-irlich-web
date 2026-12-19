@@ -27,6 +27,7 @@ import { sanityFetchMock } from '../../../../../test-utils/sanity-live-mock';
 import { Main } from './_sections/main';
 import { News } from './_sections/news';
 import { Training } from './_sections/training';
+import { Trial } from './_sections/trial';
 
 // `src/lib/sanity/api.ts` asserts the project variables at import time, and the page reaches it
 // through `urlForImage`. `vi.hoisted` runs before the imports are evaluated; `globalThis` because
@@ -477,13 +478,38 @@ describe('single group page', () => {
 			});
 		});
 
-		it('places the news between the training times and the contact persons', async () => {
+		it('places the news between the trial section and the contact persons', async () => {
 			mockSanity();
 
 			const order = sectionOrder(await SingleGroupsPage(routeProps()));
 
-			expect(order.indexOf(News)).toBe(order.indexOf(Training) + 1);
+			expect(order.indexOf(News)).toBe(order.indexOf(Trial) + 1);
 			expect(order.indexOf(ContactPersons)).toBe(order.indexOf(News) + 1);
+		});
+
+		it('invites to a trial right below the training times, with the texts of the editors', async () => {
+			const trialSection = { title: 'Schnuppern' };
+			mockSanity({ page: { ...PAGE, content: { ...PAGE.content, trialSection } } });
+
+			const page = await SingleGroupsPage(routeProps('fussball', 'herren-1'));
+
+			expect(findElement(page, Trial)?.props).toStrictEqual({
+				department: 'fussball',
+				group: 'herren-1',
+				texts: trialSection,
+			});
+
+			const order = sectionOrder(page);
+
+			expect(order.indexOf(Trial)).toBe(order.indexOf(Training) + 1);
+		});
+
+		it('invites to a trial for a group without training times as well', async () => {
+			mockSanity({ group: { ...GROUP, training: null } });
+
+			const page = await SingleGroupsPage(routeProps());
+
+			expect(findElement(page, Trial)).toBeDefined();
 		});
 
 		it.each<[string, unknown]>([

@@ -653,10 +653,176 @@
 			},
 			"publishedAt": "2026-01-05T23:51:00.000Z",
 			"slug": "premiere-funky-diamonds",
-			"title": "Liebeschaos in Heddesdorf: Gelungene Premiere der Funky Diamonds"
+			"title": "Liebeschaos in Heddesdorf: Gelungene Premiere der Funky Diamonds",
+			"teams": [
+				{
+					"_type": "group",
+					"department": {
+						"cardImage": {
+							"_type": "extendedImage",
+							"alt": "Tanzen",
+							"asset": {
+								"_ref": "image-79cd294bb474744bc1b1fef4a9ef72578ed7cf09-480x270-webp",
+								"_type": "reference"
+							}
+						},
+						"isTeamSport": false,
+						"slug": "tanzen",
+						"title": "Tanzen"
+					},
+					"featuredImage": {
+						"_type": "extendedImage",
+						"alt": "Tänzerinnen und Tänzer der \"Sweet Diamonds\" in rot blauen Cowgirl Kostümen vor einer Mauer",
+						"asset": {
+							"_ref": "image-6e7e578d9adcac840cf0c684b777f5a0918d03cb-5120x3840-jpg",
+							"_type": "reference"
+						},
+						"crop": {
+							"_type": "sanity.imageCrop",
+							"bottom": 0.07774013466291656,
+							"left": 0,
+							"right": 0,
+							"top": 0
+						},
+						"description": "Gruppenbild der Sweet Diamonds ",
+						"hotspot": {
+							"_type": "sanity.imageHotspot",
+							"height": 0.6706911669548401,
+							"width": 1,
+							"x": 0.5,
+							"y": 0.5004634364612631
+						}
+					},
+					"slug": "sweet-diamonds",
+					"title": "Sweet Diamonds"
+				},
+				{
+					"_type": "group",
+					"department": {
+						"cardImage": {
+							"_type": "extendedImage",
+							"alt": "Tanzen",
+							"asset": {
+								"_ref": "image-79cd294bb474744bc1b1fef4a9ef72578ed7cf09-480x270-webp",
+								"_type": "reference"
+							}
+						},
+						"isTeamSport": false,
+						"slug": "tanzen",
+						"title": "Tanzen"
+					},
+					"featuredImage": {
+						"_type": "extendedImage",
+						"alt": "Die Little Diamonds in pastellfarbenen Kostümen, mit rosa Oberteilen und türkisen Röcken, posiert vor einer Steinmauer",
+						"asset": {
+							"_ref": "image-969072877eda552c6e6245f0bbe9ea3a4b544c0e-6000x4000-jpg",
+							"_type": "reference"
+						},
+						"crop": {
+							"_type": "sanity.imageCrop",
+							"bottom": 0,
+							"left": 0,
+							"right": 0,
+							"top": 0
+						},
+						"description": "Gruppenbild der Little Diamonds ",
+						"hotspot": {
+							"_type": "sanity.imageHotspot",
+							"height": 0.7635415612027944,
+							"width": 1,
+							"x": 0.5,
+							"y": 0.5
+						}
+					},
+					"slug": "little-diamonds",
+					"title": "Little Diamonds"
+				},
+				{
+					"_type": "group",
+					"department": {
+						"cardImage": {
+							"_type": "extendedImage",
+							"alt": "Tanzen",
+							"asset": {
+								"_ref": "image-79cd294bb474744bc1b1fef4a9ef72578ed7cf09-480x270-webp",
+								"_type": "reference"
+							}
+						},
+						"isTeamSport": false,
+						"slug": "tanzen",
+						"title": "Tanzen"
+					},
+					"featuredImage": {
+						"_type": "extendedImage",
+						"alt": "Die Magic Diamonds in schwarz silbernen Kostümen posiert auf einer Steintreppe im Freien",
+						"asset": {
+							"_ref": "image-1433c73677a0bbc8f7b0d8fbacf561c87c0bf33e-6000x4000-jpg",
+							"_type": "reference"
+						},
+						"crop": {
+							"_type": "sanity.imageCrop",
+							"bottom": 0,
+							"left": 0.028888663899294658,
+							"right": 0,
+							"top": 0
+						},
+						"description": "Gruppenbild der Magic Diamonds ",
+						"hotspot": {
+							"_type": "sanity.imageHotspot",
+							"height": 0.9472005669737774,
+							"width": 0.9711113361007053,
+							"x": 0.5144443319496473,
+							"y": 0.5
+						}
+					},
+					"slug": "magic-diamonds",
+					"title": "Magic Diamonds"
+				},
+				{
+					"_type": "group",
+					"department": {
+						"cardImage": {
+							"_type": "extendedImage",
+							"alt": "Tanzen",
+							"asset": {
+								"_ref": "image-79cd294bb474744bc1b1fef4a9ef72578ed7cf09-480x270-webp",
+								"_type": "reference"
+							}
+						},
+						"isTeamSport": false,
+						"slug": "tanzen",
+						"title": "Tanzen"
+					},
+					"featuredImage": {
+						"_type": "extendedImage",
+						"alt": "Die Funky Diamonds in pinken und organgenen Kostümen, von denen einige auf den Schultern stehen, posiert auf Steinstufen mit Herz-Requisiten",
+						"asset": {
+							"_ref": "image-3788f91787dec33b2fe63b0bdb1c0be5d75a88d9-6000x4000-jpg",
+							"_type": "reference"
+						},
+						"crop": {
+							"_type": "sanity.imageCrop",
+							"bottom": 0,
+							"left": 0,
+							"right": 0,
+							"top": 0
+						},
+						"description": "Gruppenbild der Funky Diamonds ",
+						"hotspot": {
+							"_type": "sanity.imageHotspot",
+							"height": 0.8181887212716412,
+							"width": 0.9961526779386454,
+							"x": 0.5,
+							"y": 0.5530905133137592
+						}
+					},
+					"slug": "funky-diamonds",
+					"title": "Funky Diamonds"
+				}
+			]
 		},
 		"syncTags": ["s1:0oGwmQ", "s1:Ik/M0w", "s1:mCzbTw", "s1:bmIwtw"],
 		"ms": 10
 	},
-	"url": "/v2025-02-19/data/query/development?query=%0A%09*%5B_type+%3D%3D+%27news.article%27+%26%26+slug.current+%3D%3D+%24slug%5D%5B0%5D+%7B%0A%09%09_updatedAt%2C%0A%09%09author+-%3E+%7B%0A%09%09%09email%2C%0A%09%09%09firstName%2C%0A%09%09%09image%2C%0A%09%09%09lastName%2C%0A%09%09%09jobTitle%2C%0A%09%09%7D%2C%0A%09%09body%5B%5D+%7B%0A%09%09%09...%2C%0A%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%2C%0A%09%09%09_type+%3D%3D+%22grid%22+%3D%3E+%7B%0A%09%09%09%09items%5B%5D+%7B%0A%09%09%09%09%09...%2C%0A%09%09%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09categories%5B%5D+-%3E+%7B%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%0A%09%09%7D%2C%0A%09%09downloads%5B%5D+%7B%0A%09%09%09_key%2C%0A%09%09%09title%2C%0A%09%09%09document+%7B%0A%09%09%09%09asset+-%3E+%7B%0A%09%09%09%09%09originalFilename%2C%0A%09%09%09%09%09size%2C%0A%09%09%09%09%09url%2C%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09excerpt%2C%0A%09%09featuredImage%2C%0A%09%09meta+%7B+metaTitle%2C+metaDescription%2C+openGraphImage%7D%2C%0A%09%09publishedAt%2C%0A%09%09%22slug%22%3A+slug.current%2C%0A%09%09title%2C%0A%09%7D%0A&%24slug=%22premiere-funky-diamonds%22&cacheMode=noStale&returnQuery=false&perspective=published&tag=next-loader.fetch.fetch-sync-tags"
+	"url": "/v2025-02-19/data/query/development?query=%0A%09*%5B_type+%3D%3D+%27news.article%27+%26%26+slug.current+%3D%3D+%24slug%5D%5B0%5D+%7B%0A%09%09_updatedAt%2C%0A%09%09author+-%3E+%7B%0A%09%09%09email%2C%0A%09%09%09firstName%2C%0A%09%09%09image%2C%0A%09%09%09lastName%2C%0A%09%09%09jobTitle%2C%0A%09%09%7D%2C%0A%09%09body%5B%5D+%7B%0A%09%09%09...%2C%0A%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%2C%0A%09%09%09_type+%3D%3D+%22grid%22+%3D%3E+%7B%0A%09%09%09%09items%5B%5D+%7B%0A%09%09%09%09%09...%2C%0A%09%09%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09categories%5B%5D+-%3E+%7B%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%0A%09%09%7D%2C%0A%09%09downloads%5B%5D+%7B%0A%09%09%09_key%2C%0A%09%09%09title%2C%0A%09%09%09document+%7B%0A%09%09%09%09asset+-%3E+%7B%0A%09%09%09%09%09originalFilename%2C%0A%09%09%09%09%09size%2C%0A%09%09%09%09%09url%2C%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09excerpt%2C%0A%09%09featuredImage%2C%0A%09%09meta+%7B+metaTitle%2C+metaDescription%2C+openGraphImage%7D%2C%0A%09%09publishedAt%2C%0A%09%09%22slug%22%3A+slug.current%2C%0A%09%09%22teams%22%3A+*%5B%0A%09%09%09_type+%3D%3D+%27group%27+%26%26%0A%09%09%09defined%28slug.current%29+%26%26%0A%09%09%09defined%28department-%3Eslug.current%29+%26%26%0A%09%09%09newsCategory._ref+in+%5E.categories%5B%5D._ref%0A%09%09%5D+%7C+order%28department-%3EsortOrder+asc%2C+sortOrder+asc%29+%7B%0A%09%09%09_type%2C%0A%09%09%09featuredImage%2C%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%2C%0A%09%09%09%22department%22%3A+department-%3E+%7B%0A%09%09%09%09cardImage%2C%0A%09%09%09%09isTeamSport%2C%0A%09%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09%09title%2C%0A%09%09%09%7D%2C%0A%09%09%7D%2C%0A%09%09title%2C%0A%09%7D%0A&%24slug=%22premiere-funky-diamonds%22&cacheMode=noStale&returnQuery=false&perspective=published&tag=next-loader.fetch.fetch-sync-tags"
 }

@@ -1,4 +1,4 @@
-import { waitForPage } from '../support/navigation';
+import { openFirstArticle, waitForPage } from '../support/navigation';
 import { expect, test } from '../support/test';
 
 test.describe('news', () => {
@@ -200,6 +200,23 @@ test.describe('news', () => {
 		await breadcrumb.getByRole('link', { name: 'News', exact: true }).click();
 
 		await expect(page).toHaveURL('/news');
+	});
+
+	test('leads from an article to the group or department it reports on', async ({ page }) => {
+		await openFirstArticle(page);
+
+		const card = page.getByRole('region', { name: 'Mitmachen' });
+		const target = card
+			.getByRole('link', { name: /^Zur (?:Mannschaft|Gruppe|Abteilung)$/u })
+			.first();
+		const href = await target.getAttribute('href');
+
+		expect(href).toMatch(/^\/angebot\/[^/]+(?:\/[^/]+)?$/u);
+
+		await target.click();
+
+		await expect(page).toHaveURL(href ?? '');
+		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	});
 
 	test('serves the RSS feed', async ({ page }) => {
