@@ -1,16 +1,19 @@
 import type { DocumentActionProps } from 'sanity';
-import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { RegenerateEchoPagesAction } from './regenerate-echo-pages';
 
-const operation = vi.hoisted(() => ({ disabled: false as boolean | string, execute: vi.fn() }));
+const studio = vi.hoisted(() => ({ action: vi.fn(), pushToast: vi.fn() }));
 
-// The action only needs the patch operation of the studio. Calling the component as a plain
-// function is enough once that hook is replaced, because it renders nothing itself.
-vi.mock(import('sanity'), () => ({
-	// Studio 6.28 marks it deprecated ahead of v7; the replacement is a private internals path that follows no semver, so it moves with the Studio 7 upgrade.
-	// oxlint-disable-next-line typescript/no-deprecated
-	useDocumentOperation: (() => ({ patch: operation })) as never,
+// The action only needs the client and the toasts of the studio. Calling the component as a plain
+// function is enough once those hooks are replaced, because it renders nothing itself.
+vi.mock(import('sanity'), async (importOriginal) => ({
+	...(await importOriginal()),
+	useClient: (() => ({ action: studio.action })) as never,
+}));
+
+vi.mock(import('@sanity/ui/toast'), () => ({
+	useToast: (() => ({ push: studio.pushToast })) as never,
 }));
 
 function createProps(documents: Partial<DocumentActionProps>): DocumentActionProps {
@@ -23,20 +26,39 @@ function createProps(documents: Partial<DocumentActionProps>): DocumentActionPro
 	} as DocumentActionProps;
 }
 
+/**
+ * Clicks the button of the action and waits until the click has been handled.
+ *
+ * @param props - The props the studio hands the action.
+ */
+async function click(props: DocumentActionProps): Promise<void> {
+	// The studio ignores what `onHandle` returns, but the action returns the promise of its click.
+	const onHandle = RegenerateEchoPagesAction(props).onHandle as (() => Promise<void>) | undefined;
+	await onHandle?.();
+}
+
 const withPdf = { _id: 'echo-2025', pdf: { asset: { _ref: 'file-abc-pdf' } } };
 
 describe('regenerate echo pages action', () => {
 	beforeEach(() => {
-		operation.disabled = false;
-		operation.execute.mockClear();
+		studio.action.mockReset().mockResolvedValue({ transactionId: 'tx' });
+		studio.pushToast.mockReset();
 	});
 
-	it('unsets the render state, which hands the document back to the render webhook', () => {
-		const action = RegenerateEchoPagesAction(createProps({ draft: withPdf as never }));
+	afterEach(() => {
+		// Puts `console.warn` back, which the test of a failed request silences.
+		vi.restoreAllMocks();
+	});
 
-		action.onHandle?.();
+	it('unsets the render state of the draft, which hands the document back to the render webhook', async () => {
+		await click(createProps({ draft: withPdf as never }));
 
-		expect(operation.execute).toHaveBeenCalledWith([{ unset: ['render'] }]);
+		expect(studio.action).toHaveBeenCalledExactlyOnceWith({
+			actionType: 'sanity.action.document.edit',
+			draftId: 'drafts.echo-2025',
+			patch: { unset: ['render'] },
+			publishedId: 'echo-2025',
+		});
 	});
 
 	it('reads the published document when there is no draft', () => {
@@ -51,11 +73,25 @@ describe('regenerate echo pages action', () => {
 		expect(action).toMatchObject({ disabled: true, title: 'Zuerst eine PDF hochladen' });
 	});
 
-	it('stays disabled while the studio cannot patch the document', () => {
-		operation.disabled = 'NOT_READY';
+	it('tells the editor when the render state cannot be removed', async () => {
+		const error = new Error('forbidden');
+		studio.action.mockRejectedValue(error);
+		const warn = vi.spyOn(console, 'warn').mockReturnValue();
 
-		const action = RegenerateEchoPagesAction(createProps({ draft: withPdf as never }));
+		await click(createProps({ draft: withPdf as never }));
 
-		expect(action.disabled).toBe(true);
+		expect(studio.pushToast).toHaveBeenCalledExactlyOnceWith(
+			expect.objectContaining({
+				status: 'error',
+				title: 'Die Seiten konnten nicht neu erzeugt werden.',
+			}),
+		);
+		expect(warn).toHaveBeenCalledWith(expect.any(String), error);
+	});
+
+	it('says nothing when the render state was removed', async () => {
+		await click(createProps({ draft: withPdf as never }));
+
+		expect(studio.pushToast).not.toHaveBeenCalled();
 	});
 });

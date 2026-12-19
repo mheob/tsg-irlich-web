@@ -8,18 +8,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { createPublishWithSlugHistoryAction } from './publish-with-slug-history';
 
 const studio = vi.hoisted(() => ({
-	execute: vi.fn(),
+	action: vi.fn(),
 	fetch: vi.fn(),
 	pushToast: vi.fn(),
 }));
 
-// The action only needs the patch operation and the client of the studio. Calling the component as a
-// plain function is enough once those hooks are replaced, because it renders nothing itself.
-vi.mock(import('sanity'), () => ({
-	useClient: (() => ({ fetch: studio.fetch })) as never,
-	// Studio 6.28 marks it deprecated ahead of v7; the replacement is a private internals path that follows no semver, so it moves with the Studio 7 upgrade.
-	// oxlint-disable-next-line typescript/no-deprecated
-	useDocumentOperation: (() => ({ patch: { execute: studio.execute } })) as never,
+// The action only needs the client of the studio. Calling the component as a plain function is
+// enough once that hook is replaced, because it renders nothing itself.
+vi.mock(import('sanity'), async (importOriginal) => ({
+	...(await importOriginal()),
+	useClient: (() => ({ action: studio.action, fetch: studio.fetch })) as never,
 }));
 
 vi.mock(import('@sanity/ui/toast'), () => ({
@@ -67,6 +65,29 @@ async function click(action: DocumentActionDescription | null): Promise<void> {
 	await onHandle?.();
 }
 
+/**
+ * What the action sends before it publishes: the fields of the history, set on the draft, with the
+ * five seconds an editor waits for them at most.
+ *
+ * @param id - The published id of the document.
+ * @param set - The fields of the history.
+ * @returns The arguments of `client.action`.
+ */
+function savedHistory(
+	id: string,
+	set: Record<string, string[]>,
+): [Record<string, unknown>, { timeout: number }] {
+	return [
+		{
+			actionType: 'sanity.action.document.edit',
+			draftId: `drafts.${id}`,
+			patch: { set },
+			publishedId: id,
+		},
+		{ timeout: 5000 },
+	];
+}
+
 function wrap(props: DocumentActionProps): DocumentActionDescription | null {
 	return createPublishWithSlugHistoryAction(publishAction)(props);
 }
@@ -83,8 +104,10 @@ describe('publish action with slug history', () => {
 		calls.length = 0;
 		originalOnHandle.mockClear();
 		publishAction.mockClear();
-		studio.execute.mockReset().mockImplementation(() => {
+		// The action awaits what the client answers, so a plain value stands in for its response.
+		studio.action.mockReset().mockImplementation(() => {
 			calls.push('patch');
+			return { transactionId: 'tx' };
 		});
 		studio.fetch.mockReset().mockResolvedValue(departmentRows);
 		studio.pushToast.mockReset();
@@ -133,6 +156,19 @@ describe('publish action with slug history', () => {
 			expect(wrap(createProps({}))).toBe(alreadyPublished);
 		});
 
+		// A release publishes its versions as a whole, so the history of a version is filled in by hand.
+		it('leaves the original untouched for a version in a release', () => {
+			const inRelease = createProps({
+				draft: { _id: 'drafts.tanz', slug: { current: 'tanzen' } } as never,
+				id: 'tanz',
+				published: { _id: 'tanz', slug: { current: 'tanz' } } as never,
+				type: 'department',
+				version: { _id: 'versions.fruehjahr.tanz', slug: { current: 'tanzen' } } as never,
+			});
+
+			expect(wrap(inRelease)).toBe(originalDescription);
+		});
+
 		it('stays the publish action, so filters and other plugins still find it', () => {
 			const wrapped = createPublishWithSlugHistoryAction(publishAction);
 
@@ -155,10 +191,46 @@ describe('publish action with slug history', () => {
 		it('remembers the published slug before it publishes', async () => {
 			await click(wrap(props));
 
-			expect(studio.execute).toHaveBeenCalledWith([
-				{ set: { previousSlugs: ['tanz-alt', 'tanz'] } },
-			]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('tanz', { previousSlugs: ['tanz-alt', 'tanz'] }),
+			);
 			expect(calls).toStrictEqual(['patch', 'publish']);
+		});
+
+		// The publish on the server takes the draft as it is stored there, so the history has to be
+		// saved before the original action sends its publish.
+		it('publishes only once the history is saved', async () => {
+			const saved = Promise.withResolvers<{ transactionId: string }>();
+			studio.action.mockReturnValue(saved.promise);
+
+			const clicked = click(wrap(props));
+			await vi.waitFor(() => {
+				expect(studio.action).toHaveBeenCalledOnce();
+			});
+
+			expect(originalOnHandle).not.toHaveBeenCalled();
+
+			saved.resolve({ transactionId: 'tx' });
+			await clicked;
+
+			expect(originalOnHandle).toHaveBeenCalledOnce();
+		});
+
+		it('still publishes and names the former slugs when the history cannot be saved', async () => {
+			const error = new Error('forbidden');
+			studio.action.mockRejectedValue(error);
+			const warn = vi.spyOn(console, 'warn').mockReturnValue();
+
+			await click(wrap(props));
+
+			expect(originalOnHandle).toHaveBeenCalledOnce();
+			expect(studio.pushToast).toHaveBeenCalledExactlyOnceWith(
+				expect.objectContaining({
+					description: 'Bitte unter „Frühere Slugs“ von Hand eintragen.',
+					status: 'warning',
+				}),
+			);
+			expect(warn).toHaveBeenCalledWith(expect.any(String), error);
 		});
 
 		it('needs no department lookup', async () => {
@@ -216,9 +288,9 @@ describe('publish action with slug history', () => {
 		it('remembers the published slug before it publishes', async () => {
 			await click(wrap(props));
 
-			expect(studio.execute).toHaveBeenCalledWith([
-				{ set: { previousSlugs: ['Einladung-JHV-2026'] } },
-			]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('jhv', { previousSlugs: ['Einladung-JHV-2026'] }),
+			);
 			expect(calls).toStrictEqual(['patch', 'publish']);
 			expect(studio.fetch).not.toHaveBeenCalled();
 		});
@@ -261,7 +333,9 @@ describe('publish action with slug history', () => {
 				),
 			);
 
-			expect(studio.execute).toHaveBeenCalledWith([{ set: { previousSlugs: ['jedermanner'] } }]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('jedermaenner', { previousSlugs: ['jedermanner'] }),
+			);
 			expect(calls).toStrictEqual(['patch', 'publish']);
 		});
 	});
@@ -279,7 +353,7 @@ describe('publish action with slug history', () => {
 				),
 			);
 
-			expect(studio.execute).not.toHaveBeenCalled();
+			expect(studio.action).not.toHaveBeenCalled();
 			expect(calls).toStrictEqual(['publish']);
 		});
 	});
@@ -297,7 +371,9 @@ describe('publish action with slug history', () => {
 		it('remembers the old path before it publishes', async () => {
 			await click(wrap(movedGroup));
 
-			expect(studio.execute).toHaveBeenCalledWith([{ set: { previousPaths: ['kurse/yoga'] } }]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('yoga', { previousPaths: ['kurse/yoga'] }),
+			);
 			expect(calls).toStrictEqual(['patch', 'publish']);
 		});
 
@@ -320,7 +396,9 @@ describe('publish action with slug history', () => {
 			await click(wrap(renamed));
 
 			expect(studio.fetch).toHaveBeenCalledOnce();
-			expect(studio.execute).toHaveBeenCalledWith([{ set: { previousPaths: ['kurse/yoga'] } }]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('yoga', { previousPaths: ['kurse/yoga'] }),
+			);
 		});
 
 		it('keeps the paths it knew before', async () => {
@@ -336,9 +414,9 @@ describe('publish action with slug history', () => {
 
 			await click(wrap(withHistory));
 
-			expect(studio.execute).toHaveBeenCalledWith([
-				{ set: { previousPaths: ['fitness/yoga', 'kurse/yoga'] } },
-			]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('yoga', { previousPaths: ['fitness/yoga', 'kurse/yoga'] }),
+			);
 		});
 
 		it('only publishes when the path stays', async () => {
@@ -424,7 +502,9 @@ describe('publish action with slug history', () => {
 
 			await click(wrap(movedGroup));
 
-			expect(studio.execute).toHaveBeenCalledWith([{ set: { previousPaths: ['kurse/yoga'] } }]);
+			expect(studio.action).toHaveBeenCalledExactlyOnceWith(
+				...savedHistory('yoga', { previousPaths: ['kurse/yoga'] }),
+			);
 			expect(calls).toStrictEqual(['patch', 'publish']);
 		});
 

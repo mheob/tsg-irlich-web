@@ -51,7 +51,7 @@ export const featuresField = defineField({
 						}),
 
 						defineField({
-							components: { field: iconFieldDescription },
+							components: { input: iconFieldDescription },
 							name: 'icon',
 							title: 'Icon',
 							type: 'string',

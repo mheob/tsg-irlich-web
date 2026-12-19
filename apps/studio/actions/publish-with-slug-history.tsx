@@ -1,6 +1,6 @@
 import { useToast } from '@sanity/ui/toast';
 import type { DocumentActionComponent, SanityClient, SanityDocument } from 'sanity';
-import { useClient, useDocumentOperation } from 'sanity';
+import { getDraftId, useClient } from 'sanity';
 
 import { settle } from '@tsgi-web/shared';
 
@@ -11,10 +11,11 @@ const SLUG_HISTORY_API_VERSION = '2026-10-01';
 const DEPARTMENT_SLUGS_QUERY = '*[_id in $ids]{ _id, "slug": slug.current }';
 
 /**
- * How long the lookup of the department slugs may take. The client's own limit is five minutes,
- * and the history is not worth keeping an editor waiting that long: publishing goes on without it.
+ * How long the lookup of the department slugs and the save of the history may each take. The
+ * client's own limit is five minutes, and the history is not worth keeping an editor waiting that
+ * long: publishing goes on without it.
  */
-const DEPARTMENT_SLUGS_TIMEOUT_MS = 5000;
+const SLUG_HISTORY_TIMEOUT_MS = 5000;
 
 /** What an editor is told when the history could not be saved, and which field to fill in by hand. */
 const SLUG_HISTORY_FAILED = {
@@ -44,6 +45,11 @@ interface ResolveSlugHistoryPatchOptions {
 	draft: SanityDocument | null;
 	published: SanityDocument | null;
 	type: string;
+}
+
+interface SaveSlugHistoryOptions extends ResolveSlugHistoryPatchOptions {
+	client: Pick<SanityClient, 'action' | 'fetch'>;
+	id: string;
 }
 
 /**
@@ -110,7 +116,7 @@ async function resolveSlugHistoryPatch({
 	const departments = await client.fetch<DepartmentSlug[]>(
 		DEPARTMENT_SLUGS_QUERY,
 		{ ids: [publishedDepartmentId, draftDepartmentId] },
-		{ perspective: 'published', timeout: DEPARTMENT_SLUGS_TIMEOUT_MS },
+		{ perspective: 'published', timeout: SLUG_HISTORY_TIMEOUT_MS },
 	);
 	const getDepartmentSlug = (id: string): string | undefined =>
 		departments.find((department) => department._id === id)?.slug ?? undefined;
@@ -130,12 +136,44 @@ async function resolveSlugHistoryPatch({
 }
 
 /**
+ * Saves what the draft has to remember on the draft itself. The edit goes through the Actions API
+ * like every edit of the studio, and the caller awaits it: the publish on the server takes the draft
+ * as it is stored there, so the history is part of what gets published.
+ *
+ * @param options - The studio client, the published id, the type, the draft and the published
+ * document.
+ * @param options.client - The client that looks up the departments and saves the history.
+ * @param options.id - The published id of the document.
+ * @returns A promise that settles once the history is saved, or at once when there is none.
+ */
+async function saveSlugHistory({
+	client,
+	id,
+	...documents
+}: SaveSlugHistoryOptions): Promise<void> {
+	const fields = await resolveSlugHistoryPatch({ client, ...documents });
+	if (!fields) {
+		return;
+	}
+
+	await client.action(
+		{
+			actionType: 'sanity.action.document.edit',
+			draftId: getDraftId(id),
+			patch: { set: fields },
+			publishedId: id,
+		},
+		{ timeout: SLUG_HISTORY_TIMEOUT_MS },
+	);
+}
+
+/**
  * Wraps the publish action of a department, a group, a news article or a news category. Before the
  * original runs, it records what the published document was called (its slug, or for a group its
  * `<department>/<group>` path), so the website can redirect the old URL.
  *
  * Label, icon, shortcut, tone, dialog and disabled state all stay the original's; only `onHandle`
- * does something first. A history that cannot be worked out never blocks publishing.
+ * does something first. A history that cannot be worked out or saved never blocks publishing.
  *
  * @param publishAction - The publish action to wrap, a hook-based component of the studio.
  * @returns The publish action that remembers former slugs.
@@ -143,8 +181,8 @@ async function resolveSlugHistoryPatch({
 function createPublishWithSlugHistoryAction(
 	publishAction: DocumentActionComponent,
 ): DocumentActionComponent {
-	// Documents whose click still waits for the departments. The button stays enabled meanwhile, so
-	// a second click must not publish a second time.
+	// Documents whose click still waits for the departments or the saved history. The button stays
+	// enabled meanwhile, so a second click must not publish a second time.
 	const pendingIds = new Set<string>();
 
 	// The studio calls an action as a hook and never renders it, so there is no fast refresh to keep
@@ -152,13 +190,12 @@ function createPublishWithSlugHistoryAction(
 	const PublishWithSlugHistoryAction: DocumentActionComponent = (props) => {
 		const original = publishAction(props);
 		const client = useClient({ apiVersion: SLUG_HISTORY_API_VERSION });
-		// Studio 6.28 marks it deprecated ahead of v7; the replacement is a private internals path that follows no semver, so it moves with the Studio 7 upgrade.
-		// oxlint-disable-next-line typescript/no-deprecated
-		const { patch } = useDocumentOperation(props.id, props.type);
 		const toast = useToast();
 
+		// A release publishes its versions as a whole, without this action, so the editors fill in
+		// the history of a version by hand, as the field description says.
 		const onHandleOriginal = original?.onHandle;
-		if (!original || !onHandleOriginal) {
+		if (!original || !onHandleOriginal || props.version) {
 			return original;
 		}
 
@@ -171,22 +208,19 @@ function createPublishWithSlugHistoryAction(
 
 				pendingIds.add(props.id);
 				const outcome = await settle(
-					resolveSlugHistoryPatch({
+					saveSlugHistory({
 						client,
 						draft: props.draft,
+						id: props.id,
 						published: props.published,
 						type: props.type,
 					}),
 				);
 				pendingIds.delete(props.id);
 
-				if (outcome.ok) {
-					if (outcome.value) {
-						patch.execute([{ set: outcome.value }]);
-					}
-				} else {
+				if (!outcome.ok) {
 					// Publishing goes on, so the editor has to hear that the history is theirs to fill in.
-					console.warn('The slug history could not be worked out before publishing', outcome.error);
+					console.warn('The slug history could not be saved before publishing', outcome.error);
 					toast.push({
 						...(props.type === 'group' ? GROUP_HISTORY_FAILED : SLUG_HISTORY_FAILED),
 						closable: true,
