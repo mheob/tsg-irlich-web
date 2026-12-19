@@ -288,7 +288,7 @@ The Studio is configured in `sanity.config.ts`:
 ## Related Documentation
 
 - [CLAUDE.md](../../CLAUDE.md) - Detailed project documentation
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) - Contribution guidelines
+- [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) - Contribution guidelines
 - [apps/web/README.md](../web/README.md) - Web app documentation
 - [Sanity Documentation](https://www.sanity.io/docs)
 - [Sanity Schema Types](https://www.sanity.io/docs/schema-types)

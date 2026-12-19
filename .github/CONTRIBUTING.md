@@ -353,7 +353,7 @@ pnpm outdated
 ## Getting Help
 
 - Check existing issues and pull requests
-- Review project documentation in [CLAUDE.md](CLAUDE.md)
+- Review project documentation in [CLAUDE.md](../CLAUDE.md)
 - Ask questions in pull request comments
 - Contact maintainers for guidance
 

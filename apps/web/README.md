@@ -244,7 +244,7 @@ See [SANITY_WEBHOOK_SETUP.md](../../docs/SANITY_WEBHOOK_SETUP.md) for webhook co
 ## Related Documentation
 
 - [CLAUDE.md](../../CLAUDE.md) - Detailed project documentation
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) - Contribution guidelines
+- [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) - Contribution guidelines
 - [packages/shared/README.md](../../packages/shared/README.md) - Shared package docs
 - [packages/email/README.md](../../packages/email/README.md) - Email templates docs
 
