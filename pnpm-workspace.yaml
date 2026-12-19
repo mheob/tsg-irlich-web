@@ -126,17 +126,17 @@ catalog:
   tailwindcss: ^4.3.5
 
   # Sanity: the Studio, its plugins and the clients of the web app
-  "@sanity/assist": ^6.3.2
+  "@sanity/assist": ^7.0.3
   "@sanity/client": ^8.18.0
   "@sanity/icons": ^5.4.1
   "@sanity/image-url": ^2.2.0
   "@sanity/locale-de-de": ^1.1.39
   "@sanity/ui": ^4.4.16
-  "@sanity/vision": ^6.28.2
+  "@sanity/vision": ^7.1.0
   next-sanity: ^13.5.2
   react-icons: ^5.7.0
-  sanity: ^6.28.2
-  sanity-plugin-media: ^6.6.7
+  sanity: ^7.1.0
+  sanity-plugin-media: ^7.1.2
   slugify: ^1.6.9
   styled-components: ^6.7.0
 

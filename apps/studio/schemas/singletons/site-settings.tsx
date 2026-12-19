@@ -34,7 +34,7 @@ const siteSettings = defineType({
 		metaField,
 
 		defineField({
-			components: { field: metadataBaseFieldDescription },
+			components: { input: metadataBaseFieldDescription },
 			group: 'meta',
 			name: 'metadataBase',
 			title: 'Metadata Base',

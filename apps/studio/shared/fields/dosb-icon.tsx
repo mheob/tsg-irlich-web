@@ -22,7 +22,7 @@ const iconFieldDescription = withRichDescription(
 
 /** The required DOSB pictogram of a department or group. */
 const dosbIconField = defineField({
-	components: { field: iconFieldDescription },
+	components: { input: iconFieldDescription },
 	name: 'icon',
 	options: {
 		list: DOSB_ICONS.map((dosbIcon) => ({ title: dosbIcon, value: dosbIcon })),

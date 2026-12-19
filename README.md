@@ -41,7 +41,7 @@ This is a **monorepo** built with **Turbo** and **pnpm** containing:
 
 ### CMS (apps/studio)
 
-- **Sanity 6** headless CMS
+- **Sanity 7** headless CMS
 - **Sanity Studio** with custom configuration
 - **German localization** support
 - **Custom plugins** for enhanced functionality
