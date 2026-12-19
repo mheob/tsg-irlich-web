@@ -246,29 +246,37 @@ describe('sanity revalidation webhook', () => {
 		expect(mockedRevalidatePath).toHaveBeenCalledWith('/verein', 'layout');
 	});
 
-	it('revalidates the home page and the whole offer for a department', async () => {
+	it('revalidates the home page, the whole offer, every article and the contact page for a department', async () => {
 		mockedParseBody.mockResolvedValue(parsed({ _type: 'department', slug: { current: 'tanzen' } }));
 
 		await POST(REQUEST);
 
+		// Every article may lead to the department through its team card, and the contact form names
+		// a group by the slug of its department (WEB-423).
 		expect(mockedRevalidatePath.mock.calls).toStrictEqual([
 			['/'],
 			['/angebot', 'layout'],
 			['/sitemap.xml'],
 			['/llms.txt'],
+			['/news/[category]/[slug]', 'page'],
+			['/kontakt'],
 		]);
 	});
 
-	it('revalidates the whole offer and the venue page for a group', async () => {
+	it('revalidates the whole offer, the venue page, every article and the contact page for a group', async () => {
 		mockedParseBody.mockResolvedValue(parsed({ _type: 'group', slug: { current: 'herren' } }));
 
 		await POST(REQUEST);
 
+		// Every article may lead to the group through its team card, and the contact form offers it
+		// as the receiver of a trial request (WEB-423).
 		expect(mockedRevalidatePath.mock.calls).toStrictEqual([
 			['/angebot', 'layout'],
 			['/sitemap.xml'],
 			['/llms.txt'],
 			['/verein/sportstaetten'],
+			['/news/[category]/[slug]', 'page'],
+			['/kontakt'],
 		]);
 		expect(revalidatedPaths()).not.toContain('/');
 	});

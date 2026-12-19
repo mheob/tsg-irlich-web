@@ -50,6 +50,11 @@ export type SingleGroupPage = {
     trainingSection: {
       title: string;
     };
+    trialSection?: {
+      title?: string;
+      text?: string;
+      buttonLabel?: string;
+    };
   };
 };
 
@@ -157,6 +162,13 @@ export type NewsArticlePage = {
   _rev: string;
   title: string;
   subtitle: string;
+  teamCard?: {
+    title?: string;
+    text?: string;
+    teamButtonLabel?: string;
+    groupButtonLabel?: string;
+    departmentButtonLabel?: string;
+  };
 };
 
 export type GroupsPage = {
@@ -1556,6 +1568,7 @@ export type Contact = {
         _key: string;
       } & ContactNameMail
     >;
+    trialMessage?: string;
     contactPersonsSection: ContactPersonsSection;
   };
 };
@@ -4806,7 +4819,7 @@ export type AccessibilityPageQueryResult = {
 
 // Source: src/lib/sanity/queries/pages/contact.ts
 // Variable: contactPageQuery
-// Query: *[_type == 'contact'][0] {		...,		content {			...,			receiver[] { _key, name },			contactPersonsSection {				...,				contactPersons[]-> {					  _id,  firstName,  lastName,  phone,  image,  contactAs,  "email": affiliations[0].role->email,  "role": affiliations[0].role->title,  "taskDescription": affiliations[0].taskDescription,				}			}		}	}
+// Query: *[_type == 'contact'][0] {		...,		content {			...,			receiver[] { _key, name },			contactPersonsSection {				...,				contactPersons[]-> {					  _id,  firstName,  lastName,  phone,  image,  contactAs,  "email": affiliations[0].role->email,  "role": affiliations[0].role->title,  "taskDescription": affiliations[0].taskDescription,				}			}		},		"trialGroups": *[			_type == 'group' &&			defined(slug.current) &&			defined(department->slug.current)		] | order(title asc) {			"path": department->slug.current + "/" + slug.current,			title,		},	}
 export type ContactPageQueryResult = {
   _id: string;
   _type: "contact";
@@ -4823,6 +4836,7 @@ export type ContactPageQueryResult = {
       _key: string;
       name: string;
     }>;
+    trialMessage?: string;
     contactPersonsSection: {
       title: string;
       subtitle: string;
@@ -4840,6 +4854,10 @@ export type ContactPageQueryResult = {
       }>;
     };
   };
+  trialGroups: Array<{
+    path: string;
+    title: string;
+  }>;
 } | null;
 
 // Source: src/lib/sanity/queries/pages/contact.ts
@@ -4850,6 +4868,15 @@ export type ContactReceiversQueryResult = Array<{
   email: string;
   name: string;
 }> | null;
+
+// Source: src/lib/sanity/queries/pages/contact.ts
+// Variable: trialGroupReceiversQuery
+// Query: *[		_type == 'group' &&		defined(slug.current) &&		defined(department->slug.current)	] {		"path": department->slug.current + "/" + slug.current,		email,		"name": title,	}
+export type TrialGroupReceiversQueryResult = Array<{
+  path: string;
+  email: string;
+  name: string;
+}>;
 
 // Source: src/lib/sanity/queries/pages/contact.ts
 // Variable: contactHeroImageQuery
@@ -5497,15 +5524,22 @@ export type MembershipPageQueryResult = {
 
 // Source: src/lib/sanity/queries/pages/news-article.ts
 // Variable: newsArticleHeroQuery
-// Query: *[_type == 'news-article-page'][0] {		title,		subtitle,	}
+// Query: *[_type == 'news-article-page'][0] {		title,		subtitle,		teamCard,	}
 export type NewsArticleHeroQueryResult = {
   title: string;
   subtitle: string;
+  teamCard: {
+    title?: string;
+    text?: string;
+    teamButtonLabel?: string;
+    groupButtonLabel?: string;
+    departmentButtonLabel?: string;
+  } | null;
 } | null;
 
 // Source: src/lib/sanity/queries/pages/news-article.ts
 // Variable: newsArticleContentQuery
-// Query: *[_type == 'news.article' && slug.current == $slug][0] {		_updatedAt,		author -> {			email,			firstName,			image,			lastName,			jobTitle,		},		body[] {			...,			_type == "blockContent" => {   ...,  "text": coalesce(text[] { ...,   "markDefs": coalesce(markDefs[] {    ...,    _type == "internalLink" => { "target": link-> {   _type,  "slug": slug.current,  "category": categories[0]->slug.current,  "department": department->slug.current } }  }, []) }, []) },			_type == "grid" => {				items[] {					...,					_type == "blockContent" => {   ...,  "text": coalesce(text[] { ...,   "markDefs": coalesce(markDefs[] {    ...,    _type == "internalLink" => { "target": link-> {   _type,  "slug": slug.current,  "category": categories[0]->slug.current,  "department": department->slug.current } }  }, []) }, []) }				}			}		},		categories[] -> {			"slug": slug.current,			title		},		downloads[] {			_key,			title,			document {				asset -> {					originalFilename,					size,					url,				}			}		},		excerpt,		featuredImage,		meta { metaTitle, metaDescription, openGraphImage},		publishedAt,		"slug": slug.current,		title,	}
+// Query: *[_type == 'news.article' && slug.current == $slug][0] {		_updatedAt,		author -> {			email,			firstName,			image,			lastName,			jobTitle,		},		body[] {			...,			_type == "blockContent" => {   ...,  "text": coalesce(text[] { ...,   "markDefs": coalesce(markDefs[] {    ...,    _type == "internalLink" => { "target": link-> {   _type,  "slug": slug.current,  "category": categories[0]->slug.current,  "department": department->slug.current } }  }, []) }, []) },			_type == "grid" => {				items[] {					...,					_type == "blockContent" => {   ...,  "text": coalesce(text[] { ...,   "markDefs": coalesce(markDefs[] {    ...,    _type == "internalLink" => { "target": link-> {   _type,  "slug": slug.current,  "category": categories[0]->slug.current,  "department": department->slug.current } }  }, []) }, []) }				}			}		},		categories[] -> {			"slug": slug.current,			title		},		downloads[] {			_key,			title,			document {				asset -> {					originalFilename,					size,					url,				}			}		},		excerpt,		featuredImage,		meta { metaTitle, metaDescription, openGraphImage},		publishedAt,		"slug": slug.current,		"teams": *[			_type == 'group' &&			defined(slug.current) &&			defined(department->slug.current) &&			newsCategory._ref in ^.categories[]._ref		] | order(department->sortOrder asc, sortOrder asc) {			_type,			featuredImage,			"slug": slug.current,			title,			"department": department-> {				cardImage,				isTeamSport,				"slug": slug.current,				title,			},		},		title,	}
 export type NewsArticleContentQueryResult = {
   _updatedAt: string;
   author: {
@@ -5917,6 +5951,18 @@ export type NewsArticleContentQueryResult = {
   } | null;
   publishedAt: string;
   slug: string;
+  teams: Array<{
+    _type: "group";
+    featuredImage: ExtendedImage;
+    slug: string;
+    title: string;
+    department: {
+      cardImage: ExtendedImage;
+      isTeamSport: boolean | null;
+      slug: string;
+      title: string;
+    };
+  }>;
   title: string;
 } | null;
 
@@ -6062,6 +6108,11 @@ export type OfferGroupsGroupPageQueryResult = {
     };
     trainingSection: {
       title: string;
+    };
+    trialSection?: {
+      title?: string;
+      text?: string;
+      buttonLabel?: string;
     };
   };
 } | null;
@@ -8198,8 +8249,9 @@ declare global {
     '\n\t*[_type == \'aboutUs\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\t...,\n\t\t\tintroSection {\n\t\t\t\t...,\n\t\t\t\tintro { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t\t\t},\n\t\t\tchronicleSection {\n\t\t\t\t...,\n\t\t\t\tchronicleCategories[] {\n\t\t\t\t\t...,\n\t\t\t\t\tdescription { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t\t\t\t}\n\t\t\t},\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n': AboutUsPageQueryResult;
     "*[_type == 'aboutUs'][0].heroImage": AboutUsHeroImageQueryResult;
     '\n\t*[_type == \'accessibility\'][0] {\n\t\t...,\n\t\tcontent { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t}\n': AccessibilityPageQueryResult;
-    '\n\t*[_type == \'contact\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\t...,\n\t\t\treceiver[] { _key, name },\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n': ContactPageQueryResult;
+    '\n\t*[_type == \'contact\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\t...,\n\t\t\treceiver[] { _key, name },\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t"trialGroups": *[\n\t\t\t_type == \'group\' &&\n\t\t\tdefined(slug.current) &&\n\t\t\tdefined(department->slug.current)\n\t\t] | order(title asc) {\n\t\t\t"path": department->slug.current + "/" + slug.current,\n\t\t\ttitle,\n\t\t},\n\t}\n': ContactPageQueryResult;
     "*[_type == 'contact'][0].content.receiver[] { _key, email, name }": ContactReceiversQueryResult;
+    '\n\t*[\n\t\t_type == \'group\' &&\n\t\tdefined(slug.current) &&\n\t\tdefined(department->slug.current)\n\t] {\n\t\t"path": department->slug.current + "/" + slug.current,\n\t\temail,\n\t\t"name": title,\n\t}\n': TrialGroupReceiversQueryResult;
     "*[_type == 'contact'][0].heroImage": ContactHeroImageQueryResult;
     "\n\t*[_type == 'echoOverview'][0] {\n\t\ttitle,\n\t\tsubtitle,\n\t\tintro,\n\t\tmeta { metaTitle, metaDescription, openGraphImage}\n\t}\n": EchoOverviewPageQueryResult;
     "*[_type == 'echoOverview'][0].heroImage": EchoOverviewHeroImageQueryResult;
@@ -8212,8 +8264,8 @@ declare global {
     "\n\t*[_type == 'home'][0].content.testimonialSection.testimonials[]-> {\n\t\t_id,\n\t\tfirstName,\n\t\tlastName,\n\t\timage,\n\t\tquote,\n\t\trole,\n\t}\n": HomePageTestimonialsQueryResult;
     '\n\t*[_type == \'imprint\'][0] {\n\t\t...,\n\t\t"contactForm": contactForm {\n\t\t\t"title": link->title,\n\t\t\t"link": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n }\n\t\t}\n\t}\n': ImprintPageQueryResult;
     '\n\t{\n\t\t"membership": *[_type == \'membership\'][0] {\n\t\t\t...,\n\t\t\tintro { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n },\n\t\t\tdownloadsSection {\n\t\t\t\t...,\n\t\t\t\tdownloads[] {\n\t\t\t\t\t...,\n\t\t\t\t\tdocument {\n\t\t\t\t\t\t...,\n\t\t\t\t\t\tasset->\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t},\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t"pricingSection": *[_type == \'home\'][0].content.pricingSection\n\t}\n': MembershipPageQueryResult;
-    "\n\t*[_type == 'news-article-page'][0] {\n\t\ttitle,\n\t\tsubtitle,\n\t}\n": NewsArticleHeroQueryResult;
-    '\n\t*[_type == \'news.article\' && slug.current == $slug][0] {\n\t\t_updatedAt,\n\t\tauthor -> {\n\t\t\temail,\n\t\t\tfirstName,\n\t\t\timage,\n\t\t\tlastName,\n\t\t\tjobTitle,\n\t\t},\n\t\tbody[] {\n\t\t\t...,\n\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n },\n\t\t\t_type == "grid" => {\n\t\t\t\titems[] {\n\t\t\t\t\t...,\n\t\t\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tcategories[] -> {\n\t\t\t"slug": slug.current,\n\t\t\ttitle\n\t\t},\n\t\tdownloads[] {\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\tdocument {\n\t\t\t\tasset -> {\n\t\t\t\t\toriginalFilename,\n\t\t\t\t\tsize,\n\t\t\t\t\turl,\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\texcerpt,\n\t\tfeaturedImage,\n\t\tmeta { metaTitle, metaDescription, openGraphImage},\n\t\tpublishedAt,\n\t\t"slug": slug.current,\n\t\ttitle,\n\t}\n': NewsArticleContentQueryResult;
+    "\n\t*[_type == 'news-article-page'][0] {\n\t\ttitle,\n\t\tsubtitle,\n\t\tteamCard,\n\t}\n": NewsArticleHeroQueryResult;
+    '\n\t*[_type == \'news.article\' && slug.current == $slug][0] {\n\t\t_updatedAt,\n\t\tauthor -> {\n\t\t\temail,\n\t\t\tfirstName,\n\t\t\timage,\n\t\t\tlastName,\n\t\t\tjobTitle,\n\t\t},\n\t\tbody[] {\n\t\t\t...,\n\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n },\n\t\t\t_type == "grid" => {\n\t\t\t\titems[] {\n\t\t\t\t\t...,\n\t\t\t\t\t_type == "blockContent" => { \n  ...,\n  "text": coalesce(text[] { ..., \n  "markDefs": coalesce(markDefs[] {\n    ...,\n    _type == "internalLink" => { "target": link-> { \n  _type,\n  "slug": slug.current,\n  "category": categories[0]->slug.current,\n  "department": department->slug.current\n } }\n  }, [])\n }, [])\n }\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\tcategories[] -> {\n\t\t\t"slug": slug.current,\n\t\t\ttitle\n\t\t},\n\t\tdownloads[] {\n\t\t\t_key,\n\t\t\ttitle,\n\t\t\tdocument {\n\t\t\t\tasset -> {\n\t\t\t\t\toriginalFilename,\n\t\t\t\t\tsize,\n\t\t\t\t\turl,\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\texcerpt,\n\t\tfeaturedImage,\n\t\tmeta { metaTitle, metaDescription, openGraphImage},\n\t\tpublishedAt,\n\t\t"slug": slug.current,\n\t\t"teams": *[\n\t\t\t_type == \'group\' &&\n\t\t\tdefined(slug.current) &&\n\t\t\tdefined(department->slug.current) &&\n\t\t\tnewsCategory._ref in ^.categories[]._ref\n\t\t] | order(department->sortOrder asc, sortOrder asc) {\n\t\t\t_type,\n\t\t\tfeaturedImage,\n\t\t\t"slug": slug.current,\n\t\t\ttitle,\n\t\t\t"department": department-> {\n\t\t\t\tcardImage,\n\t\t\t\tisTeamSport,\n\t\t\t\t"slug": slug.current,\n\t\t\t\ttitle,\n\t\t\t},\n\t\t},\n\t\ttitle,\n\t}\n': NewsArticleContentQueryResult;
     "\n\t*[\n\t\t_type == 'news.article' &&\n\t\t$slug in previousSlugs &&\n\t\tdefined(slug.current) &&\n\t\tdefined(categories[0]->slug.current) &&\n\t\t!(_id in path('drafts.**'))\n\t] | order(_updatedAt desc, _id asc)[0] {\n\t\t\"category\": categories[0]->slug.current,\n\t\t\"slug\": slug.current,\n\t}\n": NewsArticleRedirectQueryResult;
     '\n\t*[_type == \'newsOverviewCategory\'][0] {\n\t\t...,\n\t\tcontent {\n\t\t\tcontactPersonsSection {\n\t\t\t\t...,\n\t\t\t\tcontactPersons[]-> {\n\t\t\t\t\t\n  _id,\n  firstName,\n  lastName,\n  phone,\n  image,\n  contactAs,\n  "email": affiliations[0].role->email,\n  "role": affiliations[0].role->title,\n  "taskDescription": affiliations[0].taskDescription,\n\n\t\t\t\t}\n\t\t\t},\n\t\t\temptyCategoryNotice\n\t\t}\n\t}\n': NewsOverviewCategoryPageQueryResult;
     "*[_type == 'newsOverviewCategory'][0].heroImage": NewsOverviewCategoryHeroImageQueryResult;

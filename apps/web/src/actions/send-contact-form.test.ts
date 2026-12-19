@@ -7,7 +7,10 @@ import { ContactForwardEmail } from '@tsgi-web/email';
 import type * as sendContactFormModule from '@/actions/send-contact-form';
 import { resend } from '@/lib/resend';
 import type { client } from '@/lib/sanity/client';
-import { contactReceiversQuery } from '@/lib/sanity/queries/pages/contact';
+import {
+	contactReceiversQuery,
+	trialGroupReceiversQuery,
+} from '@/lib/sanity/queries/pages/contact';
 import type { ContactFormData } from '@/lib/validations/contact-form';
 
 import { BOT_VERDICT } from '../../test-utils/botid';
@@ -265,6 +268,88 @@ describe('refusing a receiver the contact page does not list', () => {
 		expect(result).toStrictEqual({
 			validationErrors: { receiver: { _errors: ['Kein Empfänger ausgewählt.'] } },
 		});
+		expect(mockedFetch).not.toHaveBeenCalled();
+		expect(mockedSend).not.toHaveBeenCalled();
+	});
+});
+
+describe('sending a trial request to its group', () => {
+	// The groups as `trialGroupReceiversQuery` returns them.
+	const GROUPS = [
+		{ email: 'herren@tsg-irlich.de', name: 'Herren', path: 'fussball/herren' },
+		{
+			email: 'little-diamonds@tsg-irlich.de',
+			name: 'Little Diamonds',
+			path: 'tanzen/little-diamonds',
+		},
+	];
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+		mockedSend.mockReset();
+		mockedContactForwardEmail.mockReset();
+		mockedFetch.mockReset();
+	});
+
+	it('sends to the address of the group the path names in production', async () => {
+		mockSendSuccess();
+		mockedFetch.mockResolvedValue(GROUPS);
+		const { sendContactForm } = await loadWithEnv<SendContactFormModule>(
+			'@/actions/send-contact-form',
+			{ NODE_ENV: 'production' },
+		);
+
+		await sendContactForm(validContactInput({ receiver: 'gruppe:tanzen/little-diamonds' }));
+
+		expect(mockedSend.mock.calls[0][0].to).toBe('little-diamonds@tsg-irlich.de');
+		expect(mockedContactForwardEmail.mock.calls[0][0].receiver).toBe('Little Diamonds');
+	});
+
+	// One cached list for every path: a lookup per submitted path would give every made-up path a
+	// request to Sanity and an entry in the data cache of its own.
+	it('reads the published groups as one list, cached under the types that change a path or address', async () => {
+		mockSendSuccess();
+		mockedFetch.mockResolvedValue(GROUPS);
+		const { sendContactForm } = await loadWithEnv<SendContactFormModule>(
+			'@/actions/send-contact-form',
+			{ NODE_ENV: 'production' },
+		);
+
+		await sendContactForm(validContactInput({ receiver: 'gruppe:tanzen/little-diamonds' }));
+
+		expect(mockedFetch).toHaveBeenCalledExactlyOnceWith(
+			trialGroupReceiversQuery,
+			{},
+			{ next: { revalidate: 3600, tags: ['group', 'department'] }, perspective: 'published' },
+		);
+	});
+
+	it('refuses a path no published group has, without sending anything', async () => {
+		mockedFetch.mockResolvedValue(GROUPS);
+		const { sendContactForm } = await loadWithEnv<SendContactFormModule>(
+			'@/actions/send-contact-form',
+			{ NODE_ENV: 'production' },
+		);
+
+		const result = await sendContactForm(validContactInput({ receiver: 'gruppe:tanzen/weg' }));
+
+		expect(result).toStrictEqual(UNKNOWN_RECEIVER);
+		expect(mockedSend).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		['a path of one segment', 'gruppe:tanzen'],
+		['an address', 'gruppe:victim@example.com'],
+		['a parent segment', 'gruppe:../little-diamonds'],
+	])('refuses %s before asking Sanity', async (_case, receiver) => {
+		const { sendContactForm } = await loadWithEnv<SendContactFormModule>(
+			'@/actions/send-contact-form',
+			{ NODE_ENV: 'production' },
+		);
+
+		const result = await sendContactForm(validContactInput({ receiver }));
+
+		expect(result).toStrictEqual(UNKNOWN_RECEIVER);
 		expect(mockedFetch).not.toHaveBeenCalled();
 		expect(mockedSend).not.toHaveBeenCalled();
 	});

@@ -3,19 +3,23 @@ import { defineQuery } from 'next-sanity';
 import { blockContent, featuredImage, meta } from '@/lib/sanity/queries';
 
 /**
- * Query to get the news article hero
+ * Query to get what every article page shares: the hero and the texts of the team card
  *
- * @returns The news article hero
+ * @returns The hero and the team card texts, each text `null` while the editors leave it empty
  */
 const newsArticleHeroQuery = defineQuery(`
 	*[_type == 'news-article-page'][0] {
 		title,
 		subtitle,
+		teamCard,
 	}
 `);
 
 /**
  * Query to get the news article content
+ *
+ * The groups whose news category the article has are its `teams`, ordered like the offer pages,
+ * for the card that leads from the article to them (WEB-423).
  *
  * @param slug - The slug of the news article
  * @returns The news article content
@@ -60,6 +64,23 @@ const newsArticleContentQuery = defineQuery(`
 		${meta},
 		publishedAt,
 		"slug": slug.current,
+		"teams": *[
+			_type == 'group' &&
+			defined(slug.current) &&
+			defined(department->slug.current) &&
+			newsCategory._ref in ^.categories[]._ref
+		] | order(department->sortOrder asc, sortOrder asc) {
+			_type,
+			featuredImage,
+			"slug": slug.current,
+			title,
+			"department": department-> {
+				cardImage,
+				isTeamSport,
+				"slug": slug.current,
+				title,
+			},
+		},
 		title,
 	}
 `);

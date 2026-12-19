@@ -515,10 +515,53 @@
 			},
 			"publishedAt": "2026-09-15T15:00:00.000Z",
 			"slug": "jedermaenner-unterwegs-stuttgart",
-			"title": "Jedermänner unterwegs: Vier abwechslungsreiche Tage in Stuttgart"
+			"title": "Jedermänner unterwegs: Vier abwechslungsreiche Tage in Stuttgart",
+			"teams": [
+				{
+					"_type": "group",
+					"department": {
+						"cardImage": {
+							"_type": "extendedImage",
+							"alt": "Weitere Sportarten",
+							"asset": {
+								"_ref": "image-6c63c5637f346af6a5f77e4e9d38f4e6df5df6e3-480x270-webp",
+								"_type": "reference"
+							}
+						},
+						"isTeamSport": false,
+						"slug": "weitere-sportarten",
+						"title": "Weitere Sportarten"
+					},
+					"featuredImage": {
+						"_type": "extendedImage",
+						"alt": "Mitglieder der Jedermänner in blauen Team-Shirts posieren für ein Gruppenfoto in einer Turnhalle, mit einem Ball.",
+						"asset": {
+							"_ref": "image-94a0bb2411769cb8803d33fa3120be76f8abefd8-4032x3024-jpg",
+							"_type": "reference"
+						},
+						"crop": {
+							"_type": "sanity.imageCrop",
+							"bottom": 0.08780789226966676,
+							"left": 0.16861895934543594,
+							"right": 0.14536723344413194,
+							"top": 0.27340620472172505
+						},
+						"description": "Gruppenbild der Abteilung Jedermänner",
+						"hotspot": {
+							"_type": "sanity.imageHotspot",
+							"height": 0.4371217932327623,
+							"width": 0.5070793914599846,
+							"x": 0.511625862950652,
+							"y": 0.602872240688656
+						}
+					},
+					"slug": "jedermaenner",
+					"title": "Jedermänner"
+				}
+			]
 		},
 		"syncTags": ["s1:mCzbTw", "s1:gDNQog", "s1:3mbpCw", "s1:SvG3tg", "s1:sabkUA", "s1:Dy7Hhw"],
 		"ms": 13
 	},
-	"url": "/v2025-02-19/data/query/development?query=%0A%09*%5B_type+%3D%3D+%27news.article%27+%26%26+slug.current+%3D%3D+%24slug%5D%5B0%5D+%7B%0A%09%09_updatedAt%2C%0A%09%09author+-%3E+%7B%0A%09%09%09email%2C%0A%09%09%09firstName%2C%0A%09%09%09image%2C%0A%09%09%09lastName%2C%0A%09%09%09jobTitle%2C%0A%09%09%7D%2C%0A%09%09body%5B%5D+%7B%0A%09%09%09...%2C%0A%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%2C%0A%09%09%09_type+%3D%3D+%22grid%22+%3D%3E+%7B%0A%09%09%09%09items%5B%5D+%7B%0A%09%09%09%09%09...%2C%0A%09%09%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09categories%5B%5D+-%3E+%7B%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%0A%09%09%7D%2C%0A%09%09downloads%5B%5D+%7B%0A%09%09%09_key%2C%0A%09%09%09title%2C%0A%09%09%09document+%7B%0A%09%09%09%09asset+-%3E+%7B%0A%09%09%09%09%09originalFilename%2C%0A%09%09%09%09%09size%2C%0A%09%09%09%09%09url%2C%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09excerpt%2C%0A%09%09featuredImage%2C%0A%09%09meta+%7B+metaTitle%2C+metaDescription%2C+openGraphImage%7D%2C%0A%09%09publishedAt%2C%0A%09%09%22slug%22%3A+slug.current%2C%0A%09%09title%2C%0A%09%7D%0A&%24slug=%22jedermaenner-unterwegs-stuttgart%22&cacheMode=noStale&perspective=published&tag=next-loader.fetch"
+	"url": "/v2025-02-19/data/query/development?query=%0A%09*%5B_type+%3D%3D+%27news.article%27+%26%26+slug.current+%3D%3D+%24slug%5D%5B0%5D+%7B%0A%09%09_updatedAt%2C%0A%09%09author+-%3E+%7B%0A%09%09%09email%2C%0A%09%09%09firstName%2C%0A%09%09%09image%2C%0A%09%09%09lastName%2C%0A%09%09%09jobTitle%2C%0A%09%09%7D%2C%0A%09%09body%5B%5D+%7B%0A%09%09%09...%2C%0A%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%2C%0A%09%09%09_type+%3D%3D+%22grid%22+%3D%3E+%7B%0A%09%09%09%09items%5B%5D+%7B%0A%09%09%09%09%09...%2C%0A%09%09%09%09%09_type+%3D%3D+%22blockContent%22+%3D%3E+%7B+%0A++...%2C%0A++%22text%22%3A+coalesce%28text%5B%5D+%7B+...%2C+%0A++%22markDefs%22%3A+coalesce%28markDefs%5B%5D+%7B%0A++++...%2C%0A++++_type+%3D%3D+%22internalLink%22+%3D%3E+%7B+%22target%22%3A+link-%3E+%7B+%0A++_type%2C%0A++%22slug%22%3A+slug.current%2C%0A++%22category%22%3A+categories%5B0%5D-%3Eslug.current%2C%0A++%22department%22%3A+department-%3Eslug.current%0A+%7D+%7D%0A++%7D%2C+%5B%5D%29%0A+%7D%2C+%5B%5D%29%0A+%7D%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09categories%5B%5D+-%3E+%7B%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%0A%09%09%7D%2C%0A%09%09downloads%5B%5D+%7B%0A%09%09%09_key%2C%0A%09%09%09title%2C%0A%09%09%09document+%7B%0A%09%09%09%09asset+-%3E+%7B%0A%09%09%09%09%09originalFilename%2C%0A%09%09%09%09%09size%2C%0A%09%09%09%09%09url%2C%0A%09%09%09%09%7D%0A%09%09%09%7D%0A%09%09%7D%2C%0A%09%09excerpt%2C%0A%09%09featuredImage%2C%0A%09%09meta+%7B+metaTitle%2C+metaDescription%2C+openGraphImage%7D%2C%0A%09%09publishedAt%2C%0A%09%09%22slug%22%3A+slug.current%2C%0A%09%09%22teams%22%3A+*%5B%0A%09%09%09_type+%3D%3D+%27group%27+%26%26%0A%09%09%09defined%28slug.current%29+%26%26%0A%09%09%09defined%28department-%3Eslug.current%29+%26%26%0A%09%09%09newsCategory._ref+in+%5E.categories%5B%5D._ref%0A%09%09%5D+%7C+order%28department-%3EsortOrder+asc%2C+sortOrder+asc%29+%7B%0A%09%09%09_type%2C%0A%09%09%09featuredImage%2C%0A%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09title%2C%0A%09%09%09%22department%22%3A+department-%3E+%7B%0A%09%09%09%09cardImage%2C%0A%09%09%09%09isTeamSport%2C%0A%09%09%09%09%22slug%22%3A+slug.current%2C%0A%09%09%09%09title%2C%0A%09%09%09%7D%2C%0A%09%09%7D%2C%0A%09%09title%2C%0A%09%7D%0A&%24slug=%22jedermaenner-unterwegs-stuttgart%22&cacheMode=noStale&perspective=published&tag=next-loader.fetch"
 }

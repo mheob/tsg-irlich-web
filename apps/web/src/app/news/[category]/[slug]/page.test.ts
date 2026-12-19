@@ -26,6 +26,7 @@ import { sanityFetchMock } from '../../../../../test-utils/sanity-live-mock';
 import { encodeLikeDraftMode } from '../../../../../test-utils/stega';
 import { Downloads } from './_sections/downloads';
 import { Sponsors } from './_sections/sponsors';
+import { TeamCard } from './_sections/team-card';
 // `src/lib/sanity/api.ts` asserts the project variables at import time, and the page reaches it
 // through `urlForImage`. `vi.hoisted` runs before the imports are evaluated; `globalThis` because
 // the `node:process` binding is not initialized yet at that point.
@@ -68,6 +69,7 @@ const ARTICLE = {
 	excerpt: 'Ein Rückblick auf das Sommerfest.',
 	featuredImage: { alt: 'Das Sommerfest', asset: { _ref: ASSET_REF, _type: 'reference' } },
 	slug: 'sommerfest',
+	teams: [],
 	title: 'Sommerfest 2026',
 };
 
@@ -553,6 +555,52 @@ describe('news article page', () => {
 			const page = await NewsArticlePage(routeProps());
 
 			expect(findElement(page, Sponsors)).toBeUndefined();
+		});
+	});
+
+	describe('team card', () => {
+		const GROUP_DOCUMENT = { _id: 'group-1-mannschaft', _type: 'group' };
+		const TEAM = {
+			_type: 'group',
+			department: { isTeamSport: true, slug: 'fussball', title: 'Fußball' },
+			slug: '1-mannschaft',
+			title: '1. Mannschaft',
+		};
+
+		it('leads from the article to the team of its category, with the texts of the editors', async () => {
+			const teamCard = { title: 'Dabei sein' };
+			mockSanity({ article: { ...ARTICLE, teams: [TEAM] }, hero: { ...HERO, teamCard } });
+
+			const page = await NewsArticlePage(routeProps());
+
+			expect(findElement(page, TeamCard)?.props).toMatchObject({
+				targets: [{ href: '/angebot/fussball/1-mannschaft', kind: 'team', title: '1. Mannschaft' }],
+				texts: teamCard,
+			});
+		});
+
+		it('builds the links without the stega encoding of draft mode', async () => {
+			mockSanity({
+				article: {
+					...ARTICLE,
+					teams: [
+						{
+							...TEAM,
+							department: {
+								...TEAM.department,
+								slug: encodeLikeDraftMode('fussball', GROUP_DOCUMENT),
+							},
+							slug: encodeLikeDraftMode('1-mannschaft', GROUP_DOCUMENT),
+						},
+					],
+				},
+			});
+
+			const page = await NewsArticlePage(routeProps());
+
+			expect(findElement(page, TeamCard)?.props.targets).toMatchObject([
+				{ href: '/angebot/fussball/1-mannschaft' },
+			]);
 		});
 	});
 });

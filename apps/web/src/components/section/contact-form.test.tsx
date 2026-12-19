@@ -1,5 +1,5 @@
-import { within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import { act, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { sendContactForm } from '@/actions/send-contact-form';
 
@@ -363,5 +363,123 @@ describe('the contact form', () => {
 		expect(submit().hasAttribute('disabled')).toBe(false);
 
 		root.unmount();
+	});
+});
+
+describe('the contact form after the trial button of a group page', () => {
+	// The groups the contact page hands the form: a path and a title, no address.
+	const TRIAL_GROUPS = [
+		{ path: 'fussball/1-mannschaft', title: '1. Mannschaft' },
+		{ path: 'tanzen/little-diamonds', title: 'Little Diamonds' },
+	];
+
+	function renderTrialForm(trialMessage?: string) {
+		return renderWithUser(
+			<ContactForm
+				images={CONTACT_IMAGES}
+				receiver={RECEIVERS}
+				trialGroups={TRIAL_GROUPS}
+				trialMessage={trialMessage}
+			/>,
+		);
+	}
+
+	beforeEach(() => {
+		globalThis.history.replaceState(null, '', '/kontakt?gruppe=tanzen/little-diamonds');
+	});
+
+	afterEach(() => {
+		mockedSendContactForm.mockReset();
+		globalThis.history.replaceState(null, '', '/');
+	});
+
+	it('carries the anchor the trial button jumps to', () => {
+		const { container } = renderTrialForm();
+
+		expect(container.querySelector('section')?.id).toBe('kontaktformular');
+	});
+
+	it('preselects the group of the address as receiver', async () => {
+		const { findByRole } = renderTrialForm();
+
+		const select = await findByRole('combobox', { name: 'Empfänger' });
+
+		expect(select.textContent).toContain('Little Diamonds');
+	});
+
+	it('starts the message with the default text of a trial request', async () => {
+		const { findByDisplayValue } = renderTrialForm();
+
+		await expect(
+			findByDisplayValue('Hallo, ich möchte gern ein Probetraining machen.'),
+		).resolves.not.toBeNull();
+	});
+
+	it('starts the message with the text the editors set', async () => {
+		const { findByDisplayValue } = renderTrialForm('Hallo, wann darf ich vorbeikommen?');
+
+		await expect(findByDisplayValue('Hallo, wann darf ich vorbeikommen?')).resolves.not.toBeNull();
+	});
+
+	it('submits the path of the group, never an address', async () => {
+		mockedSendContactForm.mockResolvedValue({});
+		const { findByDisplayValue, findByRole, getByLabelText, getByRole, user } = renderTrialForm(
+			'Hallo, ich möchte gern ein Probetraining bei euch machen.',
+		);
+
+		await findByDisplayValue('Hallo, ich möchte gern ein Probetraining bei euch machen.');
+		await user.type(getByLabelText('Name'), 'Max Mustermann');
+		await user.type(getByLabelText('E-Mail'), 'max@mustermann.de');
+		await user.click(privacyCheckbox(getByRole));
+		await user.click(getByRole('button', { name: 'Kontaktiere uns' }));
+
+		await findByRole('heading', { name: 'Vielen Dank!' });
+
+		expect(mockedSendContactForm).toHaveBeenCalledExactlyOnceWith({
+			email: 'max@mustermann.de',
+			message: 'Hallo, ich möchte gern ein Probetraining bei euch machen.',
+			name: 'Max Mustermann',
+			privacy: true,
+			receiver: 'gruppe:tanzen/little-diamonds',
+		});
+	});
+
+	it('offers the group next to the receivers of the contact page', async () => {
+		const { findByRole, getByRole, user } = renderTrialForm();
+
+		await user.click(getByRole('combobox', { name: 'Empfänger' }));
+		const listbox = await findByRole('listbox');
+
+		expect(within(listbox).getAllByRole('option')).toHaveLength(RECEIVERS.length + 1);
+		expect(getByRole('option', { name: 'Little Diamonds' })).not.toBeNull();
+		expect(getByRole('option', { name: 'Allgemeine Anfrage' })).not.toBeNull();
+	});
+
+	it('changes nothing for a path no group has', async () => {
+		globalThis.history.replaceState(null, '', '/kontakt?gruppe=tanzen/gibt-es-nicht');
+		const { findByRole, getByLabelText, getByRole, queryByRole, user } = renderTrialForm();
+
+		expect((getByLabelText('Nachricht') as HTMLTextAreaElement).value).toBe('');
+
+		await user.click(getByRole('combobox', { name: 'Empfänger' }));
+		await findByRole('option', { name: 'Allgemeine Anfrage' });
+
+		expect(queryByRole('option', { name: 'Little Diamonds' })).toBeNull();
+	});
+
+	it('keeps a message the visitor already wrote', async () => {
+		globalThis.history.replaceState(null, '', '/kontakt');
+		const { findByRole, getByLabelText, user } = renderTrialForm();
+
+		await user.type(getByLabelText('Nachricht'), VALID_MESSAGE);
+		act(() => {
+			globalThis.history.replaceState(null, '', '/kontakt?gruppe=tanzen/little-diamonds');
+			globalThis.dispatchEvent(new PopStateEvent('popstate'));
+		});
+
+		const select = await findByRole('combobox', { name: 'Empfänger' });
+
+		expect(select.textContent).toContain('Little Diamonds');
+		expect((getByLabelText('Nachricht') as HTMLTextAreaElement).value).toBe(VALID_MESSAGE);
 	});
 });

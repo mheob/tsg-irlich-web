@@ -29,6 +29,7 @@ import { getInternalHref } from '@/utils/links';
 import { getPageMetadata } from '@/utils/metadata';
 import { resolveNewsArticleRedirect } from '@/utils/news-redirect';
 import { getNewsArticleSchema } from '@/utils/structured-data';
+import { getTeamCardTargets } from '@/utils/team-card';
 import { getLastModified } from '@/utils/time';
 import { getBaseUrl } from '@/utils/url';
 
@@ -38,6 +39,7 @@ import { Categories } from './_sections/categories';
 import { Downloads } from './_sections/downloads';
 import { SocialMedia } from './_sections/social-media';
 import { Sponsors } from './_sections/sponsors';
+import { TeamCard } from './_sections/team-card';
 
 const IMAGE_SIZE = { height: 600, width: 1920 };
 const CONTENT_IMAGE_SIZE = { height: 450, width: 800 };
@@ -155,6 +157,16 @@ export default async function NewsArticlePage({
 			publishedAt: article.publishedAt,
 			title: article.title,
 		}),
+	);
+
+	// The slugs build the links of the team card and group its teams by department, so they must not
+	// carry the stega characters of draft mode; the titles keep them for the click-to-edit overlays.
+	const teamCardTargets = getTeamCardTargets(
+		article.teams.map((team) => ({
+			...team,
+			department: { ...team.department, slug: stegaClean(team.department.slug) },
+			slug: stegaClean(team.slug),
+		})),
 	);
 
 	return (
@@ -306,6 +318,7 @@ export default async function NewsArticlePage({
 				</article>
 
 				<aside className="pt-10 lg:pt-0 lg:pl-10">
+					<TeamCard className="mb-10" targets={teamCardTargets} texts={hero.teamCard} />
 					<Author article={article} />
 					<Categories article={article} />
 					<SocialMedia socialMedia={socialMedia} />

@@ -52,6 +52,8 @@ export default async function ContactPage() {
 				// The hero already heads the page with the same words; a second heading would only repeat it.
 				isTitleHeading={stegaClean(page.title) !== CONTACT_FORM_TITLE}
 				receiver={page.content.receiver}
+				trialGroups={page.trialGroups}
+				trialMessage={page.content.trialMessage}
 			/>
 			<ContactPersons {...page.content.contactPersonsSection} />
 			<Newsletter />

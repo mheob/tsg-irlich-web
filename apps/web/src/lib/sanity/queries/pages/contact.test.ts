@@ -8,4 +8,15 @@ describe('contact queries', () => {
 	it('hands the page the receivers without their addresses', () => {
 		expect(contactPageQuery).toContain('receiver[] { _key, name }');
 	});
+
+	// WEB-423: the same holds for the groups a trial button may name. Every group has an address, so
+	// one more field here would publish all of them with the contact page.
+	it('hands the page the trial groups with their path and title only', () => {
+		const projection = /"trialGroups":[^{]*\{(?<fields>[^}]*)\}/u.exec(contactPageQuery)?.groups
+			?.fields;
+
+		expect(projection?.replaceAll(/\s+/gu, ' ').trim()).toBe(
+			'"path": department->slug.current + "/" + slug.current, title,',
+		);
+	});
 });

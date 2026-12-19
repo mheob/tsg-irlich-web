@@ -60,6 +60,16 @@ function revalidateOfferRoutes(): void {
 	revalidatePath('/llms.txt');
 }
 
+/**
+ * The ways in to a group (WEB-423): every article may lead to a group or its department through its
+ * team card, and the contact form offers a group, addressed by the slug of its department, as the
+ * receiver of a trial request.
+ */
+function revalidateJoinRoutes(): void {
+	revalidateNewsArticles();
+	revalidatePath('/kontakt');
+}
+
 /** Every page of the archive, the later ones through the internal route the rewrite serves them from. */
 function revalidateEchoArchive(): void {
 	revalidatePath(ECHO_OVERVIEW_PATH);
@@ -91,6 +101,7 @@ const REVALIDATION_MAP: Record<string, RevalidateHandler> = {
 	department: () => {
 		revalidatePath('/');
 		revalidateOfferRoutes();
+		revalidateJoinRoutes();
 	},
 	departmentsPage: () => {
 		revalidatePath('/angebot');
@@ -115,6 +126,7 @@ const REVALIDATION_MAP: Record<string, RevalidateHandler> = {
 	group: () => {
 		revalidateOfferRoutes();
 		revalidatePath(VENUE_PAGE_PATH);
+		revalidateJoinRoutes();
 	},
 	// The groups page holds the content of every department page.
 	groupsPage: () => {

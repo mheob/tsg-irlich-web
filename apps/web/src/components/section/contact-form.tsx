@@ -15,8 +15,9 @@ import { SectionHeader } from '@/components/ui/section-header';
 import { SelectWithLabel } from '@/components/ui/select';
 import { TextareaWithLabel } from '@/components/ui/textarea';
 import { ErrorAlert, Form, FormField, SuccessAlert } from '@/components/with-logic/form';
-import { CONTACT_FORM_TITLE } from '@/constants/contact-form';
+import { CONTACT_FORM_ID, CONTACT_FORM_TITLE } from '@/constants/contact-form';
 import { useIsHydrated } from '@/hooks/use-is-hydrated';
+import { type ReceiverItem, useTrialReceiver } from '@/hooks/use-trial-receiver';
 import type { ContactFormData } from '@/lib/validations/contact-form';
 import { contactFormSchema, contactFormWithReceiverSchema } from '@/lib/validations/contact-form';
 import type { ResolvedImage } from '@/types/image.types';
@@ -27,13 +28,28 @@ import { PrivacyField } from '../with-logic/form/privacy-field';
 /** The receivers the contact page offers: a key and a name, never an address (WEB-410). */
 type ContactReceivers = NonNullable<ContactPageQueryResult>['content']['receiver'];
 
-function mapSelectItems(receiver?: ContactReceivers): { label: string; value: string }[] {
-	return (
+/** The groups a trial request may go to, a path and a title, never an address (WEB-423). */
+type TrialGroups = NonNullable<ContactPageQueryResult>['trialGroups'];
+
+/**
+ * Lists the receivers of the select: the group a trial button of a group page sent the visitor
+ * for, first, then the receivers of the contact page.
+ *
+ * @param receiver - The receivers of the contact page.
+ * @param trialReceiver - The group of the address, if it names one the page knows.
+ * @returns The items of the select.
+ */
+function mapSelectItems(
+	receiver: ContactReceivers | undefined,
+	trialReceiver: ReceiverItem | undefined,
+): ReceiverItem[] {
+	const items =
 		receiver?.map(({ _key, name }) => ({
 			label: name,
 			value: _key,
-		})) ?? []
-	);
+		})) ?? [];
+
+	return trialReceiver ? [trialReceiver, ...items] : items;
 }
 
 type SubmitResult = null | { error: string; success: false } | { success: true };
@@ -47,12 +63,21 @@ interface ContactFormProps {
 	 */
 	isTitleHeading?: boolean;
 	receiver?: ContactReceivers;
+	/**
+	 * The groups a trial button of a group page may name in the address (`?gruppe=<path>`). The
+	 * one it names becomes the preselected receiver; without one the form stays as it is.
+	 */
+	trialGroups?: TrialGroups;
+	/** The message a trial request starts with; empty falls back to the default. */
+	trialMessage?: null | string;
 }
 
 export function ContactForm({
 	images,
 	isTitleHeading = true,
 	receiver,
+	trialGroups,
+	trialMessage,
 }: Readonly<ContactFormProps>) {
 	const [large, medium, small] = images;
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,8 +85,9 @@ export function ContactForm({
 	const isHydrated = useIsHydrated();
 
 	const titleLevel = isTitleHeading ? 'h2' : 'div';
-	const selectItems = mapSelectItems(receiver);
-	const hasReceiverSelect = selectItems.length > 0;
+	// The receivers of the page decide whether picking one is mandatory. A group of a trial request
+	// is only known after hydration and is preselected anyway.
+	const hasPageReceivers = (receiver?.length ?? 0) > 0;
 
 	const form = useForm<ContactFormData>({
 		defaultValues: {
@@ -71,8 +97,12 @@ export function ContactForm({
 			privacy: undefined,
 			receiver: undefined,
 		},
-		resolver: zodResolver(hasReceiverSelect ? contactFormWithReceiverSchema : contactFormSchema),
+		resolver: zodResolver(hasPageReceivers ? contactFormWithReceiverSchema : contactFormSchema),
 	});
+
+	const trialReceiver = useTrialReceiver(form, trialGroups, trialMessage);
+	const selectItems = mapSelectItems(receiver, trialReceiver);
+	const hasReceiverSelect = selectItems.length > 0;
 
 	const onSubmit = async (values: ContactFormData) => {
 		setIsSubmitting(true);
@@ -118,7 +148,7 @@ export function ContactForm({
 	};
 
 	return (
-		<section className="md:bg-background-low-contrast md:py-32">
+		<section className="md:bg-background-low-contrast md:py-32" id={CONTACT_FORM_ID}>
 			<div className="container bg-background">
 				<div className="py-10 md:flex md:flex-row-reverse md:rounded-lg md:py-24">
 					{submitResult?.success ? (

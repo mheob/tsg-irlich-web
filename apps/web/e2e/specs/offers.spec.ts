@@ -1,4 +1,4 @@
-import { waitForPage } from '../support/navigation';
+import { openFirstDepartment, waitForPage } from '../support/navigation';
 import { expect, test } from '../support/test';
 
 test.describe('offers', () => {
@@ -71,5 +71,34 @@ test.describe('offers', () => {
 
 		await expect(question).toHaveAttribute('aria-expanded', 'true');
 		await expect(page.getByText(/Die Beiträge stehen auf der Seite/u)).toBeVisible();
+	});
+
+	test('requests a trial from a group page with the group preselected as receiver', async ({
+		page,
+	}) => {
+		await openFirstDepartment(page);
+		await page
+			.getByRole('main')
+			.getByRole('link', { name: /^Mehr über .* erfahren$/u })
+			.first()
+			.click();
+
+		await expect(page).toHaveURL(/\/angebot\/[^/]+\/[^/]+$/u);
+
+		await waitForPage(page);
+		const groupHeading = await page.getByRole('heading', { level: 1 }).textContent();
+		const groupName = groupHeading?.trim() ?? '';
+		const [, department, group] = new URL(page.url()).pathname.split('/').slice(1);
+
+		await expect(page.getByRole('heading', { level: 2, name: 'Probetraining' })).toBeVisible();
+
+		await page.getByRole('link', { name: 'Probetraining anfragen' }).click();
+
+		// The address names the group by its path, never by an address (WEB-410).
+		await expect(page).toHaveURL(`/kontakt?gruppe=${department}/${group}#kontaktformular`);
+		await expect(page.getByRole('combobox', { name: 'Empfänger' })).toContainText(groupName);
+		await expect(page.getByRole('textbox', { name: 'Nachricht' })).toHaveValue(
+			'Hallo, ich möchte gern ein Probetraining machen.',
+		);
 	});
 });

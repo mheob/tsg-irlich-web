@@ -111,6 +111,21 @@ describe('contact page', () => {
 			expect(form?.props.receiver).toStrictEqual([{ _key: 'board', name: 'Vorstand' }]);
 		});
 
+		it('offers the form the groups a trial request may go to and the message it starts with', async () => {
+			const trialGroups = [{ path: 'tanzen/little-diamonds', title: 'Little Diamonds' }];
+			const page = buildPage();
+			mockedFetch.mockResolvedValue({
+				...page,
+				content: { ...(page.content as object), trialMessage: 'Hallo, wann darf ich kommen?' },
+				trialGroups,
+			});
+
+			const form = findElement(await ContactPage(), ContactForm);
+
+			expect(form?.props.trialGroups).toStrictEqual(trialGroups);
+			expect(form?.props.trialMessage).toBe('Hallo, wann darf ich kommen?');
+		});
+
 		it('shows the contact images of the site settings next to the form', async () => {
 			mockPageWithSiteImages();
 
