@@ -60,9 +60,12 @@ const nextConfig: NextConfig = {
 	},
 	// pdf.js reads its WebAssembly decoders, fonts, CMaps and ICC profiles from disk at runtime,
 	// which output tracing cannot see. Without the decoders black-and-white scans render blank.
+	// The Vercel build of 18 December 2026 no longer matched the pnpm store glob, so the files are
+	// also taken through the workspace link of `@tsgi-web/pdf-pages`, which matches there.
 	outputFileTracingIncludes: {
 		'/api/echo/render': [
 			'../../node_modules/.pnpm/pdfjs-dist@*/node_modules/pdfjs-dist/{cmaps,iccs,standard_fonts,wasm}/**/*',
+			'../../packages/pdf-pages/node_modules/pdfjs-dist/{cmaps,iccs,standard_fonts,wasm}/**/*',
 		],
 	},
 	// The former address of a later page, `?seite=N`, goes to its path. Next.js carries the query
