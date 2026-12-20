@@ -57,7 +57,7 @@ describe('venue type labels', () => {
 		['hall-1', 'Einfeldhalle'],
 		['hall-2', 'Zweifeldhalle'],
 		['hall-3', 'Dreifeldhalle'],
-		['cinder', 'Aschenplatz'],
+		['cinder', 'Hartplatz'],
 		['grass', 'Rasenplatz'],
 		['hybrid', 'Hybridrasenplatz'],
 		['artificial-turf', 'Kunstrasenplatz'],
