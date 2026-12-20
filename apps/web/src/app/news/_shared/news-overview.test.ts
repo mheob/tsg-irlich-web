@@ -160,8 +160,8 @@ describe('news overview', () => {
 
 			const metadata = await getNewsOverviewMetadata(2);
 
-			expect(metadata.alternates?.canonical).toBe('/news?seite=2');
-			expect(metadata.openGraph).toMatchObject({ url: '/news?seite=2' });
+			expect(metadata.alternates?.canonical).toBe('/news/seite/2');
+			expect(metadata.openGraph).toMatchObject({ url: '/news/seite/2' });
 		});
 	});
 

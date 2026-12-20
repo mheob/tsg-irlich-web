@@ -10,8 +10,7 @@ import { getPaginatedPath } from '@/utils/pagination';
 
 /**
  * Builds the metadata of a page of a news category. `/news/[category]` is the first page, and
- * `/news/[category]/seite/[page]` serves the later ones, which are addressed as
- * `/news/<category>?seite=N`.
+ * `/news/[category]/seite/[page]` serves the later ones.
  *
  * @param categoryParameter - The category segment of the request.
  * @param currentPage - The page shown, from 1.

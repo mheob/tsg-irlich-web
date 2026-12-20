@@ -374,7 +374,7 @@ describe('the tsg-echo archive', () => {
 
 			const metadata = await getEchoArchiveMetadata(2);
 
-			expect(metadata.alternates?.canonical).toBe('/verein/echo?seite=2');
+			expect(metadata.alternates?.canonical).toBe('/verein/echo/seite/2');
 		});
 	});
 });

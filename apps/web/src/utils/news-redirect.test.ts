@@ -26,7 +26,7 @@ describe('news category redirect', () => {
 	});
 
 	it('keeps a later page under its public address', () => {
-		expect(resolveNewsCategoryRedirect('jedermaenner', 2)).toBe('/news/jedermaenner?seite=2');
+		expect(resolveNewsCategoryRedirect('jedermaenner', 2)).toBe('/news/jedermaenner/seite/2');
 	});
 
 	it('has no target when no category had the slug', () => {

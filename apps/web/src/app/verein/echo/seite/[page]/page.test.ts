@@ -29,7 +29,7 @@ describe('later page of the tsg-echo archive', () => {
 		expect(generateStaticParams()).toStrictEqual([]);
 	});
 
-	it('shows the page the rewrite passes on', async () => {
+	it('shows the page the route serves', async () => {
 		const page = await EchoArchiveLaterPage(routeProps('2'));
 
 		expect(page.type).toBe(EchoArchive);

@@ -33,7 +33,7 @@ describe('later page of a news category', () => {
 		expect(generateStaticParams()).toStrictEqual([]);
 	});
 
-	it('shows the page of the category the rewrite passes on', async () => {
+	it('shows the page of the category the route serves', async () => {
 		const page = await NewsCategoryLaterPage(routeProps('2'));
 
 		expect(page.type).toBe(NewsCategory);

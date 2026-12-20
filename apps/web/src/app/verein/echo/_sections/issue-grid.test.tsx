@@ -55,7 +55,7 @@ describe('the issue grid', () => {
 		);
 
 		expect(getByRole('link', { name: 'Nächste Seite' }).getAttribute('href')).toBe(
-			'/verein/echo?seite=2',
+			'/verein/echo/seite/2',
 		);
 		expect(getByText('Ausgaben 2–13 von 14')).not.toBeNull();
 	});

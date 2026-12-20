@@ -7,8 +7,8 @@ import { NewsOverview } from '../../_shared/news-overview';
 import { getNewsOverviewMetadata } from '../../_shared/news-overview-metadata';
 
 /*
- * The later pages of the news overview. Their address is `/news?seite=N`, which `next.config.ts`
- * rewrites to this route; a request for this path itself is redirected there.
+ * The later pages of the news overview, at `/news/seite/N`. `next.config.ts` redirects the former
+ * address, `/news?seite=N`, here.
  */
 
 /**

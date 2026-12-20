@@ -40,7 +40,7 @@ describe('the page number in the internal segment of a cached overview', () => {
 		expect(getLaterPageNumber(segment)).toBe(pageNumber);
 	});
 
-	// The overview itself is the first page, and the rewrite passes no other spelling on.
+	// The overview itself is the first page, and the route serves no other spelling.
 	it.each(['1', '0', '02', '2.5', '-2', 'abc', '', '99999999999999999999'])(
 		'names no later page for %j',
 		(segment) => {
@@ -67,12 +67,12 @@ describe('the path of an overview behind its internal page segment', () => {
 });
 
 describe('the canonical path of a paginated overview page', () => {
-	it('drops the parameter on the first page', () => {
+	it('is the overview itself on the first page', () => {
 		expect(getPaginatedPath('/news', 1)).toBe('/news');
 	});
 
 	it('points every later page at itself', () => {
-		expect(getPaginatedPath('/news/fussball', 2)).toBe('/news/fussball?seite=2');
+		expect(getPaginatedPath('/news/fussball', 2)).toBe('/news/fussball/seite/2');
 	});
 
 	it('keeps the query string of a path and appends the page to it', () => {

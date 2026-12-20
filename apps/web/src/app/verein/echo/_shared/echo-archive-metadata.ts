@@ -8,7 +8,7 @@ import { getArchiveHeroImage, getArchivePage } from './archive-data';
 
 /**
  * Builds the metadata of a page of the TSG-Echo archive. `/verein/echo` is the first page, and
- * `/verein/echo/seite/[page]` serves the later ones, which are addressed as `/verein/echo?seite=N`.
+ * `/verein/echo/seite/[page]` serves the later ones.
  *
  * @param currentPage - The page shown, from 1.
  * @returns The metadata, empty without the archive document.

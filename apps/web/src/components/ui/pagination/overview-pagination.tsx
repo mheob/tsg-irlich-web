@@ -15,7 +15,7 @@ import {
 /**
  * The page links of a paginated overview, with the range of items the page shows above them.
  *
- * Every link points at the canonical path of its page, so the first page goes without `?seite=`.
+ * Every link points at the canonical path of its page, so the first page is the overview itself and a later one lives under `/seite/N`.
  * The scroll position stays where it is when paging, as it did with the arrows before.
  *
  * @param props - The pagination's props.

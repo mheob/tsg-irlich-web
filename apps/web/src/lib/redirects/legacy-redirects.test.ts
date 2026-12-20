@@ -20,13 +20,19 @@ interface Matcher {
 	match: (pathname: string) => false | Record<string, string | string[]>;
 }
 
-/** Every redirect of the app, in the order `next.config.ts` lists them, compiled as Next.js does. */
+/**
+ * Every redirect of the app that depends on the path alone, in the order `next.config.ts` lists them,
+ * compiled as Next.js does. One that also asks for a query parameter (`?seite=N`) is left out: its
+ * destination needs the parameter, which a path does not have.
+ */
 const matchers: Promise<Matcher[]> = (async () => {
 	const redirects = (await nextConfig.redirects?.()) ?? [];
-	return redirects.map(({ destination, source }) => ({
-		destination,
-		match: getPathMatch(source, { removeUnnamedParams: true, strict: true }),
-	}));
+	return redirects
+		.filter(({ has }) => has === undefined)
+		.map(({ destination, source }) => ({
+			destination,
+			match: getPathMatch(source, { removeUnnamedParams: true, strict: true }),
+		}));
 })();
 
 /**

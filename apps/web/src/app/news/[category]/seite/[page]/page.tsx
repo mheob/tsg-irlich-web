@@ -7,8 +7,8 @@ import { NewsCategory } from '../../../_shared/news-category';
 import { getNewsCategoryMetadata } from '../../../_shared/news-category-metadata';
 
 /*
- * The later pages of a category. Their address is `/news/<category>?seite=N`, which
- * `next.config.ts` rewrites to this route; a request for this path itself is redirected there.
+ * The later pages of a category, at `/news/<category>/seite/N`. `next.config.ts` redirects the
+ * former address, `/news/<category>?seite=N`, here.
  */
 
 /**

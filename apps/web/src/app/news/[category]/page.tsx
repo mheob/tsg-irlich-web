@@ -4,8 +4,8 @@ import { NewsCategory } from '../_shared/news-category';
 import { getNewsCategoryMetadata } from '../_shared/news-category-metadata';
 
 /*
- * The first page of a category. It reads no search parameters, so it is cached; `next.config.ts`
- * rewrites `/news/<category>?seite=N` to `seite/[page]`, which serves the later pages.
+ * The first page of a category. It reads no search parameters, so it is cached; `seite/[page]`
+ * serves the later pages under their own path.
  */
 
 /**
