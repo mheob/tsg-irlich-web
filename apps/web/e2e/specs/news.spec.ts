@@ -109,6 +109,25 @@ test.describe('news', () => {
 		expect(response.headers().location).toBe('/news/seite/2?seite=2');
 	});
 
+	// WEB-461: paging must not move the links away from the pointer, however tall the page above is.
+	test('keeps the pagination where it is in the window when paging', async ({ page }) => {
+		await page.goto('/news');
+		await waitForPage(page);
+
+		const pagination = page.getByRole('navigation', { name: 'Seiten' });
+		await pagination.scrollIntoViewIfNeeded();
+		const before = await pagination.boundingBox();
+
+		await pagination.getByRole('link', { name: 'Seite 2' }).click();
+
+		await expect(page).toHaveURL('/news/seite/2');
+		await expect(page.getByText(/^Artikel 10–15 von \d+$/u)).toBeVisible();
+
+		const after = await pagination.boundingBox();
+
+		expect(after?.y).toBeCloseTo(before?.y ?? Number.NaN, 0);
+	});
+
 	// WEB-462: once a cached route has expired, Next.js predicts the route from the path alone. A
 	// later page must then still show its own content.
 	test('keeps showing the page that was clicked after the cache expired', async ({ page }) => {

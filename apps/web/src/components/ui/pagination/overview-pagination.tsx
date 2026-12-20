@@ -11,12 +11,15 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from './pagination';
+import { PaginationAnchor } from './pagination-anchor';
 
 /**
  * The page links of a paginated overview, with the range of items the page shows above them.
  *
- * Every link points at the canonical path of its page, so the first page is the overview itself and a later one lives under `/seite/N`.
- * The scroll position stays where it is when paging, as it did with the arrows before.
+ * Every link points at the canonical path of its page, so the first page is the overview itself and a
+ * later one lives under `/seite/N`.
+ * Paging does not scroll to the top, and `PaginationAnchor` keeps the links where they are in the
+ * window when the content above them changes its height (WEB-461).
  *
  * @param props - The pagination's props.
  * @param props.basePath - The path of the overview.
@@ -49,7 +52,7 @@ function OverviewPagination({
 		currentPage < pageCount ? getPaginatedPath(basePath, currentPage + 1) : undefined;
 
 	return (
-		<div className={cn('flex flex-col items-center gap-4', className)}>
+		<PaginationAnchor className={cn('flex flex-col items-center gap-4', className)}>
 			<p className="text-sm text-muted-foreground md:text-base">
 				{`${itemLabel} ${firstItem}–${lastItem} von ${totalItems}`}
 			</p>
@@ -82,7 +85,7 @@ function OverviewPagination({
 					</PaginationItem>
 				</PaginationContent>
 			</Pagination>
-		</div>
+		</PaginationAnchor>
 	);
 }
 
