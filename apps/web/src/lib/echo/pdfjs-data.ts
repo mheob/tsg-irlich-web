@@ -8,18 +8,36 @@ import type { RenderedPage } from '@tsgi-web/pdf-pages';
 /**
  * Finds the pdfjs-dist package whose data files pdf.js reads at runtime. A Next.js bundle cannot
  * resolve the package by name, so the path is built from the working directory, which is the app
- * directory both locally and on Vercel: the pnpm store of the monorepo sits two levels above it,
- * and `outputFileTracingIncludes` in `next.config.ts` ships the files from exactly there.
+ * directory both locally and on Vercel. The pnpm store sits in one of two places: two levels above
+ * the app in the monorepo (locally and in the Vercel deploys until December 2026), or inside the
+ * app directory, where the Vercel build of 18 December 2026 put it (`/var/task/apps/web/node_modules`).
+ * `outputFileTracingIncludes` in `next.config.ts` ships the files from the monorepo store, and the
+ * deploy keeps them in whichever store it uses, so both are tried.
  *
  * @param appDir - The app directory, `apps/web`.
  * @returns The pdfjs-dist directory. `renderPdfPages` fails with this path when it is wrong.
  */
 async function findPdfjsDataDir(appDir: string = process.cwd()): Promise<string> {
-	const store = path.join(appDir, '..', '..', 'node_modules', '.pnpm');
 	const name = `pdfjs-dist@${PDFJS_VERSION}`;
-	const entries = await readdir(store).catch((): string[] => []);
-	const entry = entries.find((candidate) => candidate === name || candidate.startsWith(`${name}_`));
-	return path.join(store, entry ?? name, 'node_modules', 'pdfjs-dist');
+	const stores = [
+		path.join(appDir, '..', '..', 'node_modules', '.pnpm'),
+		path.join(appDir, 'node_modules', '.pnpm'),
+	];
+	const listings = await Promise.all(
+		stores.map(async (store) => ({
+			entries: await readdir(store).catch((): string[] => []),
+			store,
+		})),
+	);
+	for (const { entries, store } of listings) {
+		const entry = entries.find(
+			(candidate) => candidate === name || candidate.startsWith(`${name}_`),
+		);
+		if (entry) {
+			return path.join(store, entry, 'node_modules', 'pdfjs-dist');
+		}
+	}
+	return path.join(stores[0] ?? appDir, name, 'node_modules', 'pdfjs-dist');
 }
 
 /**

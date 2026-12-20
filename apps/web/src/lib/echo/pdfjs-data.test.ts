@@ -44,6 +44,29 @@ describe('pdf.js data directory', () => {
 		);
 	});
 
+	it('finds the store inside the app directory when the monorepo has none', async () => {
+		root = await mkdtemp(path.join(os.tmpdir(), 'pdfjs-data-'));
+		const app = path.join(root, 'apps', 'web');
+		const entry = `pdfjs-dist@${PDFJS_VERSION}`;
+		await mkdir(path.join(app, 'node_modules', '.pnpm', entry), { recursive: true });
+
+		await expect(findPdfjsDataDir(app)).resolves.toBe(
+			path.join(app, 'node_modules', '.pnpm', entry, 'node_modules', 'pdfjs-dist'),
+		);
+	});
+
+	it('prefers the monorepo store when both stores carry the package', async () => {
+		root = await mkdtemp(path.join(os.tmpdir(), 'pdfjs-data-'));
+		const app = path.join(root, 'apps', 'web');
+		const entry = `pdfjs-dist@${PDFJS_VERSION}`;
+		await mkdir(path.join(root, 'node_modules', '.pnpm', entry), { recursive: true });
+		await mkdir(path.join(app, 'node_modules', '.pnpm', entry), { recursive: true });
+
+		await expect(findPdfjsDataDir(app)).resolves.toBe(
+			path.join(root, 'node_modules', '.pnpm', entry, 'node_modules', 'pdfjs-dist'),
+		);
+	});
+
 	// The renderer checks the directory and fails the run with this path in its message.
 	it('names the expected directory when the store is missing', async () => {
 		root = await mkdtemp(path.join(os.tmpdir(), 'pdfjs-data-'));
