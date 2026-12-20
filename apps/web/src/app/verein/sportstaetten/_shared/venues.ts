@@ -15,7 +15,7 @@ const WEEKDAYS = [
 
 const TYPE_LABELS: Record<VenueType, string> = {
 	'artificial-turf': 'Kunstrasenplatz',
-	cinder: 'Aschenplatz',
+	cinder: 'Hartplatz',
 	clubhouse: 'Vereinsheim',
 	grass: 'Rasenplatz',
 	'hall-1': 'Einfeldhalle',

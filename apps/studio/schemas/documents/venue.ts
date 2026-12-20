@@ -59,7 +59,7 @@ const venue = defineType({
 					{ title: 'Sporthalle (1 Feld)', value: 'hall-1' },
 					{ title: 'Sporthalle (2 Felder)', value: 'hall-2' },
 					{ title: 'Sporthalle (3 Felder)', value: 'hall-3' },
-					{ title: 'Aschenplatz', value: 'cinder' },
+					{ title: 'Hartplatz', value: 'cinder' },
 					{ title: 'Hybridrasenplatz', value: 'hybrid' },
 					{ title: 'Kunstrasenplatz', value: 'artificial-turf' },
 					{ title: 'Rasenplatz', value: 'grass' },

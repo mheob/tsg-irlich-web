@@ -55,7 +55,7 @@ describe('home venue', () => {
 	it('shows the kind, the name and the whole description', () => {
 		renderWithUser(<HomeVenue venue={venue()} />);
 
-		expect(screen.getByText('Aschenplatz')).not.toBeNull();
+		expect(screen.getByText('Hartplatz')).not.toBeNull();
 		expect(screen.getByRole('heading', { level: 3, name: 'Pappelstadion' })).not.toBeNull();
 		expect(screen.getByText('Seit Jahrzehnten unsere Heimat.')).not.toBeNull();
 		expect(screen.getByText('Mit Flutlicht und Vereinsheim.')).not.toBeNull();
