@@ -7,8 +7,8 @@ import { EchoArchive } from '../../_shared/echo-archive';
 import { getEchoArchiveMetadata } from '../../_shared/echo-archive-metadata';
 
 /*
- * The later pages of the archive. Their address is `/verein/echo?seite=N`, which `next.config.ts`
- * rewrites to this route; a request for this path itself is redirected there.
+ * The later pages of the archive, at `/verein/echo/seite/N`. `next.config.ts` redirects the former
+ * address, `/verein/echo?seite=N`, here.
  */
 
 /**

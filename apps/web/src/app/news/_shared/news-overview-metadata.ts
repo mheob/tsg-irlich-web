@@ -7,7 +7,7 @@ import { getPaginatedPath } from '@/utils/pagination';
 
 /**
  * Builds the metadata of a page of the news overview. `/news` is the first page, and
- * `/news/seite/[page]` serves the later ones, which are addressed as `/news?seite=N`.
+ * `/news/seite/[page]` serves the later ones.
  *
  * @param currentPage - The page shown, from 1.
  * @returns The metadata, empty without the overview document.

@@ -52,9 +52,9 @@ describe('overview pagination', () => {
 		const { getByRole } = renderWithUser(<OverviewPagination {...NEWS} currentPage={2} />);
 
 		expect(getByRole('link', { name: 'Seite 1' }).getAttribute('href')).toBe('/news');
-		expect(getByRole('link', { name: 'Seite 3' }).getAttribute('href')).toBe('/news?seite=3');
+		expect(getByRole('link', { name: 'Seite 3' }).getAttribute('href')).toBe('/news/seite/3');
 		expect(getByRole('link', { name: 'Vorherige Seite' }).getAttribute('href')).toBe('/news');
-		expect(getByRole('link', { name: 'Nächste Seite' }).getAttribute('href')).toBe('/news?seite=3');
+		expect(getByRole('link', { name: 'Nächste Seite' }).getAttribute('href')).toBe('/news/seite/3');
 	});
 
 	// The arrow at an end stays visible, faded, so the bar keeps its width. Assistive technology
@@ -65,7 +65,7 @@ describe('overview pagination', () => {
 		);
 
 		expect(queryByRole('link', { name: 'Vorherige Seite' })).toBeNull();
-		expect(getByRole('link', { name: 'Nächste Seite' }).getAttribute('href')).toBe('/news?seite=2');
+		expect(getByRole('link', { name: 'Nächste Seite' }).getAttribute('href')).toBe('/news/seite/2');
 		// Pages 1 to 5, the last page and the next one.
 		expect(getAllByRole('listitem')).toHaveLength(7);
 	});
@@ -77,7 +77,7 @@ describe('overview pagination', () => {
 
 		expect(queryByRole('link', { name: 'Nächste Seite' })).toBeNull();
 		expect(getByRole('link', { name: 'Vorherige Seite' }).getAttribute('href')).toBe(
-			'/news?seite=31',
+			'/news/seite/31',
 		);
 		// The previous page, the first page and pages 28 to 32.
 		expect(getAllByRole('listitem')).toHaveLength(7);

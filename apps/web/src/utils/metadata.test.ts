@@ -206,7 +206,7 @@ describe('page metadata', () => {
 	it('names a later page of a paginated overview in its title', async () => {
 		const { getPageMetadata } = await loadMetadata();
 
-		const metadata = getPageMetadata({ pageNumber: 2, path: '/news?seite=2', title: 'Aktuelles' });
+		const metadata = getPageMetadata({ pageNumber: 2, path: '/news/seite/2', title: 'Aktuelles' });
 
 		expect(metadata.title).toBe('Aktuelles – Seite 2');
 		expect(metadata.openGraph?.title).toBe('Aktuelles – Seite 2');
@@ -218,7 +218,7 @@ describe('page metadata', () => {
 		const metadata = getPageMetadata({
 			meta: { metaTitle: 'Neuigkeiten der TSG Irlich' },
 			pageNumber: 3,
-			path: '/news?seite=3',
+			path: '/news/seite/3',
 		});
 
 		expect(metadata.title).toStrictEqual({ absolute: 'Neuigkeiten der TSG Irlich – Seite 3' });

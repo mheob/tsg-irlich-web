@@ -130,7 +130,7 @@ vercel --prod
 
 The route [`apps/web/src/app/api/revalidate/route.ts`](apps/web/src/app/api/revalidate/route.ts) automatically revalidates:
 
-- **News** (`_type: "news.article"`, `"news.category"`): `/news`, every category page `/news/[category]` and article `/news/[category]/[slug]`, the group pages, which show the latest articles of their category, and `/sitemap.xml`, which lists every article and category. The later pages of the overview and the categories (`?seite=N`) are cached under the internal routes `next.config.ts` rewrites them to, `/news/seite/[page]` and `/news/[category]/seite/[page]`, and only those paths reach them, so every handler that revalidates an overview names them too (WEB-415)
+- **News** (`_type: "news.article"`, `"news.category"`): `/news`, every category page `/news/[category]` and article `/news/[category]/[slug]`, the group pages, which show the latest articles of their category, and `/sitemap.xml`, which lists every article and category. The later pages of the overview and the categories are cached under their own routes, `/news/seite/[page]` and `/news/[category]/seite/[page]`, and only those paths reach them, so every handler that revalidates an overview names them too (WEB-415)
 - **Category pages** (`_type: "newsOverviewCategory"`, their texts and contact persons): every page of every category
 - **Article hero** (`_type: "news-article-page"`): every article
 - **Sponsors** (`_type: "sponsors"`): the home page, every article and the partner page `/verein/partner`

@@ -20,7 +20,7 @@ function resolveNewsArticleRedirect(match: NewsArticleRedirectQueryResult): stri
 
 /**
  * Picks the address a former category slug redirects to. A later page stays the same page, under
- * its public address (`?seite=N`), never under the internal route it was rendered from.
+ * its own path (`/seite/N`).
  *
  * @param currentSlug - The slug `newsCategoryRedirectQuery` found, or `null` when it found none.
  * @param currentPage - The page that was asked for, from 1.

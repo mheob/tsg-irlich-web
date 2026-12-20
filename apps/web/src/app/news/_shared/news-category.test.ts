@@ -196,7 +196,7 @@ describe('news category', () => {
 			]);
 
 			expect(firstPage.alternates?.canonical).toBe('/news/vereinsleben');
-			expect(secondPage.alternates?.canonical).toBe('/news/vereinsleben?seite=2');
+			expect(secondPage.alternates?.canonical).toBe('/news/vereinsleben/seite/2');
 		});
 
 		it('looks the category up by its slug without stega encoding', async () => {
@@ -248,7 +248,7 @@ describe('news category', () => {
 
 				await expect(NewsCategory(categoryPage(3))).rejects.toThrow('NEXT_REDIRECT');
 				expect(vi.mocked(permanentRedirect)).toHaveBeenCalledExactlyOnceWith(
-					'/news/vereinsleben-neu?seite=3',
+					'/news/vereinsleben-neu/seite/3',
 				);
 			});
 

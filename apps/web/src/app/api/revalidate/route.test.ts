@@ -112,8 +112,7 @@ describe('sanity revalidation webhook', () => {
 		expect(revalidatedPaths()).toStrictEqual(expected);
 	});
 
-	// WEB-415: the later pages are cached under the internal route `next.config.ts` rewrites
-	// `?seite=N` to, and only that route reaches them.
+	// WEB-415: the later pages are cached under their own route, and only that route reaches them.
 	// The pages of the issues show the hero image of the archive's document.
 	it('revalidates every page of the archive and of its issues for its own document', async () => {
 		mockedParseBody.mockResolvedValue(parsed({ _type: 'echoOverview' }));

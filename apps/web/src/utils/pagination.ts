@@ -11,25 +11,26 @@ function getPageNumber(page?: string | string[]): number {
 }
 
 /**
- * The folder of the internal route that serves the later pages of a cached overview. `next.config.ts`
- * rewrites `/news?seite=2` to `/news/seite/2`, which is cached like any static page, unlike a page
- * that reads its search parameters. The public address keeps the parameter.
+ * The folder of the route that serves the later pages of a cached overview, `/news/seite/2`. It is
+ * cached like any static page, unlike a page that reads its search parameters. The address of the page
+ * is that path, so the router of Next.js, which predicts a route from its path alone, finds the right
+ * one (WEB-462). `next.config.ts` redirects the old `?seite=2` to it.
  */
 const PAGE_SEGMENT = 'seite';
 
-/** A whole number without leading zeros, the only spelling the rewrite passes on. */
+/** A whole number without leading zeros, the only spelling of a page number the routes serve. */
 const LATER_PAGE_PATTERN = /^[1-9]\d*$/u;
 
 /** The internal page segment at the end of a path, `/seite/<n>`. */
 const PAGE_SEGMENT_SUFFIX = new RegExp(String.raw`/${PAGE_SEGMENT}/[1-9]\d*$`, 'u');
 
 /**
- * Reads the page number from the internal page segment of a cached overview.
+ * Reads the page number from the page segment of a cached overview.
  *
  * Only the later pages come through it: the first page is the overview itself, and a number in
- * another spelling (`02`, `2.5`) is no address the rewrite produces.
+ * another spelling (`02`, `2.5`) is no address the links produce.
  *
- * @param segment - The `[page]` segment of the internal route.
+ * @param segment - The `[page]` segment of the route.
  * @returns The page number, or `undefined` when the segment names no later page.
  */
 function getLaterPageNumber(segment: string): number | undefined {
@@ -42,11 +43,8 @@ function getLaterPageNumber(segment: string): number | undefined {
 }
 
 /**
- * Turns the path of the internal route that serves a later page back into the overview's path.
- *
- * A prerendered page knows the path it was rendered for (`/news/seite/2`), while the browser shows the
- * address it asked for (`/news?seite=2`). What the page derives from its path has to come out the same
- * for both, or the hydration fails.
+ * Turns the path of a later page back into the overview's path, for the breadcrumb trail, which has
+ * no entry for the page.
  *
  * @param pathname - A path, possibly ending in the internal page segment.
  * @returns The path without that segment.
@@ -58,9 +56,10 @@ function getOverviewPath(pathname: string): string {
 /**
  * Builds the canonical path of a page of a paginated overview.
  *
- * Every page points at itself, since each one lists different articles. The first page drops the
- * parameter, so it shares its canonical URL with the plain overview link. A path that has a query
- * string already (`/suche?q=Tanzen`) keeps it and gets the page appended.
+ * Every page points at itself, since each one lists different articles. A later page of a cached
+ * overview has a path of its own (`/news/seite/2`), the first page is the overview itself. A path that
+ * has a query string already (`/suche?q=Tanzen`) is a page that reads it: it keeps the string and gets
+ * `seite=N` appended.
  *
  * @param path - The path of the overview, with its query string if it has one.
  * @param pageNumber - The page number.
@@ -71,7 +70,11 @@ function getPaginatedPath(path: string, pageNumber: number): string {
 		return path;
 	}
 
-	return `${path}${path.includes('?') ? '&' : '?'}seite=${pageNumber}`;
+	if (path.includes('?')) {
+		return `${path}&${PAGE_SEGMENT}=${pageNumber}`;
+	}
+
+	return `${path}/${PAGE_SEGMENT}/${pageNumber}`;
 }
 
 /**

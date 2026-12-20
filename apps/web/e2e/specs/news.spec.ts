@@ -74,20 +74,20 @@ test.describe('news', () => {
 		);
 		await expect(pagination.getByRole('link', { name: 'Nächste Seite' })).toHaveAttribute(
 			'href',
-			'/news?seite=2',
+			'/news/seite/2',
 		);
 		await expect(pagination.getByRole('link', { name: 'Vorherige Seite' })).toHaveCount(0);
 	});
 
-	// WEB-415: a later page keeps its address, while `next.config.ts` serves it from an internal route
-	// that can be cached. Page 2 is the only later page the fixtures hold.
+	// WEB-415, WEB-462: a later page has a path of its own and is cached like any static page. Page 2
+	// is the only later page the fixtures hold.
 	test('serves a later page of the overview under its own address', async ({ page }) => {
-		await page.goto('/news?seite=2');
+		await page.goto('/news/seite/2');
 		await waitForPage(page);
 
 		const pagination = page.getByRole('navigation', { name: 'Seiten' });
 
-		await expect(page).toHaveURL('/news?seite=2');
+		await expect(page).toHaveURL('/news/seite/2');
 		await expect(page.getByText(/^Artikel 10–15 von \d+$/u)).toBeVisible();
 		await expect(pagination.getByRole('link', { name: 'Seite 2' })).toHaveAttribute(
 			'aria-current',
@@ -95,19 +95,52 @@ test.describe('news', () => {
 		);
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 			'href',
-			/\/news\?seite=2$/u,
+			/\/news\/seite\/2$/u,
 		);
-		// The trail is the overview's: the internal route must not show through.
+		// The trail is the overview's: the page segment must not show through.
 		await expect(page.getByRole('navigation', { name: 'breadcrumb' })).not.toContainText('Seite');
 	});
 
-	test('sends a request for the internal route of a later page to its address', async ({
-		page,
-	}) => {
-		const response = await page.request.get('/news/seite/2', { maxRedirects: 0 });
+	test('sends the former address of a later page to its path', async ({ page }) => {
+		const response = await page.request.get('/news?seite=2', { maxRedirects: 0 });
 
 		expect(response.status()).toBe(308);
-		expect(response.headers().location).toBe('/news?seite=2');
+		// Next.js carries the query string over; the page ignores it.
+		expect(response.headers().location).toBe('/news/seite/2?seite=2');
+	});
+
+	// WEB-461: paging must not move the links away from the pointer, however tall the page above is.
+	test('keeps the pagination where it is in the window when paging', async ({ page }) => {
+		await page.goto('/news');
+		await waitForPage(page);
+
+		const pagination = page.getByRole('navigation', { name: 'Seiten' });
+		await pagination.scrollIntoViewIfNeeded();
+		const before = await pagination.boundingBox();
+
+		await pagination.getByRole('link', { name: 'Seite 2' }).click();
+
+		await expect(page).toHaveURL('/news/seite/2');
+		await expect(page.getByText(/^Artikel 10–15 von \d+$/u)).toBeVisible();
+
+		const after = await pagination.boundingBox();
+
+		expect(after?.y).toBeCloseTo(before?.y ?? Number.NaN, 0);
+	});
+
+	// WEB-462: once a cached route has expired, Next.js predicts the route from the path alone. A
+	// later page must then still show its own content.
+	test('keeps showing the page that was clicked after the cache expired', async ({ page }) => {
+		await page.clock.install();
+		await page.goto('/news');
+		await waitForPage(page);
+		await page.clock.fastForward('06:00');
+
+		const pagination = page.getByRole('navigation', { name: 'Seiten' });
+		await pagination.getByRole('link', { name: 'Seite 2' }).click();
+
+		await expect(page).toHaveURL('/news/seite/2');
+		await expect(page.getByText(/^Artikel 10–15 von \d+$/u)).toBeVisible();
 	});
 
 	// WEB-415: an article rendered under any category segment, and the cache would have kept a copy for
