@@ -9,7 +9,7 @@ import './latin-ext.css';
  * mirror Google's CSS: one variable file per weight, and the `latin` range, repeated because
  * `next/font` only takes literals. The `latin-ext` faces in `latin-ext.css` join these families by
  * the names `next/font/local` derives from the variable names below, so renaming a variable means
- * renaming it there too. See "Fonts" in `apps/web/AGENTS.md`.
+ * renaming it there too. See "Fonts" in `docs/agents/web/layout.md`.
  *
  * They sit in a module of their own because two documents load them: the root layout and
  * `global-error.tsx`, which replaces the layout when the layout itself fails.
