@@ -36,7 +36,7 @@ test.describe('partner page', () => {
 		await expect(tile).toHaveAttribute('target', '_blank');
 	});
 
-	// The recorded dataset turned one sponsor into one without website (`apps/web/AGENTS.md`,
+	// The recorded dataset turned one sponsor into one without website (`docs/agents/web/testing.md`,
 	// „Fixtures“), so the tile that only shows a logo and a name is part of the page.
 	test('shows a sponsor without website as a tile without link', async ({ page }) => {
 		const tile = page.getByRole('listitem').filter({ hasText: 'Ingo Jann' });

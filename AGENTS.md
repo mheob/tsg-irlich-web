@@ -2,7 +2,7 @@
 
 Guidance for coding agents in this repository. It is the TSG Irlich website: a Next.js frontend and a Sanity Studio for a German sports club, in a pnpm and Turbo monorepo (`apps/web`, `apps/studio`, `packages/email`, `packages/pdf-pages`, `packages/shared`).
 
-Each app carries its own guide with the details that only apply there:
+Each app carries its own guide with the details that only apply there. The guide stays short and points to area files in `docs/agents/web/` and `docs/agents/studio/`; put new area detail there.
 
 - [`apps/web/AGENTS.md`](apps/web/AGENTS.md) — routes, data fetching, preview, forms
 - [`apps/studio/AGENTS.md`](apps/studio/AGENTS.md) — schemas, desk structure, presentation tool
@@ -50,7 +50,7 @@ pnpm run cve                  # cve-lite audit
 
 - `defineField()` for every field, `defineType()` for every type; `defineField`, `defineType`, `defineArrayMember` come from `sanity`. Icons from `react-icons/ri` or `@sanity/icons`. Titles and descriptions are German, for the editors. Follow the existing schema folder structure.
 - Every GROQ query is exported as a constant from `defineQuery` (`next-sanity`), camelCase with the suffix `Query`. Do not expand images unless explicitly needed. Reusable fragments are plain `/* groq */` template strings in `apps/web/src/lib/sanity/queries/index.ts`.
-- The news, department and group routes are previewable through draft mode and the studio's presentation tool; the site search reads `searchPage`, `searchTerms` and `searchSite()`. Read both app guides before touching either.
+- The news, department and group routes are previewable through draft mode and the studio's presentation tool; the site search reads `searchPage`, `searchTerms` and `searchSite()`. Read both app guides and the area files they point to before touching either.
 
 ## Where the details live
 
