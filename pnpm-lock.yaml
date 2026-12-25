@@ -213,9 +213,6 @@ catalogs:
     '@mheob/oxlint-config':
       specifier: ^4.1.3
       version: 4.1.3
-    '@mheob/tsconfig':
-      specifier: ^3.0.2
-      version: 3.0.2
     '@napi-rs/canvas':
       specifier: ^1.2.1
       version: 1.2.1
@@ -426,9 +423,6 @@ importers:
       '@mheob/oxlint-config':
         specifier: 'catalog:'
         version: 4.1.3(eslint-plugin-better-tailwindcss@4.12.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.4.0))(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(supports-color@8.1.1)(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tailwindcss@4.3.5)(typescript@7.1.2))(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.4.0))(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(supports-color@8.1.1)(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))
-      '@mheob/tsconfig':
-        specifier: 'catalog:'
-        version: 3.0.2
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -739,9 +733,6 @@ importers:
         specifier: 'catalog:'
         version: 6.5.438
     devDependencies:
-      '@mheob/tsconfig':
-        specifier: 'catalog:'
-        version: 3.0.2
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -776,9 +767,6 @@ importers:
         specifier: 'catalog:'
         version: 3.7.3
     devDependencies:
-      '@mheob/tsconfig':
-        specifier: 'catalog:'
-        version: 3.0.2
       '@testing-library/react':
         specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1572,9 +1560,6 @@ packages:
 
   '@codemirror/language@6.13.1':
     resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
-
-  '@codemirror/lint@6.9.7':
-    resolution: {integrity: sha512-28/+iWLYxKxsvGYhSYL7zaCZqLz5+FFFDq9tVsvGv9kv8RY4fFAchJ5WX9M3YrrRlTIsECjsXPqeNgnSmNP2dg==}
 
   '@codemirror/lint@6.9.8':
     resolution: {integrity: sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==}
@@ -2675,9 +2660,6 @@ packages:
         optional: true
       oxlint-tsgolint:
         optional: true
-
-  '@mheob/tsconfig@3.0.2':
-    resolution: {integrity: sha512-5gTzW+6Ua7441jSp8KKVxWuLim8djwBvWxWWkBO0G2xvT+cuh/GjGGv4T4SULIaSxHR8iPIS3zfbO7gYBTHzwg==}
 
   '@module-federation/dts-plugin@2.9.7':
     resolution: {integrity: sha512-TgiTYOz7Koxat4egesgHH3OuvTUp884PgycOZmNkr8QhDxyRcVjZ7AD6vPSLOZ4aqnxi2itwR1TKvtoLpLU+yQ==}
@@ -10274,12 +10256,6 @@ snapshots:
       '@lezer/lr': 1.4.10
       style-mod: 4.1.4
 
-  '@codemirror/lint@6.9.7':
-    dependencies:
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.2
-      crelt: 1.0.7
-
   '@codemirror/lint@6.9.8':
     dependencies:
       '@codemirror/state': 6.7.6
@@ -11167,8 +11143,6 @@ snapshots:
       oxlint: 1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.4.0))(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(supports-color@8.1.1)(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1))
     optionalDependencies:
       eslint-plugin-better-tailwindcss: 4.12.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.2.0(@napi-rs/canvas@1.2.1)(@noble/hashes@2.4.0))(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(supports-color@8.1.1)(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(yaml@2.9.1)))(tailwindcss@4.3.5)(typescript@7.1.2)
-
-  '@mheob/tsconfig@3.0.2': {}
 
   '@module-federation/dts-plugin@2.9.7(typescript@7.1.2)':
     dependencies:
@@ -14195,7 +14169,7 @@ snapshots:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/commands': 6.11.2
       '@codemirror/language': 6.13.1
-      '@codemirror/lint': 6.9.7
+      '@codemirror/lint': 6.9.8
       '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.44.2

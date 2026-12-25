@@ -37,7 +37,6 @@
 		"@mheob/commitlint-config": "catalog:",
 		"@mheob/oxfmt-config": "catalog:",
 		"@mheob/oxlint-config": "catalog:",
-		"@mheob/tsconfig": "catalog:",
 		"@types/node": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"cve-lite-cli": "catalog:",

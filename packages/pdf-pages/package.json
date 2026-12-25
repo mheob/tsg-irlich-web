@@ -21,7 +21,6 @@
 		"pdfjs-dist": "catalog:"
 	},
 	"devDependencies": {
-		"@mheob/tsconfig": "catalog:",
 		"@types/node": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"pdf-lib": "catalog:",

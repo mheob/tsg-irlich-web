@@ -1,6 +1,19 @@
 {
-	"extends": "@mheob/tsconfig/react",
 	"compilerOptions": {
+		"target": "es2023",
+		"useDefineForClassFields": true,
+		"lib": ["DOM", "DOM.Iterable", "ES2023"],
+		"allowJs": false,
+		"skipLibCheck": true,
+		"allowSyntheticDefaultImports": true,
+		"strict": true,
+		"forceConsistentCasingInFileNames": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"noEmit": true,
+		"jsx": "react-jsx",
 		"paths": { "@/*": ["./src/*"] }
 	}
 }
