@@ -11,7 +11,12 @@ import type { checkBotId as realCheckBotId } from 'botid/server';
 // oxlint-disable-next-line typescript/require-await -- the real function is async
 export const checkBotId: typeof realCheckBotId = async () => ({
 	bypassed: true,
+	classificationCategory: undefined,
+	// oxlint-disable-next-line typescript/no-deprecated -- deprecated, but the type still requires it
+	classificationReason: undefined,
 	isBot: false,
 	isHuman: true,
 	isVerifiedBot: false,
+	verifiedBotCategory: undefined,
+	verifiedBotName: undefined,
 });
