@@ -17,15 +17,25 @@ type BotIdVerdict = Awaited<ReturnType<typeof checkBotId>>;
  */
 export const HUMAN_VERDICT: BotIdVerdict = {
 	bypassed: false,
+	classificationCategory: undefined,
+	// oxlint-disable-next-line typescript/no-deprecated -- deprecated, but the type still requires it
+	classificationReason: undefined,
 	isBot: false,
 	isHuman: true,
 	isVerifiedBot: false,
+	verifiedBotCategory: undefined,
+	verifiedBotName: undefined,
 };
 
 /** What `checkBotId()` answers for a bot. A case passes it to `mockResolvedValueOnce`. */
 export const BOT_VERDICT: BotIdVerdict = {
 	bypassed: false,
+	classificationCategory: undefined,
+	// oxlint-disable-next-line typescript/no-deprecated -- deprecated, but the type still requires it
+	classificationReason: undefined,
 	isBot: true,
 	isHuman: false,
 	isVerifiedBot: false,
+	verifiedBotCategory: undefined,
+	verifiedBotName: undefined,
 };

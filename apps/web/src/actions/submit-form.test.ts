@@ -9,6 +9,7 @@ import { formByIdQuery } from '@/lib/sanity/queries/forms';
 import { getWriteClient } from '@/lib/sanity/write-client';
 import type { FormByIdQueryResult } from '@/types/sanity.types.generated';
 
+import { BOT_VERDICT, HUMAN_VERDICT } from '../../test-utils/botid';
 import { field } from '../../test-utils/form-fields';
 import { clientFetchMock } from '../../test-utils/sanity-client-mock';
 import { submitForm } from './submit-form';
@@ -74,12 +75,7 @@ async function submit(
 
 describe('submitting a form', () => {
 	beforeEach(() => {
-		mockedCheckBotId.mockResolvedValue({
-			bypassed: false,
-			isBot: false,
-			isHuman: true,
-			isVerifiedBot: false,
-		});
+		mockedCheckBotId.mockResolvedValue(HUMAN_VERDICT);
 		mockedFetch.mockResolvedValue(FORM);
 		writeFetch.mockResolvedValue(0);
 		writeCreate.mockResolvedValue({});
@@ -112,12 +108,7 @@ describe('submitting a form', () => {
 
 	it('rejects bots', async () => {
 		vi.spyOn(console, 'error').mockReturnValue();
-		mockedCheckBotId.mockResolvedValue({
-			bypassed: false,
-			isBot: true,
-			isHuman: false,
-			isVerifiedBot: false,
-		});
+		mockedCheckBotId.mockResolvedValue(BOT_VERDICT);
 
 		const result = await submit();
 
