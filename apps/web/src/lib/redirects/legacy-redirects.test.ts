@@ -177,7 +177,7 @@ describe('legacy redirects', () => {
 		['/veranstaltungen', '/news/veranstaltungen'],
 		['/verein/chronik/spiel-und-sportverein-irlich/', '/verein'],
 		['/verein/historische-personen/', '/verein'],
-		['/verein/unsere-starken-partner/', '/'],
+		['/verein/unsere-starken-partner/', '/verein/partner'],
 		['/verein/vorstand/', '/verein'],
 		['/verein/werde-mitglied/', '/mitgliedschaft'],
 	])('takes over the dashboard redirect from %s to %s', async (address, target) => {
