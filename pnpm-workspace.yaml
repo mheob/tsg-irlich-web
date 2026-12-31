@@ -25,13 +25,14 @@ minimumReleaseAgeExclude:
 
 overrides:
   # The 10.x line of minimatch amplifies brace patterns into a denial of service
-  # (GHSA-g3hv-75wg-m249) and has no fix of its own; 11.0.8 fixes it. @oclif/core (through the Sanity CLI) asks for ^10.2.5 even in its latest release,
-  # readdir-glob (through archiver-node, through write-excel-file) for ^10.2.2. 11.0 drops
-  # `makeRe()`, the `AST` class and the `debug` option: oclif only calls
-  # `minimatch(name, pattern)` to pick its plugins from the dependency names, readdir-glob only
-  # builds `Minimatch` instances and calls `match()`, and the studio never loads it, because it
-  # writes its Excel file through `write-excel-file/browser`
-  "minimatch@^10": "^11.0.10"
+  # (GHSA-g3hv-75wg-m249) and has no fix of its own; 11.0.8 fixes it, and 11.0.25 the later memory
+  # and compile-time flaws of the 11.x line (GHSA-p9q2-3w37-w9wr). @oclif/core (through the Sanity
+  # CLI) asks for ^10.2.5 even in its latest release, readdir-glob (through archiver-node, through
+  # write-excel-file) for ^10.2.2. 11.0 drops `makeRe()`, the `AST` class and the `debug` option:
+  # oclif only calls `minimatch(name, pattern)` to pick its plugins from the dependency names,
+  # readdir-glob only builds `Minimatch` instances and calls `match()`, and the studio never loads
+  # it, because it writes its Excel file through `write-excel-file/browser`
+  "minimatch@^10": "^11.0.25"
   # get-uri (through proxy-agent, through @lhci/cli) pins basic-ftp ^5, whose directory-listing
   # parser backtracks quadratically (GHSA-c475-qrg2-pj4r). Only 6.2.1 fixes it; 6.0's one breaking
   # change turns off separate transfer hosts by default, and Lighthouse CI never fetches over FTP.
@@ -44,6 +45,12 @@ overrides:
   # htmlparser2 or html-to-text moves to it. It uses the plain tree helpers only;
   # `render(…, { plainText: true })` was run against 4.1.2
   domutils: "^4.1.1"
+  # @sanity/eventsource (through sanity) pins eventsource 2.0.2 even in its latest release, which
+  # skips the TLS certificate check when it gets connection options (CVE-2023-54430). Snyk counts
+  # all of 2.x as affected. From 3.0 on the constructor is a named export, which would break the
+  # wrapper's Node.js entry, but only the studio's UI loads it, in the browser, and the `browser`
+  # entry there uses `event-source-polyfill` instead
+  "@sanity/eventsource>eventsource": "^5.1.7"
   js-yaml: ">=4.3.1"
   # @tailwindcss/typography pins 6.0.10, which is vulnerable to uncontrolled recursion
   # in `toString()` (CVE-2026-9358, fixed in 6.1.3) and parses flat selectors in quadratic time
@@ -63,8 +70,9 @@ overrides:
   # Snyk reports since (certificate and origin validation, infinite loop, uncaught exceptions)
   undici: "^7.30.5"
   # socket.io (through react-email) and the Vitest coverage tooling pull ws 8.21.3 and 8.22.0;
-  # 8.23.0 fixes their advisories and the newer releases stay in the ^8 range
-  "ws@^8": "^8.23.1"
+  # 8.23.4 fixes their advisories, the last two being GHSA-8862-65x6-997w and
+  # GHSA-25qv-j4h4-x525, and the newer releases stay in the ^8 range
+  "ws@^8": "^8.23.4"
   vite@*: "catalog:"
   vitest@*: "catalog:"
 
@@ -79,16 +87,16 @@ catalog:
 
   # Repository tooling: TypeScript, lint and format presets, commits, hooks, tasks and audits
   "@commitlint/cli": ^21.3.0
-  "@mheob/commitlint-config": ^3.0.1
-  "@mheob/oxfmt-config": ^1.3.3
-  "@mheob/oxlint-config": ^4.1.5
+  "@mheob/commitlint-config": ^3.0.2
+  "@mheob/oxfmt-config": ^1.3.4
+  "@mheob/oxlint-config": ^5.0.0
   "@types/node": ^26.6.12
-  cve-lite-cli: ^1.50.0
-  czg: ^1.14.1
+  cve-lite-cli: ^1.51.1
+  czg: ^1.14.2
   eslint-plugin-better-tailwindcss: ^4.12.0
-  knip: ^6.58.0
+  knip: ^6.59.0
   lefthook: ^2.3.3
-  turbo: ^2.11.17
+  turbo: ^2.11.18
   typescript: ^7.1.2
 
   # React
@@ -99,14 +107,14 @@ catalog:
 
   # Next.js app
   "@base-ui/react": ^1.10.0
-  "@gullabs/react-flipbook": ^3.2.3
-  "@hookform/resolvers": ^7.0.27
+  "@gullabs/react-flipbook": ^3.2.6
+  "@hookform/resolvers": ^7.1.1
   "@icons-pack/react-simple-icons": ^13.16.0
   "@vercel/analytics": ^2.0.1
   "@vercel/speed-insights": ^2.1.1
   class-variance-authority: ^0.7.1
-  lucide-react: ^1.96.0
-  motion: ^15.0.3
+  lucide-react: ^1.97.0
+  motion: ^15.0.4
   next: ^16.5.3
   next-safe-action: ^8.7.5
   react-hook-form: ^7.94.0
@@ -130,7 +138,7 @@ catalog:
   "@sanity/icons": ^5.4.1
   "@sanity/image-url": ^2.2.0
   "@sanity/locale-de-de": ^1.1.40
-  "@sanity/ui": ^4.4.17
+  "@sanity/ui": ^4.4.18
   "@sanity/vision": ^7.1.0
   next-sanity: ^13.6.1
   react-icons: ^5.7.0
@@ -163,7 +171,7 @@ catalog:
   "@napi-rs/canvas": ^1.2.1
   pdf-lib: ^1.17.1
   pdfjs-dist: ^6.5.438
-  write-excel-file: ^4.1.23
+  write-excel-file: ^4.1.24
   groq-js: ^2.0.4
 
 peerDependencyRules:
