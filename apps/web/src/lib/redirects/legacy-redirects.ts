@@ -68,7 +68,7 @@ const OLD_CLUB_PAGES: Record<string, string> = {
 	'historische-personen': '/verein',
 	pressearchiv: '/news',
 	'tsg-goes-app': '/verein',
-	'unsere-starken-partner': '/',
+	'unsere-starken-partner': '/verein/partner',
 	vorstand: '/verein',
 	'werde-mitglied': '/mitgliedschaft',
 };
